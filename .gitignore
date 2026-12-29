@@ -45,3 +45,6 @@ __pycache__/
 
 # The in-project synthetic student used in the live comparison
 !/docs/results/interventions/1311.bin
+
+# The three-bit forecast student trained on the finite simulator
+!/docs/results/advance/311.bin
