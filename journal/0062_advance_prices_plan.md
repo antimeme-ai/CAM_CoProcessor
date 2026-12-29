@@ -1,0 +1,7 @@
+# 0062 · Test the value of a message before predicting one
+
+Phase 3 of [the reviewed plan](../docs/ADVANCE_PLAN.md#3--fit-the-dictionary-and-explicit-selectors) has three independent checks.
+
+1. Reconstruct the 43 partitions from their block masks. Load numeric records with explicit coverage checks. Use A's physical tie order, including all five commands. Project onto the 12 costs in exact arithmetic. Compare every member of small invented and development menus to literal maximization. Require the previous integer sums and primary totals, including under a different singleton constant.
+2. Fit on fitting only. Track row denominators, losses, assignments, empty rows and ties at each update. Test a nested addition, exact duplicate vectors with different denominators, stable and improving assignments, and projected choices against the plans they induce. Keep signed differences and counts wide. Recompute the published rule and both sets of neighbors directly from the bands.
+3. For each disconnected goal compress each contact into its caps and coverage. Solve by enumerating the two patch orders and conditioning the remaining request on the first observation. Check the hand cases, earlier and training contacts, plus rejected actions, failed group members and component exchange. Compare the explicit prices to independent full B trials. Leave all new comparison and challenge goals alone until after the ordinary forecasts.

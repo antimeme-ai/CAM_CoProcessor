@@ -29,7 +29,7 @@ const TABLES: [(&str, &str); 5] = [
     ("open.tsv", "goal\tcode\tmultiplicity\tpartition\tD"),
     (
         "effort.tsv",
-        "goal\trole\tmask\tadmitted\trepresentatives\tseconds\tclasses\tpartitions",
+        "goal\trole\tmask\tadmitted\trepresentatives\tseconds\tclasses\tpartitions\toptions",
     ),
 ];
 
@@ -153,8 +153,10 @@ fn first(out: &mut Chunk, t: Task, p: &Problem) -> io::Result<()> {
     let menu = valid(cat.cold_menu())?;
     let mut seconds = 0u64;
     let mut count = 0;
+    let mut options = 0;
     for opening in &menu.starts {
         count += opening.count;
+        options += opening.values.len();
         seconds += u64::from(opening.legal_seconds);
         for (partition, d) in &opening.values {
             writeln!(
@@ -171,7 +173,7 @@ fn first(out: &mut Chunk, t: Task, p: &Problem) -> io::Result<()> {
     }
     writeln!(
         &mut out[EFFORT],
-        "{id}\t1\t255\t{}\t{}\t{seconds}\t{}\t{}",
+        "{id}\t1\t255\t{}\t{}\t{seconds}\t{}\t{}\t{options}",
         cat.admitted,
         cat.openings().len(),
         menu.starts.len(),
@@ -219,7 +221,7 @@ fn second(out: &mut Chunk, t: Task, p: &Problem) -> io::Result<()> {
         tracks(&mut out[TRACKS], id, SECOND, u32::from(mask), &exec)?;
         writeln!(
             &mut out[EFFORT],
-            "{id}\t2\t{mask}\t{}\t{}\t{seconds}\t0\t0",
+            "{id}\t2\t{mask}\t{}\t{}\t{seconds}\t0\t0\t0",
             cat.admitted,
             cat.openings().len()
         )?;
