@@ -22,8 +22,11 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [16 · Experience across trials](frumentarii/16_experience.md) | [16 objects](manifests/16_experience.tsv) | LeMémoire, what survives an episode reset, and asking a question about an old observation in light of a new goal |
 | [17 · Changes in contact](frumentarii/17_contact.md) | [9 objects](manifests/17_contact.tsv) | What a remount changes, when a measured reference beats recent history and why 24 folders provide just four distinct wear traces |
 | [18 · Two pieces](frumentarii/18_two_pieces.md) | In-project calculations | How changing the next tolerance can reverse the best action now, even on identical current stock |
+| [19 · Three bits about the next job](frumentarii/19_prices.md) | In-project calculations | Why seven messages suffice for declarations, how to prove six fail, and a two-site edit that defeats the rule |
+| [20 · Which differences matter](frumentarii/20_future_control.md) | [14 objects](manifests/20_future_control.tsv) | Twelve costs of uncertainty, how to test a predictive representation and why a lost action on A needs a price in the same units on B |
+| [21 · What a measured answer buys](frumentarii/21_measured_value.md) | [9 objects](manifests/21_measured_value.tsv) | Repeated grinding conditions, dated diameter measurements, last usable observation times and the limits of retrospective questions |
 
-The ledgers contain **558 distinct originals** totaling 51,780,735,348 bytes before extraction. They include 274 paper records, 112 source snapshots, 103 data files, 33 technical package files and 36 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
+The ledgers contain **581 distinct originals** totaling 51,867,845,540 bytes before extraction. They include 288 paper records, 116 source snapshots, 107 data files, 33 technical package files and 37 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 
 ## Small entry points
 
