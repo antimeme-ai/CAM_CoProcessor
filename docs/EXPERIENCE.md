@@ -59,7 +59,7 @@ Check the following bounds per goal pair after summing over bodies. Plan both mu
 The [independent search review](reviews/09_cross_search.md) tightens that last upper bound to **3,376,718**. Expect Plan both to exceed Choose a strategy by at least 82 and Best blind by at least 80. For each of 80 identified pairs of second goals the same opening on A cannot attain both optima. These are aggregate bounds after summing the eight physical trials in each case.
 
 - On 901 → 902, spend both slots on the witness. The pair should earn 8 declarations.
-- Change only the allowance on the next piece, 901 → 912. Instead, open on the work patch at 3 and probe after every reading. The pair should earn 9. On two of the three branches no member could finish A, even with exact search after that opening.
+- Change only the allowance on the next piece, 901 → 912. Open on the work patch at 3 and probe after every reading. The pair should earn 9. After readings of 2 or 1 no continuation can declare A. Spending the second slot on a cut could still get three more pieces to pass a survey.
 - On 1221 → 901 expect 10. Only the two weak responses use a second slot to learn the radius. The full zero-loss response stops before any further measurement.
 - Treat a difference from these predictions as a reason to compare the actual histories to the hand calculation. Preserve all first measurements and any correction.
 
