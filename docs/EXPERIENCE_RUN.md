@@ -28,6 +28,21 @@ CAM_LIFE_RESULTS=outputs/experience/full python3 -m unittest tests.test_experien
 
 The Rust study requires no Python. The last check uses Python's standard library. The [external checks](../tests/test_experience.py) include numerical predictions from the design, single-piece trials and reviews. One check applies only to the full run. Wall times are on standard error. Each worker solves one goal at a time. Output order is independent of worker count.
 
+## Rebuild the offline replay
+
+Open [pairs.html](results/experience/pairs.html) locally to explore the existing result. There are no downloads or computations on a server. Recent browsers with the Decompression Streams API can open it offline. Try `#901.912.2.8.1.0` at the end of the local address. The six fields select A, B, body, policy, stage (0–6) and surface view (0 for Tool, 1 for Actual). See the [policy IDs](#two-goals-with-two-actions-each). The timeline previews the evaluator's trajectory, including cases with an early stop.
+
+The exporter needs NumPy, Python and the release build of `cam-life`. It checks the full run against the original input hashes and replays all traces, including the possibilities reintroduced by forgetting. Use an unused output path. For byte comparison use the same Python and zlib versions. The optional browser check uses Playwright for Python with Chromium at `/usr/bin/chromium`.
+
+```sh
+CAM_PAIR_RUN=outputs/experience/full python3 -m unittest tests.test_pairs
+python3 -m scripts.pairs outputs/experience/full outputs/two-pieces.html
+cmp outputs/two-pieces.html docs/results/experience/pairs.html
+python3 tests/browser_pairs.py outputs/two-pieces.html
+```
+
+See [the viewer design](PAIR_VIEW.md) and [the packing plan](PAIR_VIEW_PLAN.md) for what is stored.
+
 ## File conventions
 
 All files are numeric tab-separated tables. Folds 1 and 2 mean fitting and comparison. Histories 0, 1 and 2 mean blank, depth 5 and depth 7. Body numbers are 1 through 8. Body k has mask 2^(k−1). A set is the sum of its members' masks. The 25 × 9 grid uses coordinates starting at zero. Code 0 is stop or padding. Codes 1 through 225 probe successive sites in row order. For higher codes subtract 226. The quotient on division by 685 is depth minus one. The remainder indexes the [segment enumeration](../src/geometry.rs).

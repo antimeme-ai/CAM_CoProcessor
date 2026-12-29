@@ -26,6 +26,10 @@ target/release/cam replay > replay.html
 
 Change one tolerance on the *next* blank. The best opening on the *current* blank switches from a calibration mark to a productive cut. In another pair of jobs the same reading of 2 calls for two different questions. One next part needs the tool to know its radius. The other needs it to know its depth response.
 
+[![Both simulated surfaces after the radius measurement, with all nine policies compared](docs/results/experience/learn.png)](docs/results/experience/pairs.html)
+
+[Save the two-piece replay](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/experience/pairs.html) and open it locally. Switch **Allowance on B** to **Tight**. To see the same observation lead to two different questions, switch back to **Loose**, rewind to **A · 1**, then change B from 912 to 1102. Step forward. Select any cell to see the depths the tool still considers possible.
+
 The [two-piece experiment](docs/results/experience.md) covers 518,400 ordered pairs of goals on eight simulated bodies. Optimizing each job and keeping the evidence earned 1,473,586 accepted pieces. Valuing future work with a small table of averages earned 3,150,556. Giving the tool the exact next goal raised that to 3,157,942. Each policy had 8,294,400 pieces to make.
 
 ```sh

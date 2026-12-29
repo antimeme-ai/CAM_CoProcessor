@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>What should the first piece teach? · CAM_CoProcessor</title>
+<style>
+:root{--ink:#172f33;--muted:#526c72;--paper:#f6f5ee;--line:#c8d2c7;--green:#006b55;--a:#137965;--b:#4b6c8c;--mint:#66e3c9;--orange:#ff9158;--deep:#102e33;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.42 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1216px,94%);margin:0 auto}
+header,footer,.row,.intro,.stageRow,.headline,.site,.sub,.key,.band,.frame,.results{display:flex;align-items:center;gap:12px}
+header,footer,.intro,.site,.sub,.headline,.frame{justify-content:space-between}
+header,footer,.product,.kicker,label,.label,.stageRow,.sub,.mono,.site,.band,.chip,.legend,.measure,.score,.policyhead,.policyrow b,#trial strong{font:12px/1.3 var(--mono)}
+header{border-bottom:1px solid var(--line);padding:17px 0 14px;letter-spacing:.03em}
+header .row:first-child{gap:9px}
+header .stats{font-weight:bold;letter-spacing:.04em}
+header .stats:before{content:"";display:inline-block;width:9px;height:9px;background:var(--a);border-radius:50%;margin-right:8px}
+.product{font-weight:bold;font-size:14px;letter-spacing:-.03em}
+.muted,label,.label,footer{color:var(--muted)}
+.intro{padding:18px 0;align-items:end}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4vw,51px);line-height:1.04;letter-spacing:-.055em;font-weight:720}
+h2{font-size:22px;letter-spacing:-.04em}
+h3{font-size:17px;letter-spacing:-.03em}
+.intro p{margin-top:8px;color:var(--muted);font-size:16px}
+.intro label{flex:0 0 302px}
+button,input,select{border-radius:4px;border:1px solid #aebcb1;padding:8px 11px;background:#fffef9;color:var(--ink);font:600 14px/1.22 Arial,Helvetica,sans-serif;cursor:pointer;min-height:36px;max-width:100%}
+input{cursor:text;font:bold 16px/1 var(--mono);padding:7px 8px}
+button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible,summary:focus-visible{outline:3px solid #d97736;outline-offset:3px}
+button:hover:not(:disabled),select:hover{border-color:var(--green);background-color:#e3f2e7}
+button[aria-pressed=true],button[aria-pressed=true]:hover{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled{cursor:default;opacity:.5}
+label{display:block;min-width:0}
+label>input,label>select,.controls .switch{display:block;width:100%;margin-top:6px}
+.controls{display:grid;grid-template-columns:104px auto 104px 1.25fr 1.7fr 1.38fr;align-items:end;gap:14px;border:solid var(--line);border-width:1px 0;padding:13px 0}
+.arrow{align-self:end;font:24px/36px var(--mono);color:var(--muted)}
+.switch,.controls .switch{display:flex;min-width:0}
+.switch button{border-radius:0;flex:1;background:transparent;padding-inline:8px;white-space:nowrap;letter-spacing:-.01em}
+.switch button+button{margin-left:-1px}
+.switch button:first-child{border-radius:4px 0 0 4px}
+.switch button:last-child{border-radius:0 4px 4px 0}
+.switch button[aria-pressed=true]{background:var(--ink);z-index:1}
+#effect{padding:11px 0 12px;color:#234447;font-size:14px;min-height:43px;line-height:1.4}
+#effect b{color:var(--green)}
+.stageRow{gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#stages{display:flex;align-items:stretch;flex:1;min-width:0;border-bottom:1px solid #a8b8b0}
+#stages button{background:transparent;flex:1 0 auto;padding:7px 5px 8px;color:#456369;border:0;border-radius:4px 4px 0 0;font-size:13px;font-weight:600;position:relative}
+#stages button:hover{background:#e5eee5}
+#stages [aria-pressed=true]{color:#005d49;background:#d7eee3}
+#stages [aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:#087d65}
+#prev,#next{font-size:20px;padding:2px 11px;background:transparent}
+#used{color:var(--muted);padding:0 2px 0 8px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{padding:16px 19px 13px;background:var(--deep);color:#f3fbf9;border-radius:8px;min-width:0}
+.kicker,.sub,.band,.site{color:#bad0ce}
+.kicker{text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:bold}
+.headline{margin:4px 0 7px;gap:6px}
+.headline h2{color:#f8fffc;font-size:22px;letter-spacing:-.03em}
+.panel .label{color:#b4cfca}
+.headline .kicker{color:var(--mint)}
+.panel[data-goal] .chip{font-weight:bold;padding:5px 8px;color:#dfedea;border:1px solid #587376;border-radius:4px;text-align:center}
+.panel .chip[data-result="yes"]{background:var(--mint);color:var(--deep);border-color:var(--mint)}
+.panel .chip[data-result="no"]{color:#ffd5a9;background:#513a2b;border-color:#805035}
+.panel .chip[data-result="held"]{color:#ffd5a9;border-color:#9c724c}
+svg.grid{display:block;width:100%;max-width:640px;margin:6px auto 3px;touch-action:manipulation;cursor:crosshair;outline-offset:1px}
+svg.grid text{font:13px var(--mono);fill:#b1c9c7;pointer-events:none}
+svg.grid .digit{font-size:15px;font-weight:600;fill:#0a2b30}
+svg.grid .axis{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+svg.grid .line{stroke-width:3;stroke-linecap:round;stroke:#fff8ce}
+.viewport{overflow-x:auto;scrollbar-color:#97c4b8 #204246}
+.viewport.expanded svg.grid{min-width:925px;max-width:none}
+.sub .zoom{color:#d7eae5;border-color:#587376;font:12px var(--mono);padding:3px 7px;min-height:26px;background:#1a4145}
+.sub button.zoom:hover,.sub button.zoom[aria-pressed=true]{color:#102e33;background:var(--mint)}
+.panel .sub{gap:4px;flex-wrap:wrap}
+svg.grid .mark{stroke:#fffcde;stroke-width:2;fill:#143a3d}
+svg.grid .mark.older{stroke:#f6cb60}
+.site{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;padding:8px 0;border-block:1px solid #3c5558;min-height:34px}
+.site b,.band b,.log b{color:#fff}
+.site b{font-size:13px}
+.site strong{font-weight:bold;color:var(--mint)}
+.log{display:grid;gap:5px;margin:10px 0 8px;font-size:14px;line-height:1.4;min-height:47px}
+.log .entry{display:flex;gap:9px;justify-content:space-between;align-items:baseline;color:#e3f0ee}
+.log span:first-child{min-width:0}
+.log .read{white-space:nowrap;color:var(--mint);font:600 13px var(--mono)}
+.log .none{color:#acc3c1;font-size:13px}
+.band{border-top:1px solid #3c5558;padding-top:10px;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.chips{display:flex;gap:4px;align-items:center}
+.chips i{color:#89a7a5;display:inline-grid;place-items:center;font:12px var(--mono);border:1px solid #496367;border-radius:4px;width:23px;height:23px}
+.chips .alive{background:#b3ede3;border-color:#b3ede3;color:#123238;font-weight:bold}
+.measure{margin-top:10px;color:#dcedeb}
+.legend{display:flex;align-items:center;gap:12px 17px;flex-wrap:wrap;color:var(--muted);font:12px/1.3 Arial,Helvetica,sans-serif;margin:11px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:13px;height:13px;border-radius:2px;background:#1f3b3e;border:1px solid #5b7876}
+.legend .permit{background:#527376}
+.legend .need{background:#fff;border:2px solid #dd691f}
+.legend .removed{background:var(--mint)}
+.legend .unsure{background:repeating-linear-gradient(130deg,#275257,#275257 3px,#6cd7c3 3px,#6cd7c3 5px)}
+.legend .point{border-radius:50%;border:3px double #183f43;background:#fff}
+.legend .way{margin-left:auto}
+#handoff{padding:10px 0;color:#315b5e;line-height:1.55;border-top:1px solid var(--line);font-size:14px}
+#handoff b{color:#0a6653}
+.results{align-items:flex-start;justify-content:space-between;margin-top:8px;gap:32px}
+.results>section{min-width:0;flex:1}
+.results>section:first-child{flex-grow:1.24}
+.score{color:var(--muted);font-size:12px}
+.policyhead,.policyrow{display:grid;grid-template-columns:1.24fr 24px 24px minmax(40px,1fr) 56px;gap:10px;align-items:center;text-align:left;width:100%;padding:7px 10px}
+.policyhead{color:var(--muted)}
+.policyrow{border:1px solid transparent;border-bottom-color:#d7dfd3;border-radius:4px;padding-block:6px;min-height:34px;background:transparent}
+.policyrow b,.policyhead b{font-size:13px;text-align:right}
+.policyrow i{font-weight:400;font-size:12px;color:#4b6a6b}
+#methods [aria-pressed=true],#methods button:hover{background:#dceee4;color:#12383a;border-color:#639e92}
+#methods [aria-pressed=true]{box-shadow:inset 4px 0 0 #09604c}
+.meter{display:flex;background:#dce2d8;height:9px;border-radius:2px;overflow:hidden}
+.meter i{background:var(--a)}
+.meter i+i{background:var(--b)}
+#methods [aria-pressed=true] .meter{background:#c2d8cb}
+#trial{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+#trial strong{font-weight:700;font-size:25px;letter-spacing:-.05em;color:var(--green)}
+#trial .score{margin-left:auto}
+#reason{font-size:15px;line-height:1.5}
+#split{background:#e8ede3;border-left:3px solid #32826f;padding:12px 15px;margin-top:14px;font-size:14px}
+#split h3{margin-bottom:5px}
+#split p+p{margin-top:7px}
+details{margin-top:19px;border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+details p{max-width:92ch;margin:10px 0}
+summary{font-weight:bold;cursor:pointer}
+footer{padding:11px 0 18px;border-top:1px solid var(--line);font-size:11px}
+#error{margin:18px 0;color:#943500;font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:999px){
+ .controls{grid-template-columns:88px 24px 88px 1.28fr 1.48fr;gap:9px}
+ .controls .mode{grid-column:1/-1;display:flex;align-items:center;gap:15px}
+ .controls .mode .switch{margin-top:0;width:250px}
+ .panel{padding:12px}
+ .log .entry{font-size:13px;gap:3px}
+ .log .read{font-size:12px}
+ .measure,.band,.sub,.site{font-size:11px}
+ .intro label{flex:0 0 255px}
+ .legend .way{margin-left:0}
+ .results{gap:20px}
+ .policyhead,.policyrow{grid-template-columns:1.2fr 19px 19px minmax(25px,.6fr) 53px;gap:7px}
+ .frame{flex-wrap:wrap;gap:3px}
+}
+@media(max-width:830px){
+ .intro{align-items:start;gap:14px;flex-direction:column}
+ .intro label{flex:auto;width:min(100%,400px)}
+ .results{flex-direction:column-reverse}
+ .results>section{width:100%}
+ .panel .chip{font-size:11px}
+ .headline{flex-wrap:wrap}
+ .headline h2{font-size:19px}
+ .band{align-items:start}
+ .log .entry{flex-wrap:wrap}
+ #used{padding:0}
+ .stats,.hint{display:none}
+}
+@media(max-width:729px){
+ .panels{grid-template-columns:1fr}
+ main{width:94%}
+ header{font-size:10px}
+ .intro{padding-block:14px}
+ .intro p{font-size:14px}
+ .controls{grid-template-columns:1fr 22px 1fr;gap:12px 9px}
+ .controls .allow,.controls .mode,.controls .body{grid-column:1/-1;display:grid;grid-template-columns:minmax(76px,.55fr) 1.4fr;gap:8px;align-items:center}
+ .controls .mode .switch{width:100%}
+ .controls .switch,.controls .body select{margin-top:0}
+ .controls button,.controls select{font-size:13px}
+ #stages{order:-2;flex:1 0 100%;display:grid;grid-template-columns:repeat(7,1fr)}
+ #stages button{padding-inline:1px;font-size:12px;min-width:0;letter-spacing:-.025em}
+ #stages button:last-child{grid-column:7}
+ .stageRow{justify-content:center}
+ #used{order:-1;margin-right:auto}
+ .site,.band,.measure,.sub{font-size:12px}
+ .log .entry{font-size:14px;gap:4px}
+ .measure{line-height:1.45}
+ .legend{gap:6px 12px}
+ .policyhead,.policyrow{grid-template-columns:minmax(82px,1.35fr) 14px 14px minmax(15px,.65fr) 49px;gap:6px;padding-inline:6px}
+ .policyrow,.policyhead,.policyrow b{font-size:12px}
+ .results{gap:18px}
+ footer{flex-wrap:wrap;gap:6px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="row"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><path fill="#12363a" d="M0 0h26v26H0z"/><path fill="none" stroke="#61ddc6" stroke-width="2" d="M21 7V5H5v16h16v-6H10v-5h7"/><path fill="#ec8846" d="M18 9h4v4h-4z"/></svg>
+ <b class="product">CAM_CoProcessor</b><span class="muted">/ 03 &nbsp; TWO PIECES</span></div>
+ <span class="stats">518,400 GOAL PAIRS · 8 SIMULATED BODIES</span>
+</header>
+<noscript>Enable JavaScript to replay the paired experiment offline.</noscript>
+<p id="error" role="status">Reading the stored trials…</p>
+<div id="app" hidden>
+<section class="intro">
+ <div><h1>What should the first piece teach?</h1>
+ <p>Two actions per piece. The same body makes both. Change the next goal and watch the first move.</p></div>
+ <label>Recorded examples<select id="examples" aria-label="Recorded examples"></select></label>
+</section>
+<div class="controls">
+ <label>Piece A<input type="number" step="1" min="901" max="1620" value="901" id="aNum" aria-label="First goal"></label>
+ <span class="arrow" aria-hidden="true">→</span>
+ <label>Piece B<input type="number" step="1" min="901" max="1620" value="912" id="bNum" aria-label="Second goal"></label>
+ <div class="allow"><span class="label">Allowance on B</span><div class="switch" role="group" aria-label="Allowance on B"><button id="tight">Tight · 0</button><button id="loose">Loose · +1</button></div></div>
+ <label class="body">Evaluator body<select id="body"></select></label>
+ <div class="mode"><span class="label">Surface view</span><div class="switch" role="group" aria-label="Surface view"><button id="estimate">Tool estimate</button><button id="actual">Actual</button></div></div>
+</div>
+<p id="effect" aria-live="polite"></p>
+<div class="stageRow">
+ <button id="prev" title="Previous stage (left arrow)" aria-label="Previous stage">←</button>
+ <nav id="stages" aria-label="Trial stages"></nav>
+ <button id="next" title="Next stage (right arrow)" aria-label="Next stage">→</button>
+ <span id="used"></span>
+</div>
+<div class="panels"><section class="panel" id="A" aria-label="First piece"></section><section class="panel" id="B" aria-label="Next piece"></section></div>
+<div class="legend"><span><i></i>Protect</span><span><i class="permit"></i>Permitted</span><span><i class="need"></i>Required</span><span><i class="removed"></i>Removed</span><span><i class="unsure"></i>Uncertain depth</span><span><i class="point"></i>Reading site</span><span class="way">Select a cell to inspect it. Arrow keys move the cursor.</span></div>
+<p id="handoff"></p>
+<div class="results">
+ <section>
+  <div class="frame"><h2>Which policy pays off?</h2><span class="score">Accepted · all 8 trials at end</span></div>
+  <div class="policyhead"><span>Choose a policy</span><b>A</b><b>B</b><span></span><b>Total</b></div>
+  <div id="methods" role="group" aria-label="Select a policy"></div>
+ </section>
+ <section>
+  <h2 id="policy"></h2>
+  <div id="trial"></div>
+  <p id="reason"></p>
+  <aside id="split" hidden></aside>
+ </section>
+</div>
+<details><summary>How to read the trials</summary>
+ <p>Each of the 720 goals specifies a minimum and maximum depth at 225 sites. An orange border marks a minimum above zero. The witness on the left allows removal but never requires it. Other permitted regions contain work to do. Tightening B lowers its work limits by one. Every unit is abstract.</p>
+ <p>The tool may dwell, sweep or probe. Each request costs one action and returns a single endpoint depth. The log shows readings at the time of each action. Circles show current depths at those sites, with gold marking the earlier site. A cut affects a diamond of radius one or two along its path. Of the eight possible bodies, 1–4 are narrow and 5–8 are wide. Gain and loss change the response to a request. Except under Known, the tool starts with all eight possible. The body shown in the selector is supplied to the evaluator. The mask assigns one bit to each body, starting at 1 for body 1 and doubling with each body number. The highlighted numbers list those bodies.</p>
+ <p>The tool can declare a piece only if every surface consistent with its readings satisfies the goal. The independent survey checks the actual surface. Only a declared piece that passes counts. A survey result never enters the next plan. Required work left and optional removal sum depths across each whole surface. All stored trials have zero protected loss.</p>
+ <p>The timeline previews the evaluator’s whole path, including any early stop. Only readings already obtained enter the tool’s estimate.</p>
+ <p>Each row counts pieces at the end of eight separate trials with the two selected goals. The planner breaks acceptance ties by favoring more survey passes, less work left, fewer actions, then less optional removal. Exact ties use the fixed command order, or Carry under Choose. Every policy uses the same second-piece solver for a given starting set of bodies. The numbers cover only these simulations. Choosing a different body changes the replayed branch. A change to the goal, policy or body restarts at the completed trial. The local address remembers the comparison and stage.</p>
+</details>
+</div>
+<footer><span>CAM_CoProcessor / OFFLINE · SYNTHETIC STOCK</span><span>25 × 9 sites · no machine interface</span></footer>
+</main>
+<script type="application/octet-stream" id="payload">__DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const seq = n => Array.from({length:n}, (_,i)=>i);
+const start = [901,912,2,8,6,0];
+const presets = [
+  ["01  ·  Change the next tolerance", ...start.slice(0,4)],
+  ["02  ·  A different question",901,1102,2,8],
+  ["03  ·  Finish in one action",1221,901,1,8],
+  ["04  ·  The cost of forgetting",901,912,1,3],
+  ["05  ·  An undeclared success",901,912,6,3],
+  ["06  ·  Only another branch changes",951,1081,2,8],
+  ["07  ·  A deeper old mark",917,905,5,8],
+  ["08  ·  A shared strategy",901,912,5,7]
+];
+const names = ["Reset","Radius when known","Carry","Witness","Average future","Best blind","Choose","Plan both","Known"];
+const reasons = [
+ "Optimize A on its own. Start B with all eight bodies possible, even if an observation on A ruled some out.",
+ "Optimize A on its own. Keep the radius only if every survivor agrees on it. Forget other distinctions.",
+ "Optimize A on its own. Retain every distinction earned on A when choosing what to do on B.",
+ "Spend both actions on the witness at the left of A. The first reading and a probe of its ring identify the body. Work on B with that knowledge.",
+ "Price the consequences of each possible A plan using average performance over 900 fitting goals. The plan has no advance knowledge of this B.",
+ "Use the distribution of all 720 comparison goals in hindsight. This benchmark knows their mix but cannot anticipate the particular B in this trial.",
+ "Choose between Carry and Witness for this goal pair, using the same strategy for all eight bodies.",
+ "Optimize both jobs together. A question on the first piece earns its cost when it improves the second piece enough.",
+ "Start with the exact body already known. This privileged comparison pays no actions for identification."
+];
+const labels=["Start","A · 1","A · 2","Handoff","B · 1","B · 2","Survey"];
+const cursor=[62,112], expanded=[false,false];
+const bodies=seq(8);
+const bit=i=>1<<i;
+const live=m=>bodies.filter(i=>m&bit(i));
+const list=m=>live(m).map(i=>i+1).join(", ");
+const radius=m=>m<16?15:(m&15)?255:240;
+const coord=s=>`(${s%25},${Math.floor(s/25)})`;
+const looser=b=>Math.floor((b-1)/10)%2;
+const changed=b=>b+(looser(b)?-10:10);
+let state=start.slice(), data, stages;
+function demand(ok){if(!ok) throw Error("The trial data is incomplete. Download a fresh copy.")}
+async function readArchive() {
+ if(!globalThis.DecompressionStream)throw Error("Open this file in a current browser with DecompressionStream support.");
+ const raw=Uint8Array.from(atob($("payload").textContent.trim()), c=>c.charCodeAt(0));
+ const file=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
+ const view=new DataView(file);
+ demand(new TextDecoder().decode(new Uint8Array(file,0,8))==="CAMPAIR1");
+ let p=8;
+ function number(){const v=view.getUint32(p,true); p+=4; return v}
+ const n=number(), k=number(), m=number(), paths=number(), rows=number(), grids=number();
+ demand(n===720&&k===10&&m===21&&paths===685&&rows===19069&&grids===1882);
+ function words(count){
+    const res=new Uint16Array(count);
+    for(let i=0;i<count;i++,p+=2)res[i]=view.getUint16(p,true);
+    return res;
+ }
+ function bytes(count){const res=new Uint8Array(file,p,count); p+=count;return res}
+ const book={
+    ends:words(2*paths), masks:words(m), first:words(n*k*8), second:words(n*m*8),
+    traces:words(rows*12), fixed:bytes(n*5), joint:bytes(n*n), bands:bytes(n*450), stock:bytes(grids*225)
+ };
+ demand(p===file.byteLength);
+ return book;
+}
+function action(code) {
+ if(!code)return {kind:"Stop",name:"Stop",short:"stop"};
+ if(code<=225)return {kind:"Probe",name:"Probe "+coord(code-1),short:"probe "+coord(code-1),from:code-1,to:code-1};
+ const id=(code-226)%685,d=Math.floor((code-226)/685)+1,from=data.ends[id*2],to=data.ends[id*2+1];
+ const kind=from===to?"Dwell":"Sweep", where=coord(from)+(from===to?"":"→"+coord(to));
+ return {kind,from,to,d,name:`${kind} ${where} at ${d}`,short:`${kind.toLowerCase()} ${where} at ${d}`};
+}
+function strategy(a,b,method) {
+ const packed=data.joint[(a-901)*720+b-901],fixed=(a-901)*5;
+ if(method===8)return packed>>1;
+ const offset=[0,0,0,1,2,3,packed&1,0,4][method-1];
+ return data.fixed[fixed+offset];
+}
+function trace(id){
+ demand(id>0&&id<19069);
+ return data.traces.subarray(id*12,id*12+12);
+}
+function indexB(goal,prior) {
+ const k=data.masks.indexOf(prior);
+ demand(k>=0);
+ return 8*((goal-901)*21+k);
+}
+function delivered(mask,method) {
+ return method===1?255:method===2?radius(mask):mask;
+}
+function outcome(a,b,i,p) {
+ const tree=strategy(a,b,p),base=((a-901)*10+tree)*8;
+ const first=j=>trace(data.first[base+j]);
+ const row=first(i), prior=delivered(row[5],p);
+ const other=indexB(b,prior);
+ const second=j=>trace(data.second[other+j]);
+ const A={goal:a,prior:p===9?bit(i):255,member:first,row};
+ const B={goal:b,prior,member:second,row:second(i)};
+ return [A,B];
+}
+function score(a,b,p) {
+ let A=0,B=0;
+ for(const i of bodies) {
+   const [u,v]=outcome(a,b,i,p);
+   A+=u.row[6]*u.row[7];B+=v.row[6]*v.row[7];
+ }
+ return [A,B];
+}
+function limit(g) {
+ const ix=450*(g-901);
+ return {low:data.bands.subarray(ix,ix+225), high:data.bands.subarray(ix+225,ix+450)};
+}
+const actions=r=>r[1]?2:1;
+function surface(piece,s,eye,selected){
+ const {low,high}=limit(piece.goal);
+ const support=s<0?0:s?piece.row[3+s]:piece.prior;
+ const candidates=s<0?[]:eye?[selected]:live(support);
+ const grids=candidates.map(j=>{
+    const alt=piece.member(j), id=s===0?0:alt[9+s];
+    demand(id<1882);
+    return data.stock.subarray(id*225,id*225+225);
+ });
+ const totals=grids.map(z=>{
+    let need=0, extra=0;
+    for(let pos=0;pos<225;pos++) {
+       const d=z[pos]-low[pos];
+       need+=Math.max(0,-d);
+       extra+=Math.max(0,d);
+    }
+    return [need,extra];
+ });
+ const unique=xs=>Array.from(new Set(xs)).sort((a,b)=>a-b);
+ const possibilities=seq(225).map(pos=>unique(grids.map(z=>z[pos])));
+ const work=unique(totals.map(t=>t[0])), optional=unique(totals.map(t=>t[1]));
+ return {low,high,support,possibilities,work,optional};
+}
+const sx=i=>36+(i%25)*26,sy=i=>15+Math.floor(i/25)*26;
+function depthLabel(arr){return arr.length?arr.join(" or "):"not started"}
+function paintGrid(id,piece,s,stock,eye) {
+ const k=Number(id==="B");
+ const {low,high,possibilities}=stock;
+ const x=sx,y=sy;
+ let svg=`<defs><pattern id="diag${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+ <rect width="8" height="8" fill="#326364"/><rect width="3.7" height="8" fill="#78dbc5"/></pattern></defs>`;
+ const hasSecond=!!high[120];
+ const marks=seq(Math.max(0,s)).map(j=>action(piece.row[j]).to);
+ for(let i=0;i<225;i++){
+    const choices=possibilities[i],here=choices.length===1?choices[0]:0;
+    const label=`${coord(i)} · required ${low[i]} · limit ${high[i]} · ${eye?"actual":"possible"} depth ${depthLabel(choices)}`;
+    const paint=choices.length>1?"url(#diag"+id+")":here?"#65dac2":high[i]?"#44676a":"#1d3b3f";
+    const ink=low[i]?'stroke="#ff9957" stroke-width="2.6"':'';
+    const digit=choices.length>1?"?":here||"";
+    svg+=`<rect data-cell="${i}" aria-label="${label}" x="${x(i)-12}" y="${y(i)-12}" width="24" height="24" rx="2" fill="${paint}" ${ink}/>`;
+    if(marks.includes(i))continue;
+    if(digit)svg+=`<text class="digit" data-depth-site="${i}" text-anchor="middle" x="${x(i)}" y="${y(i)+5}">${digit}</text>`;
+    else if(high[i])svg+=`<circle cx="${x(i)}" cy="${y(i)}" r="1.5" fill="#9abbb5" pointer-events="none"/>`;
+ }
+ for(let j=0;j<9;j++)svg+=`<text x="8" y="${19+j*26}" text-anchor="middle">${j}</text>`;
+ for(let j=0;j<25;j++)svg+=`<text x="${x(j)}" y="254" text-anchor="middle">${j}</text>`;
+ for(const [col,name] of [[4,"Witness"],[12,"Work 1"],[20,hasSecond?"Work 2":""]])
+    svg+=`<text x="${x(col)}" y="275" text-anchor="middle" class="axis">${name}</text>`;
+ svg+='<g pointer-events="none">';
+ for(let j=0;j<s;j++){
+    const {from,to}=action(piece.row[j]);
+    const earlier=j<s-1;
+    svg+=`<g opacity="${earlier ? .78:1}">`;
+    if(from!==to){
+      const dx=x(to)-x(from),dy=y(to)-y(from),len=Math.hypot(dx,dy);
+      const offset=`M${x(from)+9*dy/len} ${y(from)-9*dx/len} L${x(to)+9*dy/len} ${y(to)-9*dx/len}`;
+      const d=offset;
+      svg+=`<path stroke="#173235" stroke-width="4" stroke-linecap="round" d="${d}"/><path class="line" style="stroke-width:2" d="${d}"/>`;
+    }
+    svg+='</g>';
+ }
+ for(const [j,to] of marks.entries()) {
+    if(j!==marks.lastIndexOf(to))continue;
+    const value=possibilities[to].length===1?String(possibilities[to][0]):"?";
+    svg+=`<circle class="mark ${j<s-1?"older":""}" cx="${x(to)}" cy="${y(to)}" r="9.8"/>
+      <text data-depth-site="${to}" x="${x(to)}" y="${y(to)+4.8}" font-weight="bold" text-anchor="middle" style="fill:white;font-size:${value.length>1?12:14}px">${value}</text>`;
+ }
+ svg+='</g><rect id="sel'+id+'" pointer-events="none" fill="none" width="25" height="25" rx="3" stroke="#fdfffe" stroke-width="2.3" stroke-dasharray="4 2"/>';
+ const grid=$("grid"+id);
+ grid.innerHTML=svg;
+ function inspect(cell) {
+    cursor[k]=cell;
+    const mark=$("sel"+id);
+    mark.setAttribute("x",x(cell)-12.5);mark.setAttribute("y",y(cell)-12.5);
+    const side=s<0?"Goal only":(eye?"Actual ":"Possible ")+depthLabel(possibilities[cell]);
+    const band=high[cell]?(low[cell]?"Need "+low[cell]:"Optional")+" · limit "+high[cell]:"Protected · limit 0";
+    $("site"+id).innerHTML=`<b>${coord(cell)}</b><span>${band}</span><strong>${side}</strong>`;
+    grid.setAttribute("aria-label",`Piece ${id}, ${coord(cell)}. ${band}. ${side}. Arrow keys inspect cells.`);
+ }
+ const viewport=grid.parentNode;
+ const zoom=$("zoom"+id);
+ function sizeMap() {
+   viewport.classList.toggle("expanded",expanded[k]);
+   zoom.textContent=expanded[k]?"Fit map":"Enlarge";
+   zoom.setAttribute("aria-label",zoom.textContent+" "+id);
+   zoom.setAttribute("aria-pressed",expanded[k]);
+   if(expanded[k])viewport.scrollLeft=x(cursor[k])*grid.clientWidth/676-viewport.clientWidth/2;
+ }
+ zoom.onclick=()=>{expanded[k]=!expanded[k];sizeMap()};
+ inspect(cursor[k]);sizeMap();
+ grid.onclick=evt=>{
+    const v=evt.target.getAttribute("data-cell");
+    if(v===null)return;
+    inspect(Number(v));
+ };
+ grid.onkeydown=evt=>{
+    if(evt.altKey||evt.ctrlKey||evt.metaKey||evt.shiftKey)return;
+    let x=cursor[k]%25,y=Math.floor(cursor[k]/25);
+    switch(evt.key){
+     case "ArrowUp": y=Math.max(0,y-1);break;
+     case "ArrowDown":y=Math.min(8,y+1);break;
+     case "ArrowLeft":x=Math.max(0,x-1);break;
+     case "ArrowRight":x=Math.min(24,x+1);break;
+     case "Home":x=0;break;
+     case "End":x=24;break;
+     default:return;
+    }
+    evt.preventDefault();evt.stopPropagation();inspect(y*25+x);
+    if(expanded[k]){
+      const mid=sx(cursor[k])*grid.clientWidth/676;
+      if(mid-22<viewport.scrollLeft)viewport.scrollLeft=mid-22;
+      if(mid+22>viewport.scrollLeft+viewport.clientWidth)viewport.scrollLeft=mid+22-viewport.clientWidth;
+    }
+ };
+}
+function interval(z) {return z.length===1?String(z[0]):z[0]+"–"+z[z.length-1]}
+function pieceView(id,piece,s,end,eye,selected){
+ const {goal,row,prior}=piece;
+ const pane=$(id),blank=s<0,complete=s===actions(row);
+ const stock=surface(piece,s,eye,selected);
+ const {low,high,support,work,optional}=stock;
+ const status=end?row[6]?"Accepted":row[7]?"Pass · undeclared":"Incomplete":complete?row[6]?"Declared":"Undeclared":blank?"Goal only":s===0?"New blank":"In progress";
+ const result=end?row[6]?"yes":row[7]?"held":"no":"";
+ const steps=Math.max(s,0);
+ const startMask=blank?"—":prior;
+ const describe=blank?"Handoff pending":`${live(support).length} possible · mask ${support}`;
+ const workText=blank?"Depth starts at zero when piece B begins.":`${eye?"Actual":"Possible"} · ${interval(work)} left · ${interval(optional)} optional`;
+ const messages=seq(steps).map(j=>`<div class="entry"><span><b>${j+1}</b>  ${action(row[j]).name}</span><span class="read">Read ${row[j+2]} · ${live(row[4+j]).length} possible</span></div>`);
+ if(s<1)messages.push(`<span class="none">${blank?"No action until the handoff.":"Fresh surface. No readings yet."}</span>`);
+ if(s===1&&complete)messages.push('<span class="none">Stopped after one action. No further charge.</span>');
+ const survey=end?(row[7]?"Survey passed":"Survey failed"):"Survey pending";
+ const dataRow={
+    goal,prior:blank?"":prior,mask:support||"",visible:steps,
+    codes:Array.from(row.slice(0,steps)).join(","),readings:Array.from(row.slice(2,2+steps)).join(","),
+    work:blank?"":interval(work),optional:blank?"":interval(optional),declared:complete?row[6]:"",survey:end?row[7]:""
+ };
+ Object.assign(pane.dataset,dataRow);
+ const t=Math.max(...low);
+ pane.innerHTML=`<div class="sub"><span class="kicker">Piece ${id} / ${goal}</span><span>Start mask ${startMask}</span><button class="zoom" id="zoom${id}"></button></div>
+ <div class="headline"><h2>Depth ${t} · limit ${high[112]}</h2><span class="chip" data-result="${result}">${status}</span></div>
+ <div class="viewport"><svg id="grid${id}" viewBox="0 0 676 281" class="grid" tabindex="0" role="group"></svg></div>
+ <div class="site" id="site${id}"></div>
+ <div id="log${id}" class="log">${messages.join("")}</div>
+ <div class="band"><div class="chips" aria-label="Possible bodies ${list(support)||"pending"}">${bodies.map(j=>`<i class="${support&bit(j)?"alive":""}">${j+1}</i>`).join("")}</div><span>${describe}</span></div>
+ <div class="measure">${workText}${blank?"":" · "+survey}</div>`;
+ paintGrid(id,piece,s,stock,eye);
+}
+function describeEffect(a,b,p,i) {
+ const alt=changed(b), dir=looser(b)?"Tighten":"Loosen";
+ const first=j=>outcome(a,b,j,p)[0].row;
+ const other=j=>outcome(a,alt,j,p)[0].row;
+ const differs=j=>first(j)[0]!==other(j)[0]?1:first(j)[1]!==other(j)[1]?2:0;
+ const changedHere=differs(i), rest=bodies.filter(j=>differs(j)>0).length;
+ const [A,B]=score(a,b,p), [u,v]=score(a,alt,p);
+ let text=`<b>${names[p-1]}</b> · ${dir} B to ${alt} and `;
+ if(state[4]===0&&rest&&!bodies.some(j=>differs(j)===1))
+   text+=`A’s continuation changes for ${rest} of the eight bodies. The opening stays the same.`;
+ else if(changedHere)text+=`A’s ${changedHere===1?"opening":"second action"} changes from ${action(first(i)[changedHere-1]).short} to ${action(other(i)[changedHere-1]).short}.`;
+ else if(rest)text+=`A changes on ${rest} other ${rest===1?"body":"bodies"}. This branch stays the same.`;
+ else text+="the entire A plan stays the same.";
+ $("effect").innerHTML=text+` <b>${A+B} → ${u+v}</b> of 16 accepted at the end.`;
+}
+function splits(a,b,r,s,p) {
+ const el=$("split");
+ el.hidden=!(a===901&&(b===912||b===1102)&&s>=1&&r[0]===2003&&r[2]===2&&r[4]===102);
+ if(el.hidden){el.replaceChildren();return}
+ function count(m){
+    // Widen the planning prior, but score only members in the original branch.
+    const base=indexB(b,delivered(m,p));
+    return live(m).reduce((sum,i)=>sum+trace(data.second[base+i])[6],0);
+ }
+ const c=count(6)+count(96),v=count(34)+count(68);
+ el.innerHTML=`<h3>Two ways to split the same four bodies</h3>
+ <p>The first reading of 2 leaves bodies 2, 3, 6 and 7. Compare two possible next moves. Count B across those four trials after applying ${p===1?"Reset":p===2?"Radius when known":"full memory"}.</p>
+ <p><b>Probe (12,2)</b> to learn the radius. The groups are {2,3} and {6,7}. <b>${c} of 4</b> accepted on B.</p>
+ <p><b>Dwell on the witness at 4</b> to learn the response. The groups are {2,6} and {3,7}. <b>${v} of 4</b> accepted on B.</p>`;
+}
+function policies(a,b,selected) {
+ for(const [j,name] of names.entries()){
+   const p=j+1, [x,y]=score(a,b,p),btn=$("method"+p);
+   btn.dataset.total=x+y;
+   btn.dataset.a=x;btn.dataset.b=y;
+   btn.setAttribute("aria-pressed",p===selected);
+   btn.setAttribute("aria-label",`${name}. Accepted ${x} on A and ${y} on B out of eight each.`);
+   btn.innerHTML=`<span>${name}</span><b>${x}</b><b>${y}</b><span class="meter"><i style="width:${6.25*x}%"></i><i style="width:${6.25*y}%"></i></span><b>${x+y} /16</b>`;
+ }
+ $("policy").textContent=names[selected-1]+" · this trial";
+ let message=reasons[selected-1];
+ if(selected===7)message+=` The selected strategy is <b>${data.joint[(a-901)*720+b-901]&1?"Witness":"Carry"}</b> for everyone.`;
+ $("reason").innerHTML=message;
+}
+function readState(){
+ const parts=location.hash.slice(1).split(".");
+ if(parts.length!==6||!parts.every(f=>/^(?:0|[1-9]\d{0,3})$/.test(f)))return start.slice();
+ const bounds=[[901,1620],[901,1620],[1,8],[1,9],[0,6],[0,1]];
+ const values=parts.map(Number);
+ return values.every((v,i)=>v>=bounds[i][0]&&v<=bounds[i][1])?values:start.slice();
+}
+function render() {
+ const [a,b,body,p,,eye]=state, i=body-1;
+ const [u,v]=outcome(a,b,i,p);
+ const na=actions(u.row),nb=actions(v.row);
+ stages=seq(7).filter(k=>!(k===2&&na===1||k===5&&nb===1));
+ if(!stages.includes(state[4]))state[4]--;
+ const phase=state[4],sa=Math.min(phase,na),sb=phase<3?-1:Math.min(phase-3,nb);
+ const isEnd=phase===6;
+ const chosen=presets.findIndex(t=>t.slice(1).every((v,k)=>state[k]===v));
+ $("examples").value=String(chosen);
+ $("body").value=String(body);
+ $("aNum").value=a;$("bNum").value=b;
+ for(const [id,on] of [["tight",!looser(b)],["loose",!!looser(b)],["estimate",!eye],["actual",!!eye]])
+    $(id).setAttribute("aria-pressed",on);
+ for(const k of seq(7)) {
+   const btn=$("step"+k);
+   btn.hidden=!stages.includes(k);btn.setAttribute("aria-pressed",phase===k);
+ }
+ $("prev").disabled=phase===0;$("next").disabled=isEnd;
+ const used=sa+Math.max(0,sb);
+ $("used").textContent=`${used} / 4 actions spent`;
+ describeEffect(a,b,p,i);
+ pieceView("A",u,sa,phase>=3,eye,i);
+ pieceView("B",v,sb,isEnd,eye,i);
+ if(phase<3)$("handoff").innerHTML="<b>Before handoff</b> · B’s requirements are visible. The next plan depends on what A reveals.";
+ else {
+   const old=u.row[5],now=v.prior;
+   $("handoff").innerHTML=`<b>Handoff</b> · A leaves {${list(old)}}. ${old===now?"B keeps that set.":`B begins with {${list(now)}}.`} New blank, two new actions. The survey stays with the evaluator.`;
+ }
+ policies(a,b,p);
+ const count=Number(phase>=3)*u.row[6]*u.row[7]+Number(isEnd)*v.row[6]*v.row[7];
+ $("trial").dataset.total=count;
+ $("trial").innerHTML=`<strong>${count} / 2</strong> ${isEnd?"accepted":"confirmed so far"}<span class="score">Body ${body} · ${used} actions</span>`;
+ splits(a,b,u.row,sa,p);
+ const fragment="#"+state.join(".");
+ if(location.hash!==fragment)history.replaceState(null,"",fragment);
+}
+function pick(idx,value) {
+ state[idx]=value;
+ if(idx<4)state[4]=6;
+ render();
+}
+function jump(step){
+ const target=stages[stages.indexOf(state[4])+step];
+ if(target!==undefined)pick(4,target);
+}
+function init(){
+ const placeholder=new Option("Custom comparison","-1");
+ placeholder.disabled=true;
+ $("examples").add(placeholder);
+ presets.forEach(([text],i)=>$("examples").add(new Option(text,String(i))));
+ $("examples").onchange=()=>{
+   const option=presets[Number($("examples").value)];
+   if(option){state=[...option.slice(1),6,0];cursor[0]=62;cursor[1]=112;render()}
+ };
+ for(const i of bodies) {
+   const description=`Body ${i+1} · R${1+(i>>2)} · gain ${i&2?"⅔":"1"} · loss ${i&1}`;
+   $("body").add(new Option(description,String(i+1)));
+ }
+ $("body").onchange=()=>pick(2,Number($("body").value));
+ for(const [i,id] of ["aNum","bNum"].entries()){
+   const input=$(id);
+   const change=()=>{
+     const num=input.valueAsNumber;
+     if(Number.isInteger(num)&&num>=901&&num<=1620&&state[i]!==num)pick(i,num);
+     else input.value=state[i];
+   };
+   input.onchange=change;
+   input.onkeydown=e=>{if(e.key==="Enter")change();if(e.key==="Escape")input.value=state[i]};
+ }
+ $("tight").onclick=()=>pick(1,state[1]-10*looser(state[1]));
+ $("loose").onclick=()=>pick(1,state[1]+10*(1-looser(state[1])));
+ $("estimate").onclick=()=>pick(5,0);
+ $("actual").onclick=()=>pick(5,1);
+ $("prev").onclick=()=>jump(-1);
+ $("next").onclick=()=>jump(1);
+ for(const [k,text] of labels.entries()){
+   const btn=document.createElement("button");
+   btn.dataset.phase=k;btn.id="step"+k;btn.textContent=text;
+   btn.onclick=()=>pick(4,k);
+   $("stages").append(btn);
+ }
+ for(let p=1;p<=9;p++) {
+   const btn=document.createElement("button");
+   btn.dataset.policy=p;btn.id="method"+p;btn.className="policyrow";btn.onclick=()=>pick(3,p);
+   $("methods").append(btn);
+ }
+ document.addEventListener("keydown",event=>{
+   if(event.target.matches("input,select,textarea")||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+   if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+      event.preventDefault();jump(event.key==="ArrowLeft"?-1:1);
+   }
+ });
+ window.addEventListener("hashchange",()=>{state=readState();render()});
+ state=readState();
+ render();
+ $("app").hidden=false;
+ $("error").hidden=true;
+ document.documentElement.dataset.ready="yes";
+}
+readArchive().then(book=>{data=book;init()}).catch(error=>{
+ $("error").textContent="Unable to load the replay. Save the complete HTML and open it in a current browser. "+
+   (globalThis.DecompressionStream?"The embedded data may be incomplete.":error.message);
+});
+</script>
+</body>
+</html>

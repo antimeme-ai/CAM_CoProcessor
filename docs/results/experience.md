@@ -4,6 +4,10 @@ A tool making one piece at a time kept the evidence it gathered and earned **1,4
 
 These are results of the [two-piece experiment](../EXPERIENCE.md) on a finite simulator. A trial starts with an unfamiliar body, two fresh blanks and two actions per blank. Both jobs count. The tool can cut or measure. An accepted piece needs both a declaration by the tool and a passing independent survey. Eight bodies and 518,400 ordered pairs of goals give **8,294,400 pieces per policy**. The repeated cases share bodies and shapes. They describe a catalogue exactly and provide no sample of real production rates.
 
+[![Investigate a pair of trials in the offline replay](experience/learn.png)](experience/pairs.html)
+
+[Download the replay](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/experience/pairs.html) and open it locally in a recent browser. Try **A · 1**. The first reading of 2 leaves four explanations. Inspect the site at (12,2). Its possible depths are 0 and 2, even though the depth under the reading marker is certain. Switch between **Tool estimate** and **Actual**. Only the evaluator can see the latter. The [run guide](../EXPERIENCE_RUN.md#rebuild-the-offline-replay) explains how to reproduce this file.
+
 ## One observation, two different questions
 
 Try [the recorded examples](experience/examples.txt) or run these from a checkout.
