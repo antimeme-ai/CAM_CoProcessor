@@ -1,0 +1,7 @@
+# 0051 · 2026-12-29 · Replay the stock before packing it
+
+The layout test first failed because the native command did not exist. The Python import failed before there was an exporter. The new `cam-life layout` passes a separate geometric enumeration. `CAM_PAIR_RUN=outputs/experience/full python3 -m unittest tests.test_pairs` now runs nine tests. The exporter checks the layout and three original tables, reconstructs the surface after each request and checks the chosen tree and counts for every policy on every pair. The browser test fails at navigation while the template is absent.
+
+The [independent review](../docs/reviews/15_pair_export.md) reconstructed all 69,240 records. It also exposed a validation gap. Replacing two stock references with a shifted diamond kept both endpoint readings and the totals unchanged. The new regression first failed with `ValueError not raised`. Now the exporter checks every referenced surface against its replay and checks the stock table. The reviewer reran the substitution, tried blank replacements and changed members admitted by partial forgetting. All were rejected. The unmodified 2,087,040 bytes are unchanged.
+
+The viewer can now use 19,068 distinct histories and 1,882 grids, including blank stock. Carry or Witness is selected across the eight bodies once per pair. Bind the browser to the stored selection, including in the case where a different choice would have helped the selected body.

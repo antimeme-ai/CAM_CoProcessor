@@ -1,0 +1,7 @@
+# Pair export · Check the two surface references
+
+I decoded the 2,087,040-byte payload from the [exporter](../../scripts/pairs.py) independently and joined it to the three pinned study tables. I recomputed footprints by distance from each site to the closest point on the segment. Both grids, endpoint readings and material counts matched all 34,680 A and 34,560 B member records. All nine tree selections matched on all 518,400 pairs. Recomputing the complete strategy key gave 350,766 Witness, 167,634 Carry and zero exact ties. The eight Python tests and the Rust layout test passed. The input checks bind the exact layout and all three tables before interpretation.
+
+**One internal validation gap.** The original export was correct. In the reviewed version, `verify_refs` compared only the first ten packed fields. On Carry goal 901 body 2, trajectory 936 uses stock grids 83 then 98. Replacing the last two fields with 1095 and 1128 in memory passed both `verify_refs` and `_check_pairs`. These grids shift the diamond center from (12,4) to (12,3). They still read 2 then 3 at (12,4), with W = 6, O = 9 then 14 and no protected loss. At (12,2) they falsely show 2 then 3 instead of zero.
+
+Check all decoded grid references against the surfaces from replay, including the unvisited members introduced by widening. Reject missing or out-of-range stock indices. A regression should keep the readings and survey fields intact while moving the surface. The [plan](../PAIR_VIEW_PLAN.md#6--cases-added-in-review) calls for checking every unpacked reference.

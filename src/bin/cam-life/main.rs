@@ -19,6 +19,7 @@ use std::process::ExitCode;
 const HELP: &str = "cam-life demo
 cam-life trace A B BODY
 cam-life swap GOAL HISTORY OLD NEW
+cam-life layout  (binary grid data on stdout)
 cam-life small DIRECTORY
 cam-life study DIRECTORY
 Goals 1–1620. Bodies 1–8. Histories 0 blank, 1 dwell 5, 2 dwell 7.
@@ -143,6 +144,26 @@ fn swap(out: &mut impl Write, g: Goal, h: u8, old: Body, current: Body) -> io::R
     Ok(())
 }
 
+/// Native fixture data for the offline viewer. See PAIR_VIEW_PLAN.md.
+fn layout(out: &mut impl Write) -> io::Result<()> {
+    let mut buffer = Vec::with_capacity(8 + 685 * 4 + 720 * 450);
+    buffer.extend_from_slice(b"CAMGRID1");
+    for number in 901..=1620 {
+        let p = Goal::by_id(number).unwrap().problem();
+        if number == 901 {
+            for (_, segment) in p.segments() {
+                let (a, b) = segment.ends();
+                for site in [a, b] {
+                    buffer.extend_from_slice(&(site.0 as u16).to_le_bytes());
+                }
+            }
+        }
+        buffer.extend(p.bands().iter().map(|b| b.lo));
+        buffer.extend(p.bands().iter().map(|b| b.hi));
+    }
+    out.write_all(&buffer)
+}
+
 fn run() -> io::Result<()> {
     let raw: Vec<_> = std::env::args_os().skip(1).collect();
     if let [s, dir] = raw.as_slice()
@@ -158,6 +179,7 @@ fn run() -> io::Result<()> {
     match args.as_slice() {
         [s] if s == "--help" => writeln!(out, "{HELP}"),
         [s] if s == "demo" => demo(out),
+        [s] if s == "layout" => layout(out),
         [s, a, b, c] if s == "trace" => {
             let (a, b, body) = (goal(a)?, goal(b)?, body(c)?);
             let (first, second) = pairs::planned(&a.problem(), &b.problem());
