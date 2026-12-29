@@ -47,6 +47,13 @@ def main():
     )
     model.add_argument("deploy", type=Path)
     model.add_argument("output", type=Path)
+    scoring = commands.add_parser(
+        "score", help="evaluate both frozen forecasts against the held trials"
+    )
+    scoring.add_argument("base", type=Path, help="grids and all six outcome banks")
+    scoring.add_argument("deploy", type=Path)
+    scoring.add_argument("published", type=Path, help="contains ordinary/ and hybrid/")
+    scoring.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "fit":
         from .experiment import learn
@@ -60,6 +67,10 @@ def main():
         from .forecast import hybrid
 
         hybrid(args.base, args.deploy, args.ordinary, args.output, args.development)
+    elif args.command == "score":
+        from .evaluation import scoring
+
+        scoring(args.base, args.deploy, args.published, args.output)
     elif args.command == "export":
         from .forecast import export
 

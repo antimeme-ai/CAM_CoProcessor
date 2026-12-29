@@ -215,6 +215,26 @@ class Menu:
         return out
 
 
+def check_effort(a, b):
+    # At most 225 probes and 685 segments at each of 16 depths. The first
+    # observation has at most four distinct readings. A also expands one
+    # representative blank probe. Check bounds before any large sums.
+    for work, probe in ((a, 1), (b, 0)):
+        admitted, reps, seconds = work[:, 3:6].T
+        require(
+            np.all((admitted >= 225) & (admitted <= 11185) & (reps <= admitted - 225)),
+            "opening counts",
+        )
+        require(np.all(seconds <= 4 * 11185 * (reps + probe)), "continuation count")
+    require(np.all(a[:, 6] == a[:, 4] + 2) and not b[:, 6:].any(), "effort classes")
+    shared, ai, bi = np.intersect1d(a[:, 0], b[b[:, 2] == 255, 0], return_indices=True)
+    if len(shared):
+        first = a[ai]
+        last = b[b[:, 2] == 255][bi]
+        same(first[:, 3:5], last[:, 3:5], "different opening counts on identical blank")
+        same(first[:, 5], last[:, 5] + last[:, 3], "blank probe cost")
+
+
 class Bank:
     def __init__(self, root, goals, fold):
         self.path = Path(root) / fold.name.lower()
@@ -227,6 +247,7 @@ class Bank:
         require(len(e) == len(ea) + len(eb) and np.all(ea[:, 2] == 255), "effort")
         same(eb[:, 0], np.repeat(self.b_ids, 21), "B work")
         same(eb[:, 2], np.tile(MASKS, len(self.b_ids)), "B mask")
+        check_effort(ea, eb)
         same(b[:, :2], eb[:, ::2][:, :2], "B coverage")
         self.b = b.reshape(len(self.b_ids), 21, 13)
         self.d = self.b[:, :, 7]
@@ -242,6 +263,15 @@ class Bank:
             for kind in (1, 2, 3):
                 expected = a_ids if kind != 3 or fold != Fold.LOWERED else a_ids[:0]
                 same(a[a[:, 1] == kind, 0], expected, "missing A control")
+            # Dwell at the witness with request four or five, then the
+            # same ring probe in each possible first-reading group.
+            for kind, commands in (
+                (2, [14337160, 2632, 55, 55, 55, 0]),
+                (3, [16434824, 3317, 55, 55, 55, 55]),
+            ):
+                require(
+                    np.all(a[a[:, 1] == kind, 2:8] == commands), "changed diagnostic"
+                )
             same(
                 a[a[:, 1] == 1, 2:],
                 a[
@@ -326,6 +356,7 @@ def check_trials(plans, t, first):
     same(mask[group], t[:, 11], "final support")
     same(mask[group] * two, t[:, 10], "second support")
     require(not t[:, 15].any(), "protected loss")
+    require(np.all(t[:, [14, 16]] <= 225 * 16), "trial material count")
     same(t[:, 13], t[:, 14] == 0, "survey")
     failures = np.bincount(group, weights=1 - t[:, 13])
     same(t[:, 12], failures[group] == 0, "group declaration")
