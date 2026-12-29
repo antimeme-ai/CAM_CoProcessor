@@ -55,8 +55,8 @@ def pair(a, b, *changes):
     return struct.pack("<4sBHH", b"CW01", 2, 1, a) + edit(b, *changes)
 
 
-def run(request):
-    return subprocess.check_output([EXE, "lab"], input=request)
+def run(request, exe=EXE):
+    return subprocess.check_output([exe, "lab"], input=request)
 
 
 class Reader:
@@ -67,8 +67,11 @@ class Reader:
         self.i = len(request)
 
     def get(self, form):
+        size = struct.calcsize("<" + form)
+        if self.i + size > len(self.raw):
+            raise ValueError("short lab response")
         fields = struct.unpack_from("<" + form, self.raw, self.i)
-        self.i += struct.calcsize("<" + form)
+        self.i += size
         return fields
 
     def end(self):
@@ -88,7 +91,25 @@ class Forecast:
 
     @classmethod
     def read(cls, reader):
-        return cls(*reader.get("3B2H"), reader.get("12H"), reader.get("21B"))
+        f = cls(*reader.get("3B2H"), reader.get("12H"), reader.get("21B"))
+        if f.student not in CODES[:-1] or f.hybrid not in CODES[:-1]:
+            raise ValueError("inactive forecast")
+        if not (
+            1 <= f.parts <= 4 and 1 <= f.n <= 1532 and all(h <= 8 * f.n for h in f.sums)
+        ):
+            raise ValueError("geometry forecast")
+        if f.parts == 1:
+            if f.distance >= 65535 or f.declarations != (255,) * 21:
+                raise ValueError("nearest forecast")
+        elif (
+            f.distance != 65535
+            or f.n != 1
+            or any(
+                n > m.bit_count() for n, m in zip(f.declarations, SUPPORTS, strict=True)
+            )
+        ):
+            raise ValueError("exact forecast")
+        return f
 
 
 def forecasts(*jobs):
@@ -113,7 +134,18 @@ class Step:
     @classmethod
     def read(cls, r):
         *values, n = r.get("H6B")
-        return cls(*values, *r.get(f"{n}s225s"))
+        step = cls(*values, *r.get(f"{n}s225s"))
+        if not (
+            1 <= step.code <= 11185
+            and max(step.start, step.end, *step.touch) < 225
+            and step.depth <= 16
+            and step.reading <= 16
+            and max(step.surface) <= 16
+            and step.surface[step.end] == step.reading
+            and (step.code <= 225) == (step.depth == 0) == (n == 0)
+        ):
+            raise ValueError("invalid physical step")
+        return step
 
 
 @dataclass(frozen=True)
@@ -126,9 +158,24 @@ class Trial:
     steps: tuple
 
     @classmethod
-    def read(cls, r):
-        body, n, *score = r.get("4B3H")
-        return body, cls(*score, tuple(Step.read(r) for _ in range(n)))
+    def read(cls, r, prior):
+        body, n, mask, declared, remaining, lost, optional = r.get("4B3H")
+        if not (
+            1 <= body <= 8
+            and n <= 2
+            and declared in (0, 1)
+            and not lost
+            and not (declared and remaining)
+        ):
+            raise ValueError("invalid trial outcome")
+        steps = tuple(Step.read(r) for _ in range(n))
+        for step in steps:
+            if step.mask & ~prior or not step.mask & (1 << (body - 1)):
+                raise ValueError("invalid observation group")
+            prior = step.mask
+        if mask != prior:
+            raise ValueError("invalid terminal support")
+        return body, cls(mask, declared, remaining, lost, optional, steps)
 
     def track(self, body):
         fields = [v for s in self.steps for v in (s.code, s.reading, s.mask)]
@@ -159,9 +206,25 @@ class Tree:
         if identity != key or n > 4:
             raise ValueError("tree identity or shape")
         branches = tuple(r.get("2BH") for _ in range(n))
-        trials = dict(Trial.read(r) for _ in range(prior.bit_count()))
+        trials = dict(Trial.read(r, prior) for _ in range(prior.bit_count()))
         if tuple(trials) != tuple(b for b in range(1, 9) if (1 << (b - 1)) & prior):
             raise ValueError("entry support")
+        for t in trials.values():
+            if t.steps:
+                start = t.steps[0]
+                second = t.steps[1].code if len(t.steps) > 1 else 0
+                if (
+                    start.code != first
+                    or (start.reading, start.mask, second) not in branches
+                ):
+                    raise ValueError("branch and paid requests disagree")
+            elif first:
+                raise ValueError("missing first action")
+            group = [s for b, s in trials.items() if t.mask & (1 << (b - 1))]
+            if any(s.mask != t.mask for s in group) or t.declared != int(
+                all(s.remaining == 0 for s in group)
+            ):
+                raise ValueError("inconsistent observation group")
         return cls(first, branches, trials)
 
     def commands(self):
@@ -186,16 +249,31 @@ class Experiment:
     original: bytes
     before: dict
     after: dict
+    reduced: Forecast | None = None
+    limits: bytes | None = None
+    original_limits: bytes | None = None
 
     @classmethod
     def read(cls, request, response):
         r = Reader(request, response)
         predict = Forecast.read(r)
+        extra = ()
+        if request[4] == 4:
+            extra = (Forecast.read(r), *r.get("225s225s"))
+        elif request[4] != 2:
+            raise ValueError("expected a pair")
         grids = r.get("450s450s225s")
         before = {k: Tree.read(r, k, 255) for k in CODES}
         after = {m: Tree.read(r, m, m) for m in SUPPORTS}
         r.end()
-        return cls(predict, *grids, before, after)
+        result = cls(predict, *grids, before, after, *extra)
+        counts = tuple(
+            sum(t.declared for t in tree.trials.values()) for tree in after.values()
+        )
+        for view in (predict, result.reduced):
+            if view is not None and view.parts != 1 and view.declarations != counts:
+                raise ValueError("physical and exact forecasts disagree")
+        return result
 
     def joined(self, k, body):
         a = self.before[k].trials[body]

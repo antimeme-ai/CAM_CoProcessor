@@ -40,7 +40,7 @@ The comparison assumes the same compiler and target as the released file. Rust 1
 
 ```sh
 python3 - <<'PY'
-from tests.lab import Experiment, pair, run
+from scripts.workbench.protocol import Experiment, pair, run
 for job in (pair(3921, 4517), pair(3921, 4517, (116, 1))):
     result = Experiment.read(job, run(job))
     k = result.forecast.hybrid

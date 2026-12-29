@@ -14,7 +14,16 @@ import numpy as np
 from scripts import pairs
 from scripts.advance.data import Bank, Fold, Goals
 from scripts.advance.prices import Rows
-from tests.lab import BASE, CODES, EXE, SUPPORTS, Experiment, build, pair, run
+from scripts.workbench.protocol import (
+    BASE,
+    CODES,
+    EXE,
+    SUPPORTS,
+    Experiment,
+    build,
+    pair,
+    run,
+)
 
 
 @lru_cache(maxsize=96)

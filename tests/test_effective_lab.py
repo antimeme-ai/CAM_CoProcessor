@@ -9,7 +9,18 @@ from pathlib import Path
 import numpy as np
 
 from scripts.advance.data import Goals
-from tests.lab import BASE, EXE, GOALS, Forecast, Reader, batch, build, edit, pair, run
+from scripts.workbench.protocol import (
+    BASE,
+    EXE,
+    GOALS,
+    Forecast,
+    Reader,
+    batch,
+    build,
+    edit,
+    pair,
+    run,
+)
 
 
 def extended(raw):

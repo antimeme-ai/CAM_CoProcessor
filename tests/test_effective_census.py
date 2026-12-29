@@ -11,7 +11,7 @@ from scripts.advance.data import Fold, Goals
 from scripts.advance.footprints import END, HIT
 from scripts.effective import census as c
 from scripts.effective.drawings import Kind, audit, effective, groups
-from tests.lab import BASE, EXE, GOALS, build, edit, run
+from scripts.workbench.protocol import BASE, EXE, GOALS, build, edit, run
 from tests.test_effective_lab import batch, expected, extended
 
 

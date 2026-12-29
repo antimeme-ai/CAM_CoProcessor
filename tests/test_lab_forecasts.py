@@ -12,7 +12,17 @@ import numpy as np
 
 from scripts.advance.data import Goals, prices
 from scripts.advance.footprints import components, disconnected
-from tests.lab import BASE, EXE, GOALS, SUPPORTS, batch, build, edit, forecasts, pair
+from scripts.workbench.protocol import (
+    BASE,
+    EXE,
+    GOALS,
+    SUPPORTS,
+    batch,
+    build,
+    edit,
+    forecasts,
+    pair,
+)
 
 
 @unittest.skipUnless(shutil.which("cargo"), "needs Rust")
