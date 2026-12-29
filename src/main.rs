@@ -1,13 +1,16 @@
+mod replay;
+
 use std::io::{self, Write};
 
 use cam_coprocessor::{Action, Body, Case, Episode, Mode, Problem, Purpose, Site, run};
 
-const HELP: &str = "cam [demo | bench | memory | trace TASK BODY POLICY BUDGET]
+const HELP: &str = "cam [demo | bench | memory | replay | trace TASK BODY POLICY BUDGET]
 
 All experiments use abstract grid units. No machine connection.
   demo     two identical starts, then a change of body
   bench    all tasks × bodies × policies × four budgets, as TSV
   memory   transfer across fresh blanks, including a silent swap, as TSV
+  replay   write a self-contained HTML replay to standard output
   trace    print a specific episode, e.g. cam trace 6 1 5 3
 
 Tasks   1 Channel   2 Elbow   3 Step   4 Island   5 Mixed
@@ -219,6 +222,7 @@ fn main() -> io::Result<()> {
         "demo" if args.len() <= 1 => demo(&mut out)?,
         "bench" if args.len() == 1 => bench(&mut out)?,
         "memory" if args.len() == 1 => memory(&mut out)?,
+        "replay" if args.len() == 1 => replay::render(&mut out)?,
         "trace" if args.len() == 5 => trace(&mut out, &args[1..])?,
         "help" | "--help" | "-h" => writeln!(out, "{HELP}")?,
         _ => return Err(io::Error::new(io::ErrorKind::InvalidInput, HELP)),

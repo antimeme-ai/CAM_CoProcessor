@@ -6,6 +6,8 @@ This is a deterministic [finite experiment](../DESIGN_SPEC.md#2-hidden-body-expe
 
 ## Try it
 
+Download [the portable viewer](body/replay.html) and open it locally, or generate it with the commands below. The file embeds all ten trials and uses no network. Use the left and right arrow keys to step. Select a site, then toggle from the tool estimate to actual stock. In experiment 04, select (4,2) after the first cut.
+
 Use stable Rust with edition 2024 support and let chains (1.88+). There are no external crates, datasets or machine interfaces.
 
 ```sh
@@ -17,6 +19,7 @@ target/release/cam trace 7 1 5 3
 target/release/cam trace 9 3 7 8
 target/release/cam memory
 target/release/cam bench
+target/release/cam replay > replay.html
 ```
 
 The four trace arguments select task, body, policy and budget. See `target/release/cam --help`. Every cut includes a sensor reading at the **endpoint**. A probe costs one interaction and measures any single site. A withheld trace marks the physical reading as available only to the evaluator. In all modes a separate full inspection follows the final decision.

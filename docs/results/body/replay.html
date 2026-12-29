@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What did the tool learn? · CAM_CoProcessor</title>
+<style>
+:root{
+  --paper:#f6f5ef; --ink:#142d30; --slate:#536668; --muted:#bad0c9; --line:#cbd2c8;
+  --board:#122f34; --grid:#29474b; --cut:#59dac7; --hot:#ff9b61; --bad:#ff6e62;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1190px,93%);margin:auto;padding:20px 0}
+h1,h2,p{margin:0}
+button,select{cursor:pointer;font:inherit;color:inherit;background:none;border:0}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,svg:focus-visible{
+  outline:3px solid #d87c39;outline-offset:3px
+}
+small,.mono,.mast,.eyebrow,.detail,footer{font:12px/1.5 var(--mono);letter-spacing:.025em}
+.mast,header,.toolbar,.paneltop,.readouts,footer,.story,.switch,.motion,.keys{
+  display:flex;align-items:center;justify-content:space-between;gap:14px
+}
+.mast{border-bottom:1px solid var(--line);padding-bottom:13px;font-weight:600;letter-spacing:.09em}
+.brand{font-size:14px;letter-spacing:0;display:flex;align-items:center;gap:10px}
+.mast span:last-child{color:var(--slate)}
+header{margin:20px 0 24px;align-items:flex-end}
+h1{font-size:clamp(34px,4vw,55px);line-height:1;letter-spacing:-.06em;font-weight:650}
+header p{margin-top:11px;color:var(--slate);font-size:16px}
+label{display:block;color:var(--slate);margin-bottom:5px}
+select{font-size:15px;font-weight:600;width:100%;padding:10px 38px 10px 12px;border:1px solid #aeb8ac;border-radius:4px;background:#fffef9}
+.picker{min-width:290px}
+.toolbar{border-block:1px solid var(--line);padding:11px 0;flex-wrap:wrap}
+.motion{flex:1}
+.arrow,.next,.switch button,.dot{font-size:14px;font-weight:600;padding:9px 14px;border:1px solid var(--line);border-radius:4px}
+.arrow{font-size:20px;padding:3px 11px 6px}
+.next{background:var(--ink);color:#fff;border-color:var(--ink);min-width:114px}
+.next:enabled:hover{background:#285459}
+.switch{gap:0;justify-content:center}
+.switch button{border-radius:4px 0 0 4px;color:var(--slate);white-space:nowrap}
+.switch button+button{border-radius:0 4px 4px 0;border-left:0}
+.switch button[aria-pressed=true]{color:var(--ink);background:#d7eae0;box-shadow:inset 0 -2px #287964}
+.switch button:last-child[aria-pressed=true]{background:#ffe5cf;box-shadow:inset 0 -2px #cc6634}
+#stages{display:flex;align-items:center;gap:2px;max-width:515px;flex:1;justify-content:space-between}
+.dot{border:0;min-width:30px;padding:7px 8px;color:var(--slate);font:13px var(--mono)}
+.dot[aria-current=step]{background:var(--ink);color:white}
+.dot:not([aria-current]):hover,.arrow:enabled:hover,.switch button[aria-pressed=false]:hover{background:#e2e8de}
+.rail{height:1px;background:var(--line);flex:1}
+.story{min-height:100px;justify-content:flex-start;padding:15px 0}
+.story .eyebrow{min-width:118px;color:#226655;margin-left:2px;font-weight:700;letter-spacing:.06em}
+#policy{display:block;color:var(--slate);font-weight:500;letter-spacing:0;font-size:13px;margin-top:3px}
+.story h2{font-size:21px;line-height:1.25;letter-spacing:-.025em;font-weight:650;margin-bottom:4px}
+.story p{color:var(--slate);font-size:15px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.board{background:var(--board);border-radius:8px;color:#f5faf1;padding:16px 21px 13px}
+.paneltop,.readouts{gap:6px;flex-wrap:wrap}
+.paneltop{padding-bottom:11px;border-bottom:1px solid #3c5557}
+.paneltop b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.letter{font:700 13px var(--mono);color:var(--board);background:var(--muted);padding:3px 7px;border-radius:2px;margin-right:8px}
+.tag{color:var(--cut);font:600 13px var(--mono);letter-spacing:.03em}
+.tag.warn{color:#ffb792}
+.board svg{display:block;margin:2px auto 0;width:100%;max-height:clamp(245px,31vh,345px);user-select:none;touch-action:manipulation;cursor:crosshair}
+.detail{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:6px 0 0;min-height:18px}
+.detail b{color:#f3f6e8}
+.readouts{border-top:1px solid #3c5557;padding-top:10px}
+.readouts small{display:block;color:var(--muted);letter-spacing:.07em;font-size:11px}
+.readouts b{font:600 15px/1.4 var(--mono)}
+.readouts div+div{text-align:right}
+.keys{justify-content:flex-start;flex-wrap:wrap;gap:8px 24px;color:var(--slate);font-size:13px;padding:13px 0}
+.keys span{display:inline-flex;align-items:center;gap:7px}
+i{display:inline-block;width:14px;height:14px;border:1px solid #9aaba9;border-radius:2px;background:#486467}
+i.req{border:2px solid #cb622e;background:transparent}
+i.cut{background:var(--cut);border-color:#388576}
+i.range{background:repeating-linear-gradient(130deg,#22595b 0 3px,#6de1c9 3px 5px)}
+i.loss{background:var(--bad);border-color:#bf5036}
+i.pin{border-radius:50%;border:3px solid #142d30;background:var(--hot)}
+.caption{color:var(--slate);font-size:14px;padding:0 0 14px}
+details{border-block:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-size:15px;font-weight:600}
+details p{max-width:80ch;font-size:14px;margin:10px 0 0;color:var(--slate)}
+footer{color:var(--slate);margin:14px 0}
+@media(max-width:900px){
+  header{align-items:flex-start;flex-direction:column;gap:14px}
+  .picker{display:flex;align-items:center;gap:10px;min-width:0}
+  .picker label{margin:0}
+  .motion{min-width:100%}
+  .switch{margin:auto}
+  #stages{max-width:none}
+  .board{padding-inline:13px}
+  .readouts b{font-size:13px}
+}
+@media(max-width:715px){
+  main{width:93%;padding:12px 0}
+  .mast{padding-bottom:10px}
+  .mast span:last-child{font-size:10px;letter-spacing:.02em}
+  .brand{font-size:12px;gap:6px}
+  .brand svg{width:22px}
+  header{margin:13px 0;gap:10px}
+  header p{font-size:14px;margin-top:8px}
+  h1{font-size:clamp(26px,8.5vw,36px)}
+  .picker{width:100%}
+  select{font-size:14px;padding:8px 2px}
+  .toolbar,.motion{gap:8px}
+  .motion{flex-wrap:wrap;justify-content:space-between}
+  .dot{font-size:12px;min-width:21px;padding:6px 4px}
+  #stages{width:100%;flex:auto;order:-1}
+  .next{padding:7px 9px;min-width:auto}
+  .switch{margin:0 0 0 auto}
+  .switch button{font-size:13px;padding:7px 9px}
+  .arrow{padding:1px 9px 3px}
+  .toolbar{display:grid;grid-template-columns:1fr auto 1fr}
+  .motion{display:contents}
+  #stages{grid-column:1/4}
+  .switch{grid-column:2;grid-row:2}
+  .next{grid-column:3;grid-row:2;justify-self:end}
+  .next span{display:none}
+  .arrow{justify-self:start}
+  .story{flex-direction:column;gap:4px;align-items:flex-start}
+  #policy{display:inline;margin-left:12px}.story h2{font-size:19px}
+  .story p{font-size:14px}
+  .panels{grid-template-columns:1fr;gap:10px}
+  .board svg{max-height:220px}
+  .board{padding:12px 13px}
+  .paneltop{padding-bottom:8px}
+  .tag,.readouts b{font-size:12px}
+  .paneltop b{font-size:15px}
+  .detail{font-size:11px;gap:6px}
+  .keys{gap:7px 15px}
+  footer{align-items:flex-start;flex-direction:column;gap:4px;font-size:11px}
+}
+@media(max-width:365px){.switch button{padding-inline:5px;font-size:12px}.mast span:last-child{max-width:90px}}
+</style>
+</head>
+<body>
+<main>
+<div class="mast">
+  <span class="brand"><svg width="30" height="27" viewBox="0 0 30 27" aria-hidden="true">
+    <g fill="none" stroke="#142d30" stroke-width="2.3" stroke-linejoin="round"><path d="M2 8L15 2 28 8 15 14Z"/><path d="M2 13L15 19 28 13M2 18L15 24 28 18"/></g><circle cx="15" cy="8" r="2.3" fill="#dc6338"/>
+  </svg>CAM_CoProcessor</span>
+  <span>01 &nbsp; / &nbsp; BODY &amp; STOCK</span>
+</div>
+<header>
+  <div><h1>What did the tool learn?</h1>
+    <p>Two trials. One material goal. Step through each cut and each observation.</p></div>
+  <div class="picker">
+    <label class="eyebrow" for="scene">EXPERIMENT</label>
+    <select id="scene">
+      <option>01 &nbsp; Same cut, different bodies</option>
+      <option>02 &nbsp; Probe one step too late</option>
+      <option>03 &nbsp; Learn on spare material</option>
+      <option>04 &nbsp; Carry a stale estimate</option>
+      <option>05 &nbsp; Make a preparatory cut</option>
+    </select>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="motion">
+    <button class="arrow" id="prev" title="Previous step" aria-label="Previous step">←</button>
+    <div id="stages" role="group" aria-label="Jump to step"></div>
+    <button class="next" id="next" aria-label="Next step">Next <span>step </span>→</button>
+  </div>
+  <div class="switch" role="group" aria-label="Displayed evidence">
+    <button id="estimate" aria-pressed="true">Tool estimate</button>
+    <button id="truth" aria-pressed="false">Actual stock</button>
+  </div>
+</div>
+<div class="story" aria-live="polite">
+  <div class="eyebrow"><span id="phase"></span><span id="policy"></span></div>
+  <div><h2 id="headline"></h2><p id="story"></p></div>
+</div>
+<noscript>This offline viewer requires JavaScript. Use cam trace for individual trials, cam demo and cam memory for transfer.</noscript>
+<div class="panels" id="panels"></div>
+<div class="keys">
+  <span><i class="req"></i>Required depth</span><span><i></i>Permitted area</span>
+  <span><i class="cut"></i>Removed</span><span><i class="range"></i>Uncertain depth</span>
+  <span><i class="pin"></i>Sensor</span><span><i class="loss"></i>Overcut</span>
+</div>
+<p class="caption" id="caption"></p>
+<details>
+  <summary>How to read these trials</summary>
+  <p>Each square is a site. Dark cells must remain intact. The orange outline marks a required depth. It stays visible after work. A stroke can sweep along a short line or dwell at a point. Both include a depth reading at the endpoint. A probe takes one reading without changing the piece. D is the requested depth. Each interaction costs one decision.</p>
+  <p>In the first two experiments the value of probing and then cutting exactly equals twice the best immediate progress after the first cut. Dual control buys a probe on that tie. Strict rate spends the decision on a cut. Try both second steps.</p>
+  <p>The estimate shows the lowest and highest depth still predicted at each site. A striped cell means the surviving explanations disagree. Select a site or use the arrow keys inside a map to inspect the depth range and goal on both trials. The selected site stays pinned across steps and views. Press Escape to return to the last sensor site. The initial candidate family has two radii and four depth responses. A candidate's radius alone cannot establish its whole behavior.</p>
+  <p>The actual stock is an evaluator view. The policy never gets this map. The final survey checks every site after decisions stop. Acceptance requires a finish request, no missing work and no excess depth. The material model has exact point sensors, integer depths and a fixed response within each run. Its scale is abstract.</p>
+</details>
+<footer><span>CAM_CoProcessor &nbsp; / &nbsp; offline simulation</span><span>Arrow keys step through the trial &nbsp; · &nbsp; No machine connection</span></footer>
+</main>
+<template id="traces">
+<section data-w="17" data-h="9" data-budget="3" data-lo="000000000000000000000000000000000000000000000000000000060000000000000006660000000060000006000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000">
+<article data-body="1" data-radius="1" data-mode="Dual" data-prior="255" data-stop="Finish" data-accepted="true" data-remaining="0" data-lost="0">
+<p data-step="1" data-site="72" data-seen="6" data-mask="17" data-start="72" data-depth="6" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000"></p>
+<p data-step="2" data-site="38" data-seen="0" data-mask="1" data-start="38" data-depth="0" data-purpose="Sense" data-lo="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000"></p>
+<p data-step="3" data-site="81" data-seen="6" data-mask="1" data-start="79" data-depth="6" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000060000006660000006660000666660000006000000666000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000000000000060000006660000006660000666660000006000000666000000000000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000060000006660000006660000666660000006000000666000000000000000000000000000000000000000000000000000000"></p>
+</article>
+<article data-body="5" data-radius="2" data-mode="Dual" data-prior="255" data-stop="Finish" data-accepted="true" data-remaining="0" data-lost="0">
+<p data-step="1" data-site="72" data-seen="6" data-mask="17" data-start="72" data-depth="6" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000"></p>
+<p data-step="2" data-site="38" data-seen="6" data-mask="16" data-start="38" data-depth="0" data-purpose="Sense" data-lo="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000"></p>
+<p data-step="3" data-site="80" data-seen="6" data-mask="16" data-start="80" data-depth="6" data-purpose="Work" data-lo="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000"></p>
+</article>
+</section>
+<section data-w="17" data-h="9" data-budget="3" data-lo="000000000000000000000000000000000000000000000000000000060000000000000006660000000060000006000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000">
+<article data-body="1" data-radius="1" data-mode="Rate" data-prior="255" data-stop="Budget" data-accepted="false" data-remaining="6" data-lost="0">
+<p data-step="1" data-site="72" data-seen="6" data-mask="17" data-start="72" data-depth="6" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000"></p>
+<p data-step="2" data-site="80" data-seen="6" data-mask="17" data-start="80" data-depth="6" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000060000000600000006660000066600000006000000060000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000060000000600000006660000066600000006000000060000000000000000000000000000000000000000000000000000000"></p>
+<p data-step="3" data-site="38" data-seen="0" data-mask="1" data-start="38" data-depth="0" data-purpose="Sense" data-lo="000000000000000000000000000000000000000000000000000000060000000600000006660000066600000006000000060000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000000000000060000000600000006660000066600000006000000060000000000000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000060000000600000006660000066600000006000000060000000000000000000000000000000000000000000000000000000"></p>
+</article>
+<article data-body="5" data-radius="2" data-mode="Rate" data-prior="255" data-stop="Finish" data-accepted="true" data-remaining="0" data-lost="0">
+<p data-step="1" data-site="72" data-seen="6" data-mask="17" data-start="72" data-depth="6" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000060000000000000006660000000000000006000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000006000000000000000666000000000000066666000000000000066600000000000000060000000000000000000000000000000000000000000000"></p>
+<p data-step="2" data-site="80" data-seen="6" data-mask="17" data-start="80" data-depth="6" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000060000000600000006660000066600000006000000060000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000"></p>
+<p data-step="3" data-site="38" data-seen="6" data-mask="16" data-start="38" data-depth="0" data-purpose="Sense" data-lo="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000006000000060000000666000006660000066666000666660000066600000666000000060000000600000000000000000000000000000000000000"></p>
+</article>
+</section>
+<section data-w="17" data-h="9" data-budget="3" data-lo="000000000000000000000000000000000000000000000000000000010000000000000001110000000000000001000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000060000000010000006660000001110000666660000001000000666000000000000000600000000000000000000000000000000000000">
+<article data-body="1" data-radius="1" data-mode="Dual" data-prior="255" data-stop="Finish" data-accepted="true" data-remaining="0" data-lost="0">
+<p data-step="1" data-site="80" data-seen="5" data-mask="17" data-start="80" data-depth="5" data-purpose="Diagnostic" data-lo="000000000000000000000000000000000000000000000000000000000000000500000000000000055500000000000000050000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000050000000000000005550000000000000555550000000000000555000000000000000500000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000000000000500000000000000055500000000000000050000000000000000000000000000000000000000000000000000000"></p>
+<p data-step="2" data-site="46" data-seen="0" data-mask="1" data-start="46" data-depth="0" data-purpose="Sense" data-lo="000000000000000000000000000000000000000000000000000000000000000500000000000000055500000000000000050000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000000000000000000000500000000000000055500000000000000050000000000000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000000000000500000000000000055500000000000000050000000000000000000000000000000000000000000000000000000"></p>
+<p data-step="3" data-site="72" data-seen="1" data-mask="1" data-start="72" data-depth="1" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000010000000500000001110000055500000001000000050000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000000000000010000000500000001110000055500000001000000050000000000000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000010000000500000001110000055500000001000000050000000000000000000000000000000000000000000000000000000"></p>
+</article>
+<article data-body="5" data-radius="2" data-mode="Dual" data-prior="255" data-stop="Infeasible" data-accepted="false" data-remaining="5" data-lost="0">
+<p data-step="1" data-site="80" data-seen="5" data-mask="17" data-start="80" data-depth="5" data-purpose="Diagnostic" data-lo="000000000000000000000000000000000000000000000000000000000000000500000000000000055500000000000000050000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000050000000000000005550000000000000555550000000000000555000000000000000500000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000050000000000000005550000000000000555550000000000000555000000000000000500000000000000000000000000000000000000"></p>
+<p data-step="2" data-site="46" data-seen="5" data-mask="16" data-start="46" data-depth="0" data-purpose="Sense" data-lo="000000000000000000000000000000000000000000000050000000000000005550000000000000555550000000000000555000000000000000500000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000050000000000000005550000000000000555550000000000000555000000000000000500000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000050000000000000005550000000000000555550000000000000555000000000000000500000000000000000000000000000000000000"></p>
+</article>
+</section>
+<section data-w="17" data-h="9" data-budget="3" data-lo="000000000000000000000000000000000000000000000000000000010000000000000001110000000000000001000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000000000000010000000000000001110000000000000001000000000000000000000000000000000000000000000000000000000000000">
+<article data-body="1" data-radius="1" data-mode="Dual" data-prior="1" data-stop="Finish" data-accepted="true" data-remaining="0" data-lost="0">
+<p data-step="1" data-site="72" data-seen="1" data-mask="1" data-start="72" data-depth="1" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000010000000000000001110000000000000001000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000000000000010000000000000001110000000000000001000000000000000000000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000000000000000000000010000000000000001110000000000000001000000000000000000000000000000000000000000000000000000000000000"></p>
+</article>
+<article data-body="5" data-radius="2" data-mode="Dual" data-prior="1" data-stop="Finish" data-accepted="false" data-remaining="0" data-lost="8">
+<p data-step="1" data-site="72" data-seen="1" data-mask="1" data-start="72" data-depth="1" data-purpose="Work" data-lo="000000000000000000000000000000000000000000000000000000010000000000000001110000000000000001000000000000000000000000000000000000000000000000000000000000000" data-hi="000000000000000000000000000000000000000000000000000000010000000000000001110000000000000001000000000000000000000000000000000000000000000000000000000000000" data-actual="000000000000000000000000000000000000001000000000000000111000000000000011111000000000000011100000000000000010000000000000000000000000000000000000000000000"></p>
+</article>
+</section>
+<section data-w="9" data-h="9" data-budget="8" data-lo="000000000000000000000000000000b0000000bbf0000000b00000000000000000000000000000000" data-hi="000000000000000000000000000000b0f00000bbfff00000b0f000000000000000000000000000000">
+<article data-body="3" data-radius="1" data-mode="Known" data-prior="4" data-stop="Stalled" data-accepted="false" data-remaining="4" data-lost="0">
+<p data-step="1" data-site="39" data-seen="10" data-mask="4" data-start="39" data-depth="15" data-purpose="Work" data-lo="000000000000000000000000000000a0000000aaa0000000a00000000000000000000000000000000" data-hi="000000000000000000000000000000a0000000aaa0000000a00000000000000000000000000000000" data-actual="000000000000000000000000000000a0000000aaa0000000a00000000000000000000000000000000"></p>
+<p data-step="2" data-site="39" data-seen="11" data-mask="4" data-start="39" data-depth="12" data-purpose="Work" data-lo="000000000000000000000000000000b0000000bbb0000000b00000000000000000000000000000000" data-hi="000000000000000000000000000000b0000000bbb0000000b00000000000000000000000000000000" data-actual="000000000000000000000000000000b0000000bbb0000000b00000000000000000000000000000000"></p>
+</article>
+<article data-body="3" data-radius="1" data-mode="Prepared" data-prior="4" data-stop="Finish" data-accepted="true" data-remaining="0" data-lost="0">
+<p data-step="1" data-site="39" data-seen="10" data-mask="4" data-start="39" data-depth="15" data-purpose="Work" data-lo="000000000000000000000000000000a0000000aaa0000000a00000000000000000000000000000000" data-hi="000000000000000000000000000000a0000000aaa0000000a00000000000000000000000000000000" data-actual="000000000000000000000000000000a0000000aaa0000000a00000000000000000000000000000000"></p>
+<p data-step="2" data-site="39" data-seen="11" data-mask="4" data-start="39" data-depth="12" data-purpose="Work" data-lo="000000000000000000000000000000b0000000bbb0000000b00000000000000000000000000000000" data-hi="000000000000000000000000000000b0000000bbb0000000b00000000000000000000000000000000" data-actual="000000000000000000000000000000b0000000bbb0000000b00000000000000000000000000000000"></p>
+<p data-step="3" data-site="41" data-seen="10" data-mask="4" data-start="41" data-depth="15" data-purpose="Prepare" data-lo="000000000000000000000000000000b0a00000bbbaa00000b0a000000000000000000000000000000" data-hi="000000000000000000000000000000b0a00000bbbaa00000b0a000000000000000000000000000000" data-actual="000000000000000000000000000000b0a00000bbbaa00000b0a000000000000000000000000000000"></p>
+<p data-step="4" data-site="41" data-seen="14" data-mask="4" data-start="41" data-depth="16" data-purpose="Work" data-lo="000000000000000000000000000000b0e00000bbeee00000b0e000000000000000000000000000000" data-hi="000000000000000000000000000000b0e00000bbeee00000b0e000000000000000000000000000000" data-actual="000000000000000000000000000000b0e00000bbeee00000b0e000000000000000000000000000000"></p>
+<p data-step="5" data-site="41" data-seen="15" data-mask="4" data-start="41" data-depth="16" data-purpose="Work" data-lo="000000000000000000000000000000b0f00000bbfff00000b0f000000000000000000000000000000" data-hi="000000000000000000000000000000b0f00000bbfff00000b0f000000000000000000000000000000" data-actual="000000000000000000000000000000b0f00000bbfff00000b0f000000000000000000000000000000"></p>
+</article>
+</section>
+
+</template>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const pairs = Array.from(byId("traces").content.children);
+const twin = [
+  ["Two patches, three interactions", "Reach depth 6 on the left cross and the far right tip. Removal is allowed only inside the two patches."],
+  ["Both centers read 6. How wide was the cut?", "A narrow and a wide tool could have left that reading. The striped sites mark where their predictions differ."],
+  ["One side reading separates the two bodies", "The probe at (4, 2) found intact stock in A and depth 6 in B. Each tool can now choose how to reach the right tip."],
+  ["The narrow tool sweeps. The wide tool stays still.", "A short sweep reaches the tip in A. The same sweep in B would remove protected material."],
+  ["Both tools asked to finish. Both parts pass.", "The independent survey finds every required site at depth 6 and every protected site intact."]
+];
+const stories = [
+  twin,
+  [twin[0], twin[1],
+   ["A common cut leaves the same reading again", "These tools spent their second decision working. Both centers now read 6. The right tip is still in doubt."],
+   ["The last probe resolves the radius", "A still needs a cut and has no interactions left. B has enough evidence to ask for a final inspection."],
+   ["A runs out of decisions with one site unfinished", "The right tip in A is missing 6 units of work. B finished the cross and the tip. Neither exceeded a bound."]],
+  [["The left cross demands a precise fit", "The right patch has no required work. Both tools have three decisions and an unknown radius."],
+   ["A cut made just to learn", "Both tools spent optional material on the right. A center reading of 5 identifies the response to depth, leaving two possible radii."],
+   ["Only the narrow body can fit the cross", "The flank probe reads 0 in A and 5 in B. The wide tool in B stops because every useful stroke would damage protected stock."],
+   ["A uses its last decision on the cross", "A reaches the required depth of 1 in one stroke. B has stopped, leaving the cross intact."],
+   ["One accepted part, one correct refusal", "The separate inspection records unfinished work in B. Both tools kept the protected areas intact."]],
+  [["Both trials remember a narrow body", "Each starts with a fresh blank and the same estimate from a previous piece. This time there is no spare patch."],
+   ["One reading, two identical finish requests", "Both sensors read 1, just as predicted. Would you accept the pieces? Compare the actual stock or advance to the survey."],
+   ["The center sensor missed eight damaged sites", "The body in B silently grew wider. The survey catches the loss outside the cross after the tool requested finish."]],
+  [["A difficult overlap, with a known body", "Both tools know they have radius 1 and gain 2/3. The left cross needs 11 except at the overlapping site, which needs 15."],
+   ["Both make the same first attempt", "A request of 15 removes 10 across the left cross. The neighboring cells to the right are still at zero."],
+   ["Four units remain and immediate progress stalls", "The overlap needs another 4. Further progress on the left would exceed a limit. The tall stock on the right limits the response."],
+   ["B prepares the right patch", "A has stalled. B raises the minimum depth under the next footprint without completing any required work on this turn."],
+   ["The prepared patch can now reach 14", "The same overlap that stalled A is one unit away in B. Another stroke can reach the target."],
+   ["B reaches 15 on the overlap", "The neighboring sites on the left stay at depth 11. B requests inspection after five interactions."],
+   ["Knowing the body was only part of the task", "A left four units unfinished. B passed by taking one action with no immediate gain."]]
+];
+let scene = 0, step = 1, physical = false, focusSite = -1, pinned = -1;
+const cases = () => pairs[scene];
+const last = () => stories[scene].length - 1;
+const xy = (site, w) => `(${site%w}, ${Math.floor(site/w)})`;
+const range = (a,b) => a===b ? String(a) : `${a}–${b}`;
+const val = (s,i) => parseInt(s[i],17);
+const width = () => Number(cases().dataset.w);
+let maps = [];
+
+function panel(trial, j) {
+  const w = width(), h = Number(cases().dataset.h), goal = cases().dataset;
+  const data = trial.dataset, count = trial.childElementCount;
+  const frame = step ? trial.children[Math.min(step,count)-1].dataset : null;
+  const mask = Number(frame ? frame.mask : data.prior);
+  const survey = step===last(), ended = step>count, show = physical;
+  const site = frame ? Number(frame.site) : -1;
+  const ids = Array.from({length:8},(_,i)=>i+1).filter(id=>mask & (1<<(id-1)));
+  const radii = [1,2].filter(r=>ids.some(id=>Math.ceil(id/4)===r));
+  const tag = survey ? (data.accepted==="true" ? "Accepted" : "Not accepted") :
+    ended ? data.stop : !step ? "Blank" :
+    frame.purpose==="Sense" ? "Probe" : frame.purpose==="Diagnostic" ? "Diagnostic cut" :
+    frame.purpose==="Prepare" ? "Prepare" : Number(frame.start)===site ? "Dwell" : "Sweep";
+  const title = scene===4 ? (j===0 ? "Greedy" : "With preparation") : `Trial ${j?"B":"A"}`;
+  const action = !frame ? `${goal.budget} decisions` : frame.depth==="0" ? xy(site,w) :
+    `${xy(Number(frame.start),w)}${Number(frame.start)===site?"":" → "+xy(site,w)} · D ${frame.depth}`;
+  const readouts = survey ? ["Stop reason", data.stop==="Finish" ? "Asked to finish" : data.stop, "Survey · Unfinished / Lost", `${data.remaining} / ${data.lost}`] :
+    ended ? ["Stop reason", data.stop,"Decisions used",String(count)] :
+    ["Interaction",action,"Sensor depth",frame?frame.seen:"—"];
+  const cells = [];
+  let shapes = `<defs><pattern id="stripes${j}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <rect width="7" height="7" fill="#24615f"/><rect width="2.6" height="7" fill="#72dfca"/></pattern></defs>`;
+  const cx = i => 15 + i%w*30, cy = i => 15 + Math.floor(i/w)*30;
+  const axis = (x,y,text) => `<text x="${x}" y="${y}" fill="#9bb6b6" font-family="monospace" font-size="12" text-anchor="middle" dominant-baseline="middle">${text}</text>`;
+  for(let x=0;x<w;x+=2) shapes += axis(15+x*30,-10,x);
+  for(let y=0;y<h;y+=2) shapes += axis(-11,15+y*30,y);
+  for(let i=0;i<w*h;i++) {
+    const min=val(goal.lo,i), max=val(goal.hi,i);
+    const lo=frame?val(frame.lo,i):0, hi=frame?val(frame.hi,i):0, z=frame?val(frame.actual,i):0;
+    const value=show?z:lo, uncertain=!show && hi!==lo, damaged=value>max;
+    cells.push([range(min,max),range(lo,hi),z]);
+    const fill=damaged ? "#ff6e62" : uncertain ? `url(#stripes${j})` :
+      value ? "#59dac7" : max ? "#49676a" : "#254348";
+    const x=cx(i), y=cy(i);
+    shapes+=`<rect x="${x-13.8}" y="${y-13.8}" width="27.6" height="27.6" rx="2.8" fill="${fill}"${min?' stroke="#ff9b61" stroke-width="2.4"':''}/>`;
+    if(i===site && !survey && !ended) continue;
+    if(!uncertain && (value || min)) {
+      shapes+=`<text x="${x}" y="${y+1}" font-size="14" font-weight="600" font-family="monospace" text-anchor="middle" dominant-baseline="middle" fill="${value?'#103434':'#fff1d9'}">${value}</text>`;
+    }
+  }
+  if(frame && !survey && !ended) {
+    const start=Number(frame.start);
+    if(start!==site) shapes+=`<path stroke="#173438" stroke-width="4" d="M${cx(start)} ${cy(start)} L${cx(site)} ${cy(site)}"/><circle fill="#173438" cx="${cx(start)}" cy="${cy(start)}" r="5"/>`;
+    shapes+=`<g transform="translate(${cx(site)} ${cy(site)})"><circle r="11" fill="#ffb57d" stroke="#142d30" stroke-width="3"/><circle r="3" fill="#142d30"/></g>`;
+  }
+  const state = show ? `Actual radius ${data.radius} · evaluator only` :
+    `${ids.length} possible bod${ids.length===1?"y":"ies"} · radius ${radii.join(" or ")}`;
+  maps.push({cells,w,h,site});
+  return `<section class="board">
+    <div class="paneltop"><b><span class="letter">${j?"B":"A"}</span>${title}</b><span class="tag ${show?"warn":""}">${state}</span></div>
+    <svg tabindex="0" role="img" aria-label="${title}. ${state}. ${tag}. ${readouts.join(' ')}. Use arrow keys to inspect sites." viewBox="-22 -22 ${w*30+30} ${h*30+30}">
+      ${shapes}<rect class="focus" visibility="hidden" width="31" height="31" rx="3" fill="none" stroke="#fcf5e1" stroke-width="2.2"/>
+    </svg>
+    <div class="readouts"><div><small>${tag.toUpperCase()} · ${readouts[0].toUpperCase()}</small><b>${readouts[1]}</b></div>
+    <div><small>${readouts[2].toUpperCase()}</small><b>${readouts[3]}</b></div></div>
+    <div class="detail" aria-live="polite"></div></section>`;
+}
+function inspect(index) {
+  focusSite=index;
+  document.querySelectorAll(".board").forEach((el,j)=>{
+    const {w,site,cells}=maps[j], i=index>=0 ? index : site>=0 ? site : 4*w+4;
+    const rect=el.querySelector(".focus");
+    rect.setAttribute("visibility",index>=0?"visible":"hidden");
+    rect.setAttribute("x",(i%w)*30-.5);
+    rect.setAttribute("y",Math.floor(i/w)*30-.5);
+    const [goal,est,z]=cells[i];
+    el.querySelector(".detail").innerHTML=`<span>Site <b>${xy(i,w)}</b></span><span>Goal <b>${goal}</b></span><span>Estimate <b>${est}</b></span>${physical?`<span>Actual <b>${z}</b></span>`:""}`;
+  });
+}
+function render(){
+  const survey=step===last();
+  byId("phase").textContent=survey?"FULL SURVEY":!step?"INITIAL STATE":`STEP ${step} OF ${last()-1}`;
+  const mode=cases().firstElementChild.dataset.mode;
+  byId("policy").textContent=mode==="Rate"?"Strict rate":mode==="Known"?"Known body":"Dual control";
+  const [title,description]=stories[scene][step];
+  byId("headline").textContent=title;
+  byId("story").textContent=description;
+  byId("prev").disabled=!step;
+  byId("next").disabled=survey;
+  byId("truth").setAttribute("aria-pressed",physical);
+  byId("estimate").setAttribute("aria-pressed",!physical);
+  byId("caption").textContent=physical ?
+    "Evaluator view. The policy never saw this map. Select a site to compare actual depth with the predicted range." :
+    "Tool view. Numbers show estimated depth. Select a site for its goal and predicted range. The full stock map stays hidden from the policy.";
+  for(const [i,el] of [...byId("stages").querySelectorAll("button")].entries()){
+    if(i===step) el.setAttribute("aria-current","step");
+    else el.removeAttribute("aria-current");
+  }
+  maps=[];
+  byId("panels").innerHTML=Array.from(cases().children,panel).join("");
+  inspect(pinned);
+  document.querySelectorAll(".board svg").forEach((svg,j)=>{
+    const {w,h,site}=maps[j];
+    const hit=event=>{
+      const pt=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      const x=Math.floor(pt.x/30), y=Math.floor(pt.y/30);
+      const i=x>=0 && x<w && y>=0 && y<h ? y*w+x : -1;
+      if(focusSite!==i) inspect(i);
+    };
+    svg.onpointermove=hit;
+    svg.onclick=event=>{hit(event); pinned=focusSite;};
+    svg.onpointerleave=e=>{if(e.pointerType==="mouse") inspect(pinned);};
+    svg.onkeydown=e=>{
+      if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) return;
+      e.stopPropagation();
+      e.preventDefault();
+      const i=focusSite>=0 ? focusSite : site>=0 ? site : 4*w+4;
+      const x=i%w,y=Math.floor(i/w);
+      inspect(i+(e.key==="ArrowLeft" && x>0?-1:e.key==="ArrowRight" && x<w-1?1:
+        e.key==="ArrowUp" && y>0?-w:e.key==="ArrowDown" && y<h-1?w:0));
+      pinned=focusSite;
+    };
+  });
+}
+function jump(index) {
+  const prior=step;
+  step=Math.min(last(),Math.max(0,index));
+  if(step===last() || prior===last()) physical=step===last();
+  render();
+}
+function loadScene(){
+  scene=byId("scene").selectedIndex;
+  byId("stages").replaceChildren();
+  for(let i=0;i<=last();i++){
+    const button=document.createElement("button");
+    button.className="dot";
+    button.textContent=i===last()?"Survey":i?String(i):"Blank";
+    button.setAttribute("aria-label",i && i!==last()?`Interaction ${i}`:button.textContent);
+    button.onclick=()=>jump(i);
+    byId("stages").append(button);
+    if(i!==last()) {
+      const rail=document.createElement("span");
+      rail.className="rail";
+      byId("stages").append(rail);
+    }
+  }
+  physical=false;
+  step=1;
+  pinned=-1;
+  render();
+}
+byId("scene").onchange=loadScene;
+byId("prev").onclick=()=>jump(step-1);
+byId("next").onclick=()=>jump(step+1);
+byId("estimate").onclick=()=>{physical=false;render();};
+byId("truth").onclick=()=>{physical=true;render();};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){pinned=-1;inspect(-1);return;}
+  if(e.target.tagName==="SELECT" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.key==="ArrowRight" || e.key==="ArrowLeft") {
+    e.preventDefault();
+    jump(step+(e.key==="ArrowRight"?1:-1));
+  }
+});
+loadScene();
+</script>
+</body>
+</html>
