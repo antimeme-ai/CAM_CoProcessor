@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-ready="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut or calibrate? · CAM_CoProcessor</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#073b35"/>
+      <path d="M5 11h7V6h12v5h7v4h-9v5h-8v-5H5Z" fill="#91efc4"/>
+      <path d="M5 20h5v5h16v-5h5v10H5Z" fill="#f3f5e8"/></svg>
+    <strong>CAM_CoProcessor</strong><span> / </span><span>Experiment 04</span>
+  </div>
+  <div class="utility"><span class="local" id="status" role="status">Starting locally</span><button id="help">How it works</button></div>
+</header>
+<section class="hero">
+  <div><h1>Cut or calibrate?</h1>
+    <p>One unknown tool. Two blanks. Two actions on each. Change the next job and watch the first cut.</p></div>
+  <div class="scene">
+    <label class="tag" for="scene">Guided experiment</label>
+    <div><select id="scene"></select><button id="reset" title="Reset experiment" aria-label="Reset experiment">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" width="18" height="18" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5 M3 3v6h6"/></svg>
+    </button></div>
+  </div>
+</section>
+<noscript>Enable JavaScript and WebAssembly to run the local simulator.</noscript>
+<section id="warning" role="alert" hidden></section>
+<dialog id="guide" aria-labelledby="guideHeading">
+  <button id="dismiss" class="quiet">Close</button><h2 id="guideHeading">A tool learning its own body</h2>
+  <p>Each site has a minimum depth to reach and a ceiling to protect. Stock can only be removed. The tool has two paid actions on each blank. It may make a cut or measure a single site. A cut also reports its final endpoint depth.</p>
+  <h3>Why start with calibration?</h3>
+  <p>The cutter could have either radius, either gain and either depth loss. It knows all eight possibilities. It must choose an action legal for every remaining one. Each reading rules out inconsistent bodies. On a new piece it keeps that knowledge and gets a fresh blank. Witness stock on the left can be used to learn.</p>
+  <h3>What does the message do?</h3>
+  <p>The learned Joint model and the geometry method see only the next job’s limits. A three-bit message prices the cost of leaving questions unanswered. The planner can spend an action to find out which body it has. The evaluator runs every body. Full advance gives the planner exact future values for comparison.</p>
+  <p>Try <b>Move a limit</b> with body 3. Pin <b>001</b>, jump to B, then read the first sensor on both variants. A reading of 2 leaves two possible bodies on one job and only one on the other.</p>
+  <h3>What counts?</h3>
+  <p>The tool declares completion when every compatible stock meets the goal. Inspection happens later. A pass without a declaration earns nothing. The top scores count pieces over all eight bodies. The replay shows one body. Toggle simulator stock to inspect the true surface separately.</p>
+  <p>Select cells or use the arrow keys to inspect both grids. Each variant can store two changed ceilings on B. The address ending in # and numbers restores a view in this file. No data leaves this page.</p>
+  <p class="note">Abstract depth units. Deterministic responses and a fixed body. These are offline experiments with a finite tool family.</p>
+</dialog>
+<section aria-label="Compare jobs">
+  <div class="switch" id="comparison">
+    <button id="left" class="variant" aria-pressed="true"></button>
+    <button id="right" class="variant" aria-pressed="false"></button>
+  </div>
+  <div class="prompt"><p id="prompt"></p><button id="custom" class="quiet" aria-expanded="false" aria-controls="jobs">Choose jobs</button></div>
+  <div id="jobs" hidden>
+    <div class="row"><label for="aNum">A number</label><input id="aNum" type="number" step="1" inputmode="numeric">
+    <label for="bNum">B number</label><input id="bNum" type="number" step="1" inputmode="numeric">
+    <button class="primary" id="load">Use on selected side</button></div>
+    <p class="note">A accepts 3921–4112, 4305–4496, 4689–4880 or 7001–7096. B accepts 3921–5072 or 6001–6024. Loading a pair clears its edits.</p>
+    <p id="jobError" role="alert"></p>
+  </div>
+</section>
+<section class="bench" aria-label="Run a two-piece experiment">
+  <div class="toolbar">
+    <div class="choose">
+      <div class="seg" role="group" aria-label="Decision method">
+        <button data-mode="0" aria-pressed="true" title="Joint predictive model, seed 11">Learned</button>
+        <button data-mode="1" aria-pressed="false" title="Project explicit geometry through the fitting examples">Geometry</button>
+        <button data-mode="2" aria-pressed="false" title="Privileged comparison using exact future prices">Full advance</button>
+      </div>
+      <select id="pin" aria-label="Pin one message across both variants"><option value="8">Pin message</option></select>
+    </div>
+    <div class="choose">
+      <select id="body" aria-label="Body to replay"></select>
+      <button id="actual" aria-pressed="false">Simulator stock</button>
+    </div>
+  </div>
+  <div id="pending" role="status"><div class="loader"></div><strong>Solving both jobs locally</strong><span>Planning requests and checking every possible body</span></div>
+  <div id="live" hidden>
+    <div id="observer">
+      <div class="inference"><span id="policy"></span><span id="inferenceNote"></span></div>
+      <div class="boards">
+        <section id="A" class="piece" aria-labelledby="titleA">
+          <div class="boardHead"><h2 id="titleA"><b>A</b> Current <span id="idA"></span></h2><strong id="actionA"></strong></div>
+          <p class="trace" id="traceA"></p>
+          <div class="grid" id="gridA" tabindex="0" role="grid" aria-label="Current blank. Arrow keys move the inspector." aria-rowcount="9" aria-colcount="25"></div>
+          <div class="site"><strong id="spotA"></strong><span id="siteA"></span></div>
+        </section>
+        <section id="B" class="piece" aria-labelledby="titleB">
+          <div class="boardHead"><h2 id="titleB"><b>B</b> Next <span id="idB"></span></h2><strong id="actionB"></strong></div>
+          <p class="trace" id="traceB"></p>
+          <div class="grid" id="gridB" tabindex="0" role="grid" aria-label="Future blank. Select or arrow to a site to edit its limit." aria-rowcount="9" aria-colcount="25"></div>
+          <div class="site"><strong id="spotB"></strong><span id="siteB"></span></div>
+        </section>
+      </div>
+      <div class="keys">
+        <span><i class="req"></i>Required depth</span><span><i class="allow"></i>Optional</span>
+        <span><i class="cal"></i>Witness</span><span><i class="limit"></i>Limit change</span>
+        <span><i class="endpoint"></i>Sensor</span><span><i class="maybe"></i>Uncertain stock</span>
+      </div>
+      <div class="information">
+        <div class="reading"><span id="step" class="tag"></span><strong id="event"></strong><p id="explain"></p></div>
+        <section class="belief" aria-label="Tool belief">
+          <div class="tag"><span id="possible"></span><span id="mask"></span></div>
+          <div id="bodies"></div>
+        </section>
+      </div>
+      <div class="nav">
+        <div class="row"><button id="rewind" title="Start on A">Start</button><button id="back">← Back</button><button id="next" class="primary">Read sensor →</button></div>
+        <div class="row"><button id="jumpB">Jump to B</button><button id="end">Finish</button></div>
+      </div>
+    </div>
+    <div class="editor">
+      <div><label for="limit" id="editorLabel">Edit B ceiling</label>
+        <div id="edits" class="note"></div></div>
+      <div class="row">
+        <input id="limit" type="number" step="1" min="0" max="16" inputmode="numeric">
+        <button id="set">Apply</button><button id="undo">Undo site</button><button id="clear" class="quiet">Clear both</button>
+      </div>
+      <p role="alert" id="editError"></p>
+    </div>
+  </div>
+</section>
+<section class="evaluation" id="evaluation" hidden aria-labelledby="evalHeading">
+  <div class="sectionHead"><h2 id="evalHeading">What changed?</h2><span class="tag">Evaluator · completed trials</span></div>
+  <div class="summary">
+    <section class="result">
+      <h3 id="exposure"></h3><p id="diagnosis"></p>
+      <div id="current"></div>
+    </section>
+    <section class="result" aria-label="Forecasts from job B">
+      <h3>Messages from B</h3><p id="joint"></p><p id="geometry"></p>
+      <p id="tree"></p>
+    </section>
+  </div>
+  <div class="sectionHead sub"><h3>Hold the message fixed</h3><span class="note">Select a row to replay it on both jobs.</span></div>
+  <div id="matrix"></div>
+  <p class="note">Each row runs the same policy for eight possible bodies. The two numbers count accepted A and B pieces. Full advance uses exact future values. The learned and geometry methods share seven active messages. Slot 011 received no fitting examples.</p>
+</section>
+<footer><span>CAM_CoProcessor · Local simulation</span><span>Abstract units · Two fresh blanks · Fixed body</span></footer>
+</main>
+<script type="application/octet-stream" id="binary">@BINARY@</script>
+<script type="text/plain" id="runtime">@WORKER@</script>
+<script>
+"use strict";
+@PROGRAM@
+</script>
+</body>
+</html>

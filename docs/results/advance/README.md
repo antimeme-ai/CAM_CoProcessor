@@ -2,6 +2,8 @@
 
 [Read the findings](../advance.md) or [repeat the comparison](../../ADVANCE_RUN.md). This directory preserves the first [predeclared experiment](../../ADVANCE.md). Its [plan](../../ADVANCE_PLAN.md) specifies that ordinary messages must be saved before any computation of the disconnected oracle or the held outcomes.
 
+**New experiments.** The [offline workbench](../../WORKBENCH_RUN.md) embeds the [student](311.bin) and [fitting descriptors](geometry.bin). Edits and new trials run locally and leave the following tables unchanged.
+
 ## First messages
 
 The [ordinary table](ordinary/normal.tsv) contains one integer per B and predictor. The first 1,152 rows are the comparison. The last 24 are uniform controls at 15 and 16. Column 9 is the shared descriptor for both published and refitted rows. Columns 11 and 12 are the full-band and footprint neighbors. Each remaining column is 100 × arm + seed. Only the integer goes to A.

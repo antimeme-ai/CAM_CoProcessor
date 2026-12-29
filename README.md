@@ -4,6 +4,14 @@
 
 Tell the tool what should be true of a piece of material. Give it a body that can sense and change that material. The tool has to discover what it can do, decide where to act or measure, and account for what it actually made. Milling gives this idea a hard test. A wrong cut can destroy the workpiece.
 
+## Run the tool on two fresh blanks
+
+[![Cut or calibrate? A learned forecast and an earned reading on the first piece](docs/results/advance/bench.png)](docs/WORKBENCH_RUN.md)
+
+[Save the live workbench](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/advance/lab.html) and open the HTML file locally. Switch **Center cap** to **Edge cap**. Moving a limit on the next job changes the opening on the current blank. Pin **001**, jump to B and read the first sensor on both variants. Body 3 reads 2 in both cases. Only one reading identifies it.
+
+Try your own changes to the ceilings on B. The [workbench](docs/WORKBENCH_RUN.md) runs the trained model, the geometry predictor and a complete search for the comparison on your computer. Each cut or probe is paid for. The tool gets only the evidence it has earned. The environment is an offline simulation with a stationary hidden body.
+
 ## The same reading, two different cuts
 
 Two tools try to make the same part. Both read 6 after the first cut. Each has two interactions left. A measurement two sites away tells one tool to sweep across the next feature and the other to hold still at its center. Both finish. A sweep with the wider body would damage protected stock.

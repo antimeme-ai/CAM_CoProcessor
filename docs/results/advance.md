@@ -6,6 +6,8 @@ These are simulated outcomes under a stationary body and a short action budget. 
 
 ## A case you can run
 
+[Open the guide to the live workbench](../WORKBENCH_RUN.md) to change the limits, hold the message fixed and follow each observation.
+
 A has two chances to act. It can mark a witness at depth five and measure how far the mark extends. This identifies the tool completely but leaves A unfinished. Alternatively it can work at depth three on the part and probe the edge of that mark. One of eight bodies then finishes A. A few possible bodies still look alike. Whether that matters depends on the **next** piece.
 
 Exchange two upper bounds on B at (20, 4) and (23, 4). The required work stays fixed. The following totals count accepted A + accepted B over the same eight tool bodies.

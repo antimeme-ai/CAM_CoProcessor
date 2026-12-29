@@ -6,6 +6,8 @@ The Rust demonstration needs the repository, the included 233,228-byte student a
 
 ## Try a decision
 
+To edit the limits and execute new pairs locally, see the [interactive workbench](WORKBENCH_RUN.md).
+
 ```sh
 cargo build --release --bin cam-advance
 exe=target/release/cam-advance
