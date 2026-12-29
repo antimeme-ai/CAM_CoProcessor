@@ -1,6 +1,7 @@
 //! Offline generation, exhaustive audit and closed-loop trials of fitted scores.
 //! See docs/INTERVENTION_PLAN.md §7 for the binary records.
 mod replay;
+mod scene;
 mod student;
 #[cfg(test)]
 mod tests;
@@ -13,7 +14,9 @@ use std::time::Instant;
 use student::Student;
 
 const HELP: &str = "cam-rank teach|offer|audit|play|full small|fit|test [STUDENT]
+cam-rank scene GOAL HISTORY MASK
 Write a binary experiment stream to stdout. Only play requires a student.
+scene writes the grids and verified alternatives for one observed group.
 teach is limited to training goals. small uses fitting goals 1–12.
 Set CAM_THREADS=1 to run serially. All experiments are offline.";
 
@@ -179,6 +182,7 @@ fn main() -> io::Result<()> {
         return Err(usage());
     }
     let mode = match args[0].as_str() {
+        "scene" => return scene::write(&args[1..]),
         "teach" => Mode::Teach,
         "offer" => Mode::Offer,
         "audit" => Mode::Audit,

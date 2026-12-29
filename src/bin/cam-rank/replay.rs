@@ -41,6 +41,24 @@ impl Drop for Trial {
 }
 
 pub fn verify(p: &Problem, r: Prefix, plan: &Plan, job: u64) -> [u32; 16] {
+    capture(p, r, plan, job, |_, _| {})
+}
+
+pub(super) enum Stage {
+    Calibrated,
+    AfterFirst,
+    Terminal,
+}
+
+/// Visit each body's actual grids in execution order. Normal verification
+/// specializes this with an empty callback and retains no extra surfaces.
+pub(super) fn capture(
+    p: &Problem,
+    r: Prefix,
+    plan: &Plan,
+    job: u64,
+    mut save: impl FnMut(Stage, &[u8]),
+) -> [u32; 16] {
     let _trial = Trial {
         job,
         prefix: r,
@@ -69,8 +87,10 @@ pub fn verify(p: &Problem, r: Prefix, plan: &Plan, job: u64) -> [u32; 16] {
             assert_eq!(act(p, &mut tool, &mut actual, h, a), y);
         }
         assert_eq!(tool.mask(), r.mask);
+        save(Stage::Calibrated, &actual);
         if let Some(first) = plan.first {
             let y = act(p, &mut tool, &mut actual, h, first);
+            save(Stage::AfterFirst, &actual);
             first_groups[y as usize] |= h.bit();
             let branch = plan
                 .branches
@@ -87,6 +107,8 @@ pub fn verify(p: &Problem, r: Prefix, plan: &Plan, job: u64) -> [u32; 16] {
                 totals.probes += u32::from(matches!(second, Action::Probe(_)));
             }
             record[i + 8] = word;
+        } else {
+            save(Stage::AfterFirst, &actual);
         }
         // Declaration precedes the independent survey. No plan is allowed to
         // discard a physically complete member of an unresolved group.
@@ -95,6 +117,7 @@ pub fn verify(p: &Problem, r: Prefix, plan: &Plan, job: u64) -> [u32; 16] {
             record[i + 8] |= 1 << 24;
         }
         let survey = p.score(&actual).unwrap();
+        save(Stage::Terminal, &actual);
         assert_eq!(survey.lost, 0, "protected removal in job {job}");
         assert!(!declared || survey.remaining == 0);
         totals.interactions += u32::from(2 - tool.remaining());

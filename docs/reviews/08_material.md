@@ -10,7 +10,7 @@ Reject that mutation. Compare native scene grids cell by cell with independently
 
 ## A depth-3 sweep can report 4
 
-In 916, history 0, mask 255, choose body 5 (bit 16). Opening 2695 dwells at (13,4) at depth 4. The next sweep from x = 12 through 14 on row 4 requests 3. Both tips at 10 and 16 reach 3 while the endpoint stays at 4. The pair (4,4) leaves mask 17. The wide piece passes without a declaration. Full opens with 2690 instead, then probes (12,2). The same body gives the same readings (4,4), now with final mask 16 and a declaration. Switching openings must replace the evidence and survey even when the displayed readings coincide.
+In 916, history 0, mask 255, choose body 5 (mask value 16). Opening 2695 dwells at (13,4) at depth 4. The next sweep from x = 12 through 14 on row 4 requests 3. Both tips at 10 and 16 reach 3 while the endpoint stays at 4. The pair (4,4) leaves mask 17. The wide piece passes without a declaration. Full opens with 2690 instead, then probes (12,2). The same body gives the same readings (4,4), now with final mask 16 and a declaration. Switching openings must replace the evidence and survey even when the displayed readings coincide.
 
 ## Record and cost checks
 
