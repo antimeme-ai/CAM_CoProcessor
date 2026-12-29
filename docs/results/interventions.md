@@ -23,6 +23,25 @@ In goal 1146 the tool has to reach depth 7 at a center and depth 1 at its left n
 
 Radius remains unknown in all four winning branches. Finishing does not require full system identification. Goal 942 illustrates the opposite limit. After a calibration reading of 5 the two radii are still live. Two dwells can produce readings (6,6) on either body. The wide piece meets the goal. The narrow one is short by 12 units. With no remaining measurement the tool cannot declare either piece finished.
 
+## Inspect a decision
+
+[Download the self-contained HTML](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/interventions/decisions.html) and open it locally, or use [the file in a checkout](interventions/decisions.html). It contains eight observer states and every distinct opening in each, with the actual evaluated choices and material history. Choose the proposal rule and how many openings it may examine. The replay body is hidden from the rule. Inspecting an alternative leaves the chosen action and the cost of the original search unchanged.
+
+| Goal | Try this | What changes |
+| --- | --- | --- |
+| 1146 | Keep Joint and body 4. Compare search widths two and four. | Width two selects its second proposal. The fourth proposal gives a more useful reading and allows two additional declarations. |
+| 1164 | Compare Progress and information with Full. | Both certify eight. Full spends 54 fewer optional units across the eight pieces. |
+| 941 | With Joint at width two, change the body from 1 to 5. | The probe reads 0 or 5. The next cut changes from a sweep to a dwell. |
+| 942 | Under Full inspect both surveys. | Both read 6 twice and keep mask 17. Only body 5 passes. Neither piece can be declared complete. |
+| 1461 | Compare Joint at width two with Full. | Both use the extra paid probe history. The two sweeps share seven sites and the two dwells share two. |
+| 901 | Compare Joint with Progress and information, then inspect #2003. | At width two the explicit rule gains a declaration. On #2003 bodies 2 and 5 both read 3 last. Their first readings lead to different continuations. |
+| 1326 | Compare Joint and Direct at width two. | Joint gains one declaration. Full can certify two. |
+| 916 | With body 5 inspect #2695 and #2690 under Full. | Both read (4,4). The first ends at mask 17 and the second at mask 16. The same physical pass becomes certifiable. |
+
+The first five cases were [chosen by hand](../DECISION_VIEW.md). The last three are the first strict differences in primary generator order, at width two and seed 11. Joint trailed Progress and information in 63 of 5,760 states. It beat Direct in three and trailed Direct in eight. These are examples selected to explain a difference. Use the complete comparisons below to judge performance.
+
+The browser displays recorded ranks, decisions, continuations, grids and observation groups. Native Joint at width two and Full have separate execution passes. The other rankings were reconstructed against the exhaustive audit. Counts for omitted alternatives are evaluator information. See the [compilation checks](../DECISION_VIEW_PLAN.md).
+
 ## What the rankings bought
 
 We fit on families 1–5, totaling 900 goals. The other four families supplied 720 distinct goals. All histories of a goal stayed together. These families share the same response law and many subproblems. Repeated decisions and five training seeds are not new physical experiments. Counts for learned methods are means over seeds. Uniform is the exact expectation over subsets of distinct openings. Higher counts are better.
@@ -104,6 +123,13 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 CAM_THREADS=12
 python3 -m scripts.interventions --small --jobs 2
 python3 -m scripts.interventions --check-fit
 python3 -m scripts.interventions --jobs 7 --keep-arrays
+```
+
+To rebuild the inspection from the retained arrays, use the directory printed by the last command. The compiler checks both strata, every displayed model’s saved predictions and both execution passes. It writes a new file outside the run. The browser test is optional and uses Playwright and Chromium.
+
+```sh
+python3 -m scripts.interventions.view --run outputs/interventions/test --out outputs/decisions.html
+uv run --with playwright --no-project python tests/browser_decisions.py outputs/decisions.html
 ```
 
 To run the same student inside the tool without training, use the [seed 11 Joint student](interventions/1311.bin) from this synthetic study. The following two commands write compact evaluator records to local binary files. The [format](../INTERVENTION_PLAN.md#7--exact-file-and-replay-contracts-after-review) describes the body words.

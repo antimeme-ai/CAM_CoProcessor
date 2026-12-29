@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Which opening would you choose? · CAM_CoProcessor</title>
+<style>
+:root{
+ --paper:#f6f5ee;--ink:#172f33;--muted:#53676a;--hair:#cbd2c8;--board:#102d32;
+ --soft:#bdd4cf;--aqua:#63e1c4;--jade:#136853;--orange:#ffab69;--hot:#a33f13;
+ --mono:ui-monospace,"SFMono-Regular","Liberation Mono",Consolas,monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{width:min(1200px,93%);margin:0 auto;padding:18px 0}
+h1,h2,h3,p,fieldset{margin:0}
+h1{font-size:clamp(34px,3.8vw,52px);line-height:1.04;letter-spacing:-.059em;font-weight:650}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.22;font-weight:640}
+h3{font-size:16px;line-height:1.3;font-weight:640}
+button,select{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0}
+select{max-width:100%;width:100%;min-width:0;background:#fffef9;border:1px solid #aeb8ac;border-radius:4px;padding:8px 26px 8px 10px;font-weight:590;font-size:15px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ca5d22;outline-offset:3px}
+small,.mono,.meta,.caps,.mast,label,legend,footer,.cost,.reason{font:12px/1.5 var(--mono);letter-spacing:.015em}
+.meta,label,legend,footer,.reason{color:var(--muted)}
+label,legend{display:block;margin-bottom:5px}
+.caps,.mast{font-weight:600;letter-spacing:.06em}
+.flex,.mast,.brand,.head,.selection,.tools,.cost,.widths,.stage,.boardheading,.tabs,.legend,.read,.cell,.result,footer{
+ display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.mast{padding-bottom:14px;border-bottom:1px solid var(--hair);gap:8px;flex-wrap:wrap}
+.brand{font-size:14px;letter-spacing:0;gap:9px}
+.mast .mono{color:var(--muted);font-size:12px}
+.study{display:inline-flex;align-items:center;gap:9px}
+.pip{height:9px;width:9px;background:var(--hot);border-radius:50%}
+.head{margin:19px 0;align-items:flex-end}
+.head p{margin-top:8px;color:var(--muted);font-size:16px}
+.picker{flex:none;width:min(100%,332px)}
+.tools{border-block:1px solid var(--hair);padding:11px 0;gap:26px}
+.selection{align-items:flex-end;gap:25px}
+.method{width:242px}
+fieldset{border:0;min-width:0;padding:0}
+.widths,.tabs{gap:0;justify-content:flex-start}
+.widths button,.tabs button{border:1px solid #aeb8ac;padding:8px 15px;font-weight:600;line-height:1.26}
+.widths button+button,.tabs button+button{border-left:0}
+.widths button:first-child,.tabs button:first-child{border-radius:4px 0 0 4px}
+.widths button:last-child,.tabs button:last-child{border-radius:0 4px 4px 0}
+.widths button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.widths button:enabled:hover:not([aria-pressed=true]){background:#e2eee3}
+.cost{flex:1;align-self:stretch;justify-content:space-evenly;gap:14px;padding-left:22px;border-left:1px solid var(--hair)}
+.cost small{display:block;color:var(--muted)}
+.cost b{font:600 23px/1.25 var(--mono)}
+.reason{padding-top:10px;display:flex;flex-wrap:wrap;gap:5px 16px}
+.reason b,.good{color:var(--jade)}
+.layout{display:grid;grid-template-columns:352px minmax(0,1fr);gap:24px;align-items:start;margin:14px 0}
+.order h2{margin-bottom:10px}
+.cols,.offer{display:grid;grid-template-columns:22px 1fr 70px 41px;gap:5px;align-items:center}
+.cols{padding:0 9px 5px;color:var(--muted);font:11px var(--mono)}
+.cols span+span+span,.offer .mono{text-align:right}
+.offer{text-align:left;width:100%;border:1px solid var(--hair);background:#fffef9;border-radius:5px;padding:7px 8px;min-height:60px;margin-bottom:5px}
+.offer[aria-pressed=true]{box-shadow:inset 4px 0 var(--jade);border-color:#498976}
+.offer.won{background:#deeee3}
+.offer:enabled:hover,.offer:focus-visible{border-color:var(--jade)}
+.offer .idx{font:bold 12px var(--mono);text-align:center}
+.offer b{display:block;font-size:14px;font-weight:640}
+.offer small{display:block;letter-spacing:0;color:var(--muted);font-size:11.5px}
+.offer .mono{font-size:13px;font-weight:500;letter-spacing:-.04em}
+.offer .idx,.offer.won b,.offer.won small{color:#145944}
+.offer.closed{background:transparent}
+.offer.closed .idx{color:var(--muted)}
+.order p{font-size:13px;color:var(--muted);line-height:1.4;margin:7px 0}
+.order .activity{font-size:12px;margin:6px 0 11px}
+.comp{margin:12px 0 0;border-top:1px solid var(--hair);padding-top:11px}
+.comp .caps{color:var(--muted);font-size:11px}
+.comp h3{margin:5px 0 8px}
+.bars{display:grid;grid-template-columns:95px minmax(0,1fr) 47px;align-items:center;gap:5px 13px;font:12px/1.4 var(--mono)}
+.bars b{text-align:right}
+.track{height:10px;border-radius:2px;background:#dfe3d9;display:flex}
+.track i{display:block;border-radius:2px;background:var(--jade)}
+.track:last-of-type i{background:#627d7b}
+#gap{font-size:13px;font-weight:600;letter-spacing:0}
+.shortfall{color:var(--hot)}
+.pick{margin:13px 0}
+.pick label{margin:0}
+.pick select{margin-top:6px;font-size:14px;padding-left:7px}
+#return{color:var(--jade);font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.board{border-radius:8px;background:var(--board);color:#f3f8f2;padding:17px 21px 14px;min-width:0}
+.board :focus-visible{outline-color:var(--orange)}
+.boardheading{gap:12px}
+.board .caps,.board small,.board label,.board .mono{color:var(--soft)}
+.board label{margin-bottom:3px}
+.board h2{margin-top:4px}
+.board select{font-size:13px;color:#f8fcf8;background:#1a3e43;border:1px solid #547074}
+#body{padding:7px 5px}
+.body{width:234px;min-width:0}
+#flag{font-size:11px;color:var(--aqua)}
+#flag.other,#verdict.warn{color:var(--orange)}
+.stage{gap:3px;margin:15px 0 0}
+.stage button{border-bottom:2px solid #3c6063;padding:6px 6px 8px;flex:1;font-size:14px;font-weight:550;color:var(--soft)}
+.stage button:enabled:hover,.tabs button[aria-pressed=false]:hover{background:#284e51}
+.stage button[aria-pressed=true]{border-color:var(--aqua);color:#fff;background:#1b4446}
+.read{align-items:baseline;margin:12px 0 0;line-height:1.35}
+#branch{font-weight:550}
+#mask{font:12px/1.4 var(--mono);flex:none;color:var(--aqua)}
+#verdict{font:bold 13px/1.5 var(--mono);color:var(--aqua);margin:6px 0 1px}
+.mapframe{margin:5px auto;max-width:730px;overflow-x:auto}
+#zoom{display:none;margin-left:auto;border:1px solid #587478;color:white;border-radius:4px;padding:4px 8px}
+.mapframe.large #map{width:950px;touch-action:pan-x pan-y}
+#map{display:block;width:100%;margin:auto;cursor:crosshair;touch-action:manipulation;user-select:none;font:12px var(--mono)}
+#map .pin{fill:none;stroke:#fffde8;stroke-width:2}
+#map .focus{fill:none;stroke:#fffde8;stroke-width:2;stroke-dasharray:6 3}
+.cell{justify-content:flex-start;font:12px/1.4 var(--mono);flex-wrap:wrap;gap:6px 19px;padding:9px 0;border-top:1px solid #3a585c}
+#cell{flex-wrap:wrap;justify-content:flex-start;gap:4px 16px}.cell b{font-size:13px;color:#fff}
+.cell span{color:var(--soft)}
+.result{padding-top:8px;border-top:1px solid #3a585c;flex-wrap:wrap;gap:6px}
+.tabs button{font-size:12px;padding:7px 12px;border-color:#587478;color:var(--soft)}
+.tabs button[aria-pressed=true]{color:var(--board);background:var(--aqua);border-color:var(--aqua)}
+#real[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+#material{font:13px var(--mono);color:#f6fff8}
+.legend{gap:8px 19px;color:var(--muted);font-size:12px;justify-content:flex-start;flex-wrap:wrap;padding:11px 0 6px}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;background:#18383c;border:1px solid #809393;border-radius:2px}
+.legend .permit{background:#507174}
+.legend .goal{background:none;border:2px solid #d36b32}
+.legend .worked{background:var(--aqua);border-color:var(--jade)}
+.legend .maybe{background:repeating-linear-gradient(130deg,#22595b 0 3px,#6de1c9 3px 5px)}
+.legend .endpoint{border-radius:50%;box-shadow:inset 0 0 0 3px var(--board);background:#fff}
+.evaluator{font-size:13px;color:var(--muted);line-height:1.48}
+.evaluator b{color:var(--ink)}
+details{border-block:1px solid var(--hair);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;color:var(--muted);font-size:14px;margin:10px 0}
+.note b{color:var(--ink)}
+footer{padding-top:10px;flex-wrap:wrap;gap:5px}
+@media(max-width:1110px){
+ .layout{grid-template-columns:315px minmax(0,1fr);gap:16px}
+ .head p{font-size:15px}
+ .board{padding-inline:15px}
+ .tools,.selection{gap:14px}
+ .read{flex-wrap:wrap;gap:5px}
+ .boardheading{align-items:flex-start}
+ .order .offer{min-height:56px}
+ .cols,.offer{grid-template-columns:19px 1fr 58px 33px}
+ .offer .mono{font-size:12px}
+ .cost{padding-left:14px}
+}
+@media(max-width:935px){
+ .head{align-items:flex-start;flex-direction:column}
+ .picker{width:100%}
+ .tools{align-items:stretch;flex-direction:column}
+ .cost{justify-content:space-between;border:0;padding-left:0}
+ .method{width:auto;flex:1}
+ .layout{display:flex;flex-direction:column;align-items:stretch}
+ .order{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ .comp{border:0;margin:0;padding:0}
+ .pick{margin-bottom:8px}
+ .boardheading{align-items:center}
+ .study{font-size:11px}
+ .mast .mono{display:none}
+}
+@media(max-width:700px){
+ .head{margin-block:16px}
+ .mast{padding-bottom:10px}
+ .order{display:block}
+ .layout{gap:6px}
+ .offer{min-height:49px}
+ .comp{margin-top:10px}
+ .boardheading{flex-direction:column;align-items:stretch;gap:8px}
+ .body{width:100%}
+ .stage{align-items:stretch}
+ .stage button{padding-inline:2px;font-size:13px}
+ .board{padding:12px 10px}
+ .board h2{font-size:18px}
+ .note{grid-template-columns:1fr}
+ .tabs button{font-size:13px}
+ .cost small{font-size:11px}
+ .cost b{font-size:18px}
+ .cost{gap:6px}
+ .widths button{padding-inline:11px}
+ .selection{gap:8px}
+ .read{font-size:14px}
+ #material{font-size:12px}
+ .cell{gap:4px 12px}
+ .legend{gap:6px 12px}
+ .pick select,.method select,.picker select{font-size:14px;padding-right:2px}
+ .head h1{max-width:16ch}
+ .mapframe{padding-block:4px}
+ #zoom{display:block}
+ .mapframe:focus-within{outline:2px solid var(--orange)}
+}
+@media(max-width:430px){
+ .study{width:100%}
+ .selection{display:grid;grid-template-columns:1fr auto}
+ .widths button{padding-inline:9px}
+ .method{min-width:0}
+ .method select{padding-left:6px;font-size:13px}
+ .cost small{letter-spacing:-.035em}
+ .cols,.offer{gap:5px}
+ .cols{font-size:10px}
+ .offer b{font-size:13px}
+ .offer small{font-size:11px}
+ .pick .flex{gap:2px}
+ .tabs{width:100%}
+ .tabs button{flex:1;padding-inline:5px}
+ #map{min-width:0}
+}
+@media print{
+ main{width:100%;padding:0}
+ .board{print-color-adjust:exact}
+ .mast,.tools,.layout{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+ <div class="mast">
+   <div class="brand">
+    <svg aria-hidden="true" width="25" height="25" viewBox="0 0 25 25">
+     <path fill="#18383c" d="M0 0h25v25H0z"/>
+     <path stroke="#63e1c4" fill="none" stroke-width="2" d="M5 5h15v5H10v5h10v5H5z"/>
+     <circle cx="18" cy="12.5" r="2" fill="#ffab69"/>
+    </svg>
+    CAM_CoProcessor <span class="mono">/ 02 &nbsp; DECISION STUDY</span>
+   </div>
+   <div class="study"><i class="pip"></i><span id="gate"></span></div>
+ </div>
+ <div class="head">
+  <div>
+   <h1>What should the tool try first?</h1>
+   <p id="subtitle"></p>
+  </div>
+  <div class="picker">
+    <label for="goal">Example · goal number</label>
+    <select id="goal"></select>
+  </div>
+ </div>
+ <div class="tools">
+  <div class="selection">
+   <div class="method">
+    <label for="model">Proposal rule</label>
+    <select id="model">
+     <option value="0">Immediate progress</option>
+     <option value="1">Cut and probe</option>
+     <option value="2">Progress and information</option>
+     <option value="3">Direct · seed 11</option>
+     <option value="4">Raw · seed 11</option>
+     <option value="5" selected>Joint · seed 11</option>
+     <option value="6">Full search</option>
+    </select>
+   </div>
+   <fieldset>
+    <legend>Search width</legend>
+    <div class="widths">
+     <button id="k1">1</button><button id="k2">2</button><button id="k4">4</button>
+    </div>
+   </fieldset>
+  </div>
+  <div class="cost" id="bill" aria-label="Computation used by the search">
+   <div><small>Openings examined</small><b id="numOffers"></b></div>
+   <div><small>Reading groups</small><b id="numGroups"></b></div>
+   <div><small>Legal next requests</small><b id="numSeconds"></b></div>
+  </div>
+ </div>
+ <div class="reason"><b id="source"></b><span id="prior"></span><span id="why"></span></div>
+ <div class="layout">
+  <aside class="order" aria-label="Search order and results">
+   <div>
+    <h2 id="ordering"></h2>
+    <div class="cols" aria-hidden="true"><span>#</span><span>Opening</span><span id="metric"></span><span>Decl.</span></div>
+    <div id="offers"></div>
+    <p id="orderNote" class="activity"></p>
+   </div>
+   <div>
+    <div class="comp">
+     <div class="flex"><span class="caps">After search</span><span id="gap" class="mono"></span></div>
+     <h3 id="chosen" aria-live="polite"></h3>
+     <div class="bars">
+       <span>Chosen</span><div class="track"><i id="chosenBar"></i></div><b id="nChosen"></b>
+       <span id="against"></span><div class="track"><i id="fullBar"></i></div><b id="nFull"></b>
+     </div>
+     <p id="compare"></p>
+    </div>
+    <div class="pick">
+      <div class="flex"><label for="alternative">Inspect any opening</label><button id="return">Back to choice</button></div>
+      <select id="alternative"></select>
+    </div>
+    <p id="details"></p>
+   </div>
+  </aside>
+  <div>
+   <section class="board" aria-label="Evidence and stock">
+    <div class="boardheading">
+      <div><div class="caps" id="flag"></div><h2 id="action"></h2></div>
+      <div class="body">
+       <label for="body">Replay body · evaluator only</label>
+       <select id="body"></select>
+      </div>
+    </div>
+    <div class="stage" aria-label="Event in this replay">
+     <button id="stage0">Before</button><button id="stage1">Opening</button>
+     <button id="stage2">Last action</button><button id="stage3">Survey</button>
+    </div>
+    <div aria-live="polite">
+      <div class="read"><span id="branch"></span><span id="mask"></span></div>
+      <p id="verdict" hidden></p>
+    </div>
+    <div class="mapframe">
+     <svg id="map" viewBox="0 0 794 327" tabindex="0" role="grid" aria-rowcount="9"
+      aria-colcount="25" aria-label="Depth map. Use the arrow keys to explore 25 columns and 9 rows.">
+      <defs>
+       <pattern id="mixed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <rect width="8" height="8" fill="#236e6b"/><rect width="3" height="8" fill="#6edbc3"/>
+       </pattern>
+      </defs>
+      <g id="scales" aria-hidden="true"></g>
+      <g id="stock" transform="translate(24 9)"></g>
+      <g id="drawing" transform="translate(24 9)" aria-hidden="true" pointer-events="none"></g>
+     </svg>
+    </div>
+    <div class="cell"><span class="flex" id="cell" aria-live="polite"></span><button id="zoom" aria-pressed="false">Enlarge</button></div>
+    <div class="result">
+     <div class="tabs">
+      <button id="estimate">Tool estimate</button><button id="real">Evaluator surface</button>
+     </div>
+     <span id="material"></span>
+    </div>
+   </section>
+   <div class="legend">
+    <span><i></i>Protect</span><span><i class="permit"></i>Permitted</span>
+    <span><i class="goal"></i>Required</span><span><i class="worked"></i>Removed</span>
+    <span><i class="maybe"></i>Depth uncertain</span><span><i class="endpoint"></i>Reading site</span>
+   </div>
+   <div class="evaluator" id="explain"></div>
+  </div>
+ </div>
+ <details>
+  <summary>How to read the experiment</summary>
+  <div class="note">
+   <p><b>What can the tool do?</b> It has two physical interactions left. A dwell or sweep removes stock and returns its endpoint depth. A probe reads one site. Choosing to stop costs nothing. A survey checks the actual surface after the tool decides whether to declare completion.</p>
+   <p><b>What does it know?</b> Each body has a radius of 1 or 2, a response gain of 1 or ⅔ and a loss of 0 or 1. Its identity stays hidden. Each body still compatible with the readings has its own possible surface. The mask adds 1, 2, 4, …, 128 for bodies 1 through 8. The replay selector changes only which history we observe.</p>
+   <p><b>Why two budgets?</b> Width controls how many distinct openings get a full search. The tool branches on each possible reading and chooses the best remaining action for that group. Counts include losing proposals. Legal requests count possible continuations, including equivalent ones. They measure search work, never elapsed time or physical moves.</p>
+   <p><b>How do explicit rules rank?</b> Progress favors the greatest total reduction of required work. Cut and probe adds a separating measurement if there is one. Progress and information favors a separating probe with one patch, or an opening that often leaves at most one patch unfinished with two. Separation counts pairs of bodies that would give different readings.</p>
+   <p><b>What wins?</b> Maximize declared pieces over the bodies still possible, then physical passes. Minimize work left, actions and optional removal, then break ties by code. A piece can pass without enough evidence for the tool to declare. An upper limit applies at every cell under every surviving body.</p>
+   <p><b>How to read the map.</b> Use the pointer or arrow keys. Coordinates start at (0,0) in the upper left. Depth measures stock removed in abstract units. The required depth is a minimum. Work left sums positive shortfalls. Optional removal sums depth beyond the minimum, including prior calibration. Ranges come from complete possible surfaces.</p>
+   <p><b>Scores and evidence.</b> Direct estimates how many could be declared as a fraction. Raw and Joint also learn to predict a successor summary or its embedding during training. Scores can lie outside [0,1]. Rankings use the recorded order with ties rounded to even at eight decimal places. The evaluator supplies declarations, passes and costs. The tool never sees these future results when it proposes openings.</p>
+   <p id="sampling"></p>
+   <p><b>Qualification.</b> At width two Joint must beat every comparator on mean declarations and beat Direct and Raw together on at least four of five seeds and three of four held families. All fits and replays must succeed. The explicit rule used knowledge of the goal shapes. The paid ring protocols have extra measurements and a separate denominator. All operations here are integer simulations.</p>
+  </div>
+ </details>
+ <footer><span>CAM_CoProcessor / OFFLINE · SYNTHETIC STOCK</span><span>25 × 9 sites · no machine interface</span></footer>
+ <noscript>Enable local JavaScript to inspect the recorded decisions.</noscript>
+</main>
+<!-- DECISIONS -->
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const txt=(id,value)=>$(id).textContent=value;
+const nums=s=>s?s.split(" ").map(Number):[];
+const many=(el,attr)=>Array.from(el.querySelectorAll("[data-"+attr+"]"),e=>nums(e.dataset[attr]));
+const fmt=value=>value.toLocaleString("en-US");
+const xy=i=>"("+(i%25)+","+Math.floor(i/25)+")";
+const site=(start,end)=>xy(start)+(start===end?"":" → "+xy(end));
+const span=(a,b)=>a===b?String(a):a+"–"+b;
+const widths=[1,2,4];
+const catalogue=$("records");
+const counts=nums(catalogue.dataset.counts);
+const measured=+catalogue.dataset.promote;
+const titles=[
+ [1146,"How deep to start?","A shallower first cut can reveal how deep the second cut needs to go."],
+ [1164,"A small second patch","Making a little progress on one patch can reveal how to finish the other."],
+ [941,"A probe before a cut","The same probe can call for a sweep on one body and a dwell on another."],
+ [942,"Two identical readings","What if the piece meets the goal and the tool still cannot tell?"],
+ [1461,"Overlapping cuts","Full’s two dwells overlap at two sites. Compare the extra removal under Joint."]
+];
+function why(s){
+ const parts=[];
+ if(s.reasons&1)parts.push("Fixed example");
+ if(s.reasons&2)parts.push("Joint trails Progress and information ("+counts[0]+" states)");
+ if(s.reasons&4)parts.push("Joint beats Direct ("+counts[1]+" states)");
+ if(s.reasons&8)parts.push("Joint trails Direct ("+counts[2]+" states)");
+ return parts.join(" · ");
+}
+function label(s){
+ const fixed=titles.find(t=>t[0]===s.goal && (s.reasons&1));
+ if(fixed)return fixed;
+ return [s.goal,(s.reasons&2)?"A missed opening":(s.reasons&4)?"Joint beats Direct":"Direct beats Joint",
+  "First matching state in the primary trial. Compare the rankings at width two."];
+}
+function move(data){
+ const [code,kind,a,b,d]=data;
+ const name=["Stop","Probe",a===b?"Dwell":"Sweep"][kind];
+ const type=name+(kind===2?" · depth "+d:"");
+ const where=kind?site(a,b):"";
+ return {code,kind,a,b,d,type,where,name,short:name+(where?" at "+where:"")+(kind===2?" to depth "+d:"")};
+}
+function loadCase(node){
+ const [goal,history,mask,reasons]=nums(node.dataset.key);
+ const digits=node.querySelector(".grids").textContent;
+ const grid=n=>Array.from(digits.slice(n*225,n*225+225),d=>parseInt(d,17));
+ const [lower,upper]=nums(node.dataset.limits).map(grid);
+ const options=new Map();
+ for(const section of node.querySelectorAll("section")){
+  const action=move(nums(section.dataset.move));
+  const routes=new Map();
+  for(const entry of section.querySelectorAll("[data-route]")){
+   const [body,first,code,last,declared]=nums(entry.dataset.route);
+   const second=move([code,...nums(entry.dataset.next)]);
+   const stages=[nums(entry.dataset.after),nums(entry.dataset.final)];
+   routes.set(body,{first,second,last:last-1,declared,stages});
+  }
+  options.set(action.code,{action,routes,sum:nums(section.dataset.sum),
+     scores:nums(section.dataset.scores),stats:nums(section.dataset.stats)});
+ }
+ const bodies=[...options.get(0).routes.keys()];
+ return {goal,history,mask,reasons,lower,upper,grid,options,bodies,prior:nums(node.dataset.prior),
+    before:many(node,"initial"),order:many(node,"order"),choices:many(node,"choice")};
+}
+const cases=Array.from(catalogue.querySelectorAll("article"),loadCase);
+let s,method=5,width=1,selected,reference,inspected,stage,truth=false,at=112,current;
+const active=(button,value)=>button.setAttribute("aria-pressed",String(value));
+const all=()=>method===6;
+function costs(){
+ const [,,code,d,p,w,n,o,probes,groups,seconds,covered,opened]=selected;
+ const full=reference[2], total=s.bodies.length;
+ const delta=d-reference[3];
+ txt("numOffers",opened+" / "+(s.options.size-1));
+ txt("numGroups",fmt(groups));
+ txt("numSeconds",fmt(seconds));
+ $("bill").dataset.cost=[opened,groups,seconds].join(" ");
+ txt("source",all()||method===5&&width===1?"Native execution":"Reconstructed from the audit");
+ txt("chosen","Chosen #"+code+" · "+s.options.get(code).action.type);
+ $("chosen").dataset.code=code;
+ txt("gap",delta===0?"Same declarations":(-delta)+" fewer declared");
+ $("gap").className="mono "+(delta===0?"good":"shortfall");
+ txt("nChosen",d+" / "+total);
+ txt("nFull",reference[3]+" / "+total);
+ txt("against","Full #"+full);
+ $("chosenBar").style.width=(100*d/total)+"%";
+ $("fullBar").style.width=(100*reference[3]/total)+"%";
+ txt("compare","Totals over "+total+" possible "+(total===1?"body":"bodies")+
+   ". Chosen vs Full, "+p+" vs "+reference[4]+" pass, "+w+" vs "+reference[5]+
+   " units left and "+o+" vs "+reference[7]+" optional.");
+}
+function shownMetric(option){
+ if(method>=3&&method<6)return option.scores[method-3].toFixed(4);
+ return fmt(option.stats[0]);
+}
+function offers(){
+ const full=all(),order=full?[selected[2]]:s.order[method];
+ const learned=method>=3&&!full;
+ txt("ordering",full?"All openings searched":"Ranked proposals");
+ txt("metric",learned?"Score":"Gain");
+ txt("orderNote",full?"Winner shown. Inspect any opening below in code order.":
+   "Search examined "+Math.min(widths[width],order.length)+" of "+(s.options.size-1)+" openings. "+
+   (learned?"Scores are predictions.":"Gain counts required units removed.")+
+   " Declared counts include evaluator results for unsearched openings.");
+ $("offers").replaceChildren();
+ for(const [rank,code] of order.entries()){
+  const entry=s.options.get(code), a=entry.action;
+  const examined=full||rank<widths[width],win=code===selected[2];
+  const button=document.createElement("button");
+  button.className="offer"+(examined?"":" closed")+(win?" won":"");
+  const caption=(win?"Chosen":examined?"Searched":"Outside")+(a.kind?" · "+a.where:"");
+  button.dataset.code=code;
+  button.setAttribute("aria-label","Inspect "+a.short+", "+caption+", "+
+   (learned?"score ":"gain ")+(code?shownMetric(entry):"none")+", "+entry.sum[0]+" declared");
+  button.innerHTML='<span class="idx">'+(full?"✓":rank+1)+'</span><span><b>'+a.type+
+   '</b><small>'+caption+'</small></span><span class="mono">'+(code?shownMetric(entry):"—")+
+   '</span><span class="mono">'+entry.sum[0]+"/"+s.bodies.length+"</span>";
+  button.onclick=()=>inspect(code);
+  $("offers").append(button);
+ }
+}
+function selectRule(){
+ method=+$("model").value;
+ for(const [i,k] of widths.entries()){
+  $("k"+k).disabled=all();
+  active($("k"+k),!all()&&i===width);
+ }
+ selected=s.choices.find(v=>v[0]===method&&v[1]===width);
+ reference=s.choices.find(v=>v[0]===6&&v[1]===width);
+ costs();
+ offers();
+ $("alternative").replaceChildren();
+ for(const [code,entry] of s.options){
+  let suffix=code===selected[2]?" ✓":code===reference[2]?" · Full":"";
+  const a=entry.action;
+  $("alternative").add(new Option("#"+code+"  "+a.name+(a.d?" "+a.d:"")+" "+a.where+suffix,code));
+ }
+ inspect(selected[2]);
+}
+function inspect(code){
+ inspected=s.options.get(code);
+ $("alternative").value=String(code);
+ const chosen=code===selected[2],full=code===reference[2],a=inspected.action;
+ $("return").disabled=chosen;
+ for(const e of $("offers").children)active(e,+e.dataset.code===code);
+ const opened=all()||!code||s.order[method].slice(0,widths[width]).includes(code);
+ txt("flag",(chosen?"CHOSEN":!code?"ALTERNATIVE · FREE STOP":opened?"ALTERNATIVE · SEARCHED":"ALTERNATIVE · OUTSIDE SEARCH")+
+   " #"+code+(full&&!all()?" · FULL CHOICE":""));
+ $("flag").classList.toggle("other",!chosen);
+ txt("action",a.type+(a.kind?"  "+a.where:" now"));
+ const [d,p,w,n,o,probes,g,l]=inspected.sum;
+ const score=(code&&method>=3&&method<6)?" Score "+inspected.scores[method-3].toPrecision(7)+".":"";
+ txt("details","Evaluator for #"+code+". "+d+" declared, "+p+" pass, "+w+
+   " left, "+o+" optional, "+n+" actions including "+probes+" probes."+score);
+ const [gain,least,split,left]=inspected.stats;
+ const why=method===2&&code?("This opening leaves at most one patch unfinished for "+left+
+   " of "+s.bodies.length+" possible bodies and separates "+split+" pairs. "):"";
+ txt("explain",why+(code?"Opening #"+code:"Free stop")+" accounts for "+g+
+   (g===1?" reading group and ":" reading groups and ")+fmt(l)+
+   " legal next requests in the full audit. "+
+   (opened?"":"The restricted search never examined this opening. ")+
+   (chosen?"The body selector changes the realized branch.":"The recorded choice stays #"+selected[2]+"."));
+ reset();
+}
+function reset(){
+ stage=inspected.action.kind?1:0;
+ at=inspected.action.kind?inspected.action.b:112;
+ truth=false;
+ render();
+}
+function selectGoal(){
+ s=cases[+$("goal").value];
+ txt("subtitle",label(s)[2]);
+ txt("why",(s.reasons&14?"Outcome selection at width 2 · seed 11 · ":"")+why(s));
+ const h=s.history;
+ txt("prior",(h>=3?"Paid ring control":"Primary")+" · "+
+   (h?"Dwell "+(h%2?5:7)+" read "+s.prior[0]+(h>=3?", ring probe read "+s.prior[1]:""):"Fresh blank")+
+   " · Start mask "+s.mask);
+ $("body").replaceChildren();
+ for(const b of s.bodies){
+  const gain=(b-1)&2?"⅔":"1",loss=(b-1)%2;
+  $("body").add(new Option("Body "+b+" · R"+(b<=4?1:2)+" · gain "+gain+" · loss "+loss,b));
+ }
+ if(s.goal===1146&&s.bodies.includes(4))$("body").value="4";
+ selectRule();
+}
+function render(){
+ const b=+$("body").value;
+ const route=inspected.routes.get(b), a=inspected.action;
+ const {first,last,second,declared}=route;
+ const actions=Number(!!a.kind)+Number(!!second.kind);
+ $("stage1").disabled=!a.kind;
+ $("stage2").disabled=stage===0||!second.kind;
+ for(let i=0;i<4;i++)active($("stage"+i),stage===i);
+ active($("estimate"),!truth);
+ active($("real"),truth);
+ const snapshot=stage===0?s.before[s.bodies.indexOf(b)]:route.stages[stage===1?0:1];
+ const [mask,actual,lo,hi,w,o,wLo,wHi,oLo,oHi]=snapshot;
+ const group=s.bodies.filter(n=>mask&(1<<(n-1)));
+ const observed=stage>=1?first:-1, final=stage>=2?last:-1;
+ const decision=declared?"Declare complete":"Withhold declaration";
+ let text;
+ if(stage===0){
+  text=a.kind?"Two interactions left. Try "+a.short.toLowerCase()+".":"Stop before acting. "+decision+".";
+ }else if(stage===1&&second.kind){
+  text="Read "+first+". Next, "+second.short.toLowerCase()+".";
+ }else if(actions===2){
+  text="Read "+first+", then "+last+" after "+second.short.toLowerCase()+". "+decision+".";
+ }else if(actions===1){
+  text="Read "+first+". Stop early. "+decision+".";
+ }else text="No new reading. "+decision+".";
+ txt("branch",text);
+ $("branch").dataset.first=observed;
+ $("branch").dataset.last=final;
+ txt("mask",group.length+" possible "+(group.length===1?"body":"bodies")+" · mask "+mask);
+ $("mask").title="Compatible bodies "+group.join(", ");
+ $("mask").dataset.value=mask;
+ const surveyed=stage===3;
+ $("verdict").hidden=!surveyed;
+ $("verdict").className=declared?"":"warn";
+ const paid=s.history===0?0:s.history<3?1:2;
+ txt("verdict",surveyed?(w?"Fails":"Passes")+" · "+(declared?"declared":"unconfirmed")+
+  " · "+w+" left · "+o+" optional · "+paid+" prior + "+actions+" actions + 1 survey":"");
+ txt("material",(truth?"Actual ":"Possible ")+(truth?w:span(wLo,wHi))+" left · "+
+    (truth?o:span(oLo,oHi))+" optional");
+ current={low:s.grid(truth?actual:lo),high:s.grid(truth?actual:hi),
+    action:stage===1?a:stage===2?second:null};
+ draw();
+}
+function cellInfo(i){
+ const lo=s.lower[i],hi=s.upper[i],values=span(current.low[i],current.high[i]);
+ const band=hi?lo?"Required "+lo+" · limit "+hi:"Optional · limit "+hi:"Protect · limit 0";
+ return [xy(i),band,(truth?"Actual":"Possible")+" depth "+values];
+}
+function centerMap(){
+ const pane=$("map").parentElement;
+ if(!pane.classList.contains("large"))return;
+ const center=pane.scrollWidth*(24+at%25*30+15)/794;
+ pane.scrollLeft=center-pane.clientWidth/2;
+}
+$("zoom").onclick=()=>{
+ const large=$("map").parentElement.classList.toggle("large");
+ active($("zoom"),large);
+ txt("zoom",large?"Fit map":"Enlarge");
+ centerMap();
+};
+function cursor(){
+ const [point,band,depth]=cellInfo(at);
+ $("cell").innerHTML="<b>"+point+"</b><span>"+band+"</span><span>"+depth+"</span>";
+ $("map").setAttribute("aria-activedescendant","site"+at);
+ const x=at%25*30,y=Math.floor(at/25)*30;
+ let markup="";
+ const a=current.action;
+ if(a&&a.kind){
+  const px=i=>15+(i%25)*30,py=i=>15+Math.floor(i/25)*30;
+  if(a.a!==a.b){
+   const line=' x1="'+px(a.a)+'" y1="'+py(a.a)+'" x2="'+px(a.b)+'" y2="'+py(a.b)+'"';
+   markup+='<line'+line+' stroke="#082a30" stroke-width="7"/><line'+line+' stroke="white" stroke-width="3"/>';
+  }
+  markup+='<circle class="pin" cx="'+px(a.b)+'" cy="'+py(a.b)+'" r="7" style="fill:#0c343a"/>';
+  markup+='<circle cx="'+px(a.b)+'" cy="'+py(a.b)+'" r="2" fill="#fff"/>';
+ }
+ $("drawing").innerHTML=markup+'<rect class="focus" x="'+x+'" y="'+y+'" width="30" height="30" rx="3"/>';
+}
+function draw(){
+ let axes="",cells="";
+ for(let y=0;y<9;y++){
+  axes+='<text x="10" y="'+(28+y*30)+'">'+y+'</text>';
+  cells+='<g role="row" aria-rowindex="'+(y+1)+'">';
+  for(let x=0;x<25;x++){
+   const i=y*25+x,l=current.low[i],h=current.high[i];
+   const band=s.lower[i],permitted=s.upper[i],variable=l!==h;
+   const fill=variable?"url(#mixed)":l?"#61d6bc":permitted?"#426468":"#1d3a3f";
+   cells+='<g role="gridcell" id="site'+i+'" aria-colindex="'+(x+1)+'" aria-label="'+
+    cellInfo(i).join(". ")+'" transform="translate('+x*30+' '+y*30+')">';
+   cells+='<rect x="1.5" y="1.5" width="27" height="27" rx="3" fill="'+fill+'"/>';
+   if(band)cells+='<rect x="2.5" y="2.5" width="25" height="25" rx="3" stroke="#ffab69" stroke-width="3" fill="none"/>';
+   if(permitted&&!l&&!variable&&!band)cells+='<circle cx="15" cy="15" r="1.55" fill="#92aaa9"/>';
+   const move=current.action;
+   const underPath=move?.kind&&i>=move.a&&i<=move.b&&
+      (Math.floor(move.a/25)===Math.floor(move.b/25)||i%25===move.a%25);
+   if((l||variable||band)&&!underPath){
+    const value=variable?"?":l;
+    cells+='<text x="15" y="20" text-anchor="middle" font-size="14" font-weight="bold" fill="'+
+        (l||variable?"#112f32":"#fff7e2")+'">'+value+'</text>';
+   }
+   cells+="</g>";
+   if(y===0)axes+='<text x="'+(39+x*30)+'" y="295">'+x+'</text>';
+  }
+  cells+="</g>";
+ }
+ let locations=[[4,"WITNESS"],[12,"PATCH A"]];
+ if(s.upper[120])locations.push([20,"PATCH B"]);
+ for(const [x,text] of locations)axes+='<text x="'+(39+x*30)+'" y="321" letter-spacing="2" fill="#c6deda">'+text+'</text>';
+ $("scales").innerHTML='<g fill="#a5bfbc" text-anchor="middle">'+axes+"</g>";
+ $("stock").innerHTML=cells;
+ cursor();
+ centerMap();
+}
+$("map").addEventListener("keydown",event=>{
+ let x=at%25,y=Math.floor(at/25);
+ switch(event.key){
+  case "ArrowUp": y=Math.max(0,y-1); break;
+  case "ArrowDown": y=Math.min(8,y+1); break;
+  case "ArrowLeft": x=Math.max(0,x-1); break;
+  case "ArrowRight": x=Math.min(24,x+1); break;
+  case "Home": x=0; break;
+  case "End": x=24; break;
+  default:return;
+ }
+ event.preventDefault();
+ at=y*25+x;
+ cursor();
+ centerMap();
+});
+function point(e){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($("stock").getScreenCTM().inverse());
+ const x=Math.floor(p.x/30),y=Math.floor(p.y/30);
+ if(x>=0&&x<25&&y>=0&&y<9&&at!==25*y+x){
+  at=25*y+x;
+  cursor();
+ }
+}
+$("map").addEventListener("click",point);
+$("map").addEventListener("pointermove",e=>{if(e.pointerType==="mouse")point(e)});
+for(const [i,t] of cases.entries()){
+ $("goal").add(new Option(t.goal+" · "+label(t)[1],i));
+}
+$("goal").onchange=selectGoal;
+$("model").onchange=selectRule;
+$("alternative").onchange=()=>inspect(+$("alternative").value);
+$("return").onclick=()=>inspect(selected[2]);
+$("body").onchange=reset;
+for(const [i,k] of widths.entries())$("k"+k).onclick=()=>{width=i;selectRule()};
+for(let i=0;i<4;i++)$("stage"+i).onclick=()=>{
+ stage=i;truth=i===3;
+ const a=i===2?inspected.routes.get(+$("body").value).second:inspected.action;
+ if(i===1||i===2)at=a.b;
+ render();
+};
+$("estimate").onclick=()=>{truth=false;render()};
+$("real").onclick=()=>{truth=true;render()};
+txt("gate","17,280 PRIMARY TRIALS · JOINT "+(measured?"QUALIFIED":"DID NOT QUALIFY"));
+txt("sampling","Five cases were chosen in advance. We also take the first primary states where Joint trails the explicit rule, beats Direct or trails Direct at width two and seed 11. The respective counts are "+
+ counts.join(", ")+" out of 5,760 observer states. A state may qualify more than once. These examples illustrate choices and cannot estimate performance.");
+selectGoal();
+</script>
+</body>
+</html>

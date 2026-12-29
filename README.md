@@ -28,6 +28,10 @@ The tool can also [predict which actions are worth examining](docs/results/inter
 
 Across five training seeds the direct ranking model averaged 3,286.2 finishes. A JEPA-inspired auxiliary objective averaged 3,244.6. A [fitted 6,320-byte student](docs/results/interventions/1311.bin) runs offline in the simulator. The [experiment](docs/results/interventions.md#reproduce) includes independent replay of every branch, competing models and the prediction made before implementation.
 
+[![The chosen depth-seven sweep misses two declarations while the fourth proposal would finish eight](docs/results/interventions/choice.png)](docs/results/interventions/decisions.html)
+
+[Download the decision viewer](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/interventions/decisions.html) and open the saved file. On goal 1146, inspect the fourth proposal. Increase the search width to four and see which opening now wins. On goal 942, switch replay bodies after the two readings of 6. Only the evaluator can tell which piece passes. The [guided examples](docs/results/interventions.md#inspect-a-decision) explain the selection rules.
+
 ## What we have tested
 
 | Question | Evidence so far |
