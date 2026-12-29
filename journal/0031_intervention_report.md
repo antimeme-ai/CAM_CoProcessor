@@ -1,0 +1,12 @@
+# 0031 · 2026-12-29 · Counting physical trials and search work
+
+The [report writer](../scripts/interventions/report.py) implements [plan §5](../docs/INTERVENTION_PLAN.md#5--spend-the-search-budget) on verified aggregate outcomes. I used synthetic records only. Stratum 0 covers histories 0–2. Stratum 1 covers the two starts with paid ring information. Method IDs 1–8 denote the explicit rules in proposal order, 9 and 10 denote full and uniform search, and 11–17 denote learned arms. Seed 0 in the width-two breakdown gives the mean over fits or the single deterministic result. Family 0 and history −1 select the whole stratum along that dimension.
+
+- Physical counts already include the bodies behind each observer. Coverage and effort per random trial weight each observer by its support size. Effort totals count the work once per observed state, including losing expansions. Extra scans belong to Dual and certificate. Terminal optional removal includes prior calibration. The subsequent amount subtracts the footprint and response specific to each paid witness cut.
+- Only a complete test with every expected goal, history and mask can promote Joint. The gate uses unrounded primary declaration totals, intersection of wins over Direct and Raw, failure flags and replay discrepancies. For uniform width two, recover the integer sum over subsets from the catalogue size before comparing strictly. A tie blocks promotion.
+
+## Checks
+
+`OPENBLAS_NUM_THREADS=1 python3 -m unittest -v tests.test_intervention_report` initially failed on the missing report module. All six initial tests then passed, including a complete 15,840-row array of invented scores and the same array with one observer removed. A new inconsistent record credited a restricted method with eight declarations when full search achieved seven. The writer initially accepted it. I added a check against both exhaustive and support limits. The exact uniform tie test covers 120 expectations of one third. All eight [report tests](../tests/test_intervention_report.py) and 14 [scoring tests](../tests/test_intervention_metrics.py) passed.
+
+Using seed 413 I generated synthetic catalogues with zero through 19 representatives for 264 observer states. I independently expanded the body masks, averaged the seed rows and recomputed all 204 summary and effort records. Counts and trial means agreed within 10⁻¹⁰ relative or absolute tolerance. The six tables remained below one megabyte in the complete synthetic run.
