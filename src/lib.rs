@@ -12,4 +12,6 @@ pub use policy::{Decision, Purpose};
 mod episode;
 pub use episode::{Case, Episode, Step, run};
 pub mod fixtures;
+pub mod life;
+pub mod retention;
 pub mod search;

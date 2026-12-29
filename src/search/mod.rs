@@ -1,12 +1,14 @@
 //! Exact finite feedback trees for one or two remaining interactions.
 //! The ordering of candidate scores has no bearing on admission.
 
+mod cross;
 mod summary;
 mod terminal;
 
 use crate::policy::limit_and_min;
 use crate::tool::World;
 use crate::{Action, Error, Mode, Problem, Site, Tool};
+pub use cross::Frontier;
 use std::collections::HashMap;
 use summary::{Map, View};
 
@@ -46,7 +48,9 @@ impl Outcome {
         ]
     }
 
-    fn add(&mut self, other: Self) {
+    /// Add bounded counts component by component. Each sum must fit in
+    /// `u32`. Widen before aggregating larger experiments or scaled values.
+    pub fn add(&mut self, other: Self) {
         self.declarations += other.declarations;
         self.passes += other.passes;
         self.remaining += other.remaining;
@@ -246,27 +250,37 @@ impl<'s, 'p> Catalogue<'s, 'p> {
         }
     }
 
-    pub fn expand(&self, index: usize) -> Result<Plan, Error> {
-        let row = self.proposals.get(index).ok_or(Error::InvalidAction)?;
-        let p = self.tool.problem;
-        let next = after(p, &self.tool.worlds, row.action);
-        let count = next.len() as u32;
-        let mut score = Outcome {
+    fn opening_cost(&self, action: Action) -> Outcome {
+        let count = self.tool.worlds.len() as u32;
+        Outcome {
             interactions: count,
-            probes: if matches!(row.action, Action::Probe(_)) {
+            probes: if matches!(action, Action::Probe(_)) {
                 count
             } else {
                 0
             },
             ..Default::default()
-        };
-        let mut legal_seconds = 0;
-        let mut branches = Vec::with_capacity(row.branches.len());
+        }
+    }
+
+    fn for_each_group(&self, row: &Opening, mut visit: impl FnMut(&Branch, &[&World])) {
+        let next = after(self.tool.problem, &self.tool.worlds, row.action);
         let mut members = Vec::with_capacity(next.len());
         for b in &row.branches {
             members.clear();
             members.extend(next.iter().filter(|w| w.body.bit() & b.mask != 0));
-            let (second, value, work) = terminal::solve(p, &members, self.tool.remaining() == 2);
+            visit(b, &members);
+        }
+    }
+
+    pub fn expand(&self, index: usize) -> Result<Plan, Error> {
+        let row = self.proposals.get(index).ok_or(Error::InvalidAction)?;
+        let mut score = self.opening_cost(row.action);
+        let mut legal_seconds = 0;
+        let mut branches = Vec::with_capacity(row.branches.len());
+        self.for_each_group(row, |b, members| {
+            let (second, value, work) =
+                terminal::solve(self.tool.problem, members, self.tool.remaining() == 2);
             score.add(value);
             legal_seconds += work;
             branches.push(Continuation {
@@ -274,7 +288,7 @@ impl<'s, 'p> Catalogue<'s, 'p> {
                 mask: b.mask,
                 second,
             });
-        }
+        });
         Ok(Plan {
             first: Some(row.action),
             branches,

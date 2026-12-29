@@ -36,4 +36,4 @@ The 127 complementary pairs collectively visit masks 1 through 254 once. For an 
 | Dwell 5 | 764 | 453,336 | 453,336 | 335,808 | 335,808 |
 | Dwell 7 | 621 | 433,198 | 432,494 | 318,442 | 317,738 |
 
-Each question still represents exactly 24 current trials per goal. Across those trials the current prefixes cost 16 interactions and 630 optional units, already in the material scores. The earlier depth-5 diagnosis costs separately 48 interactions including 24 probes and 756 optional units. Preserve the history in the key. Original mask 17 has 90 paid units after dwell 5 and 126 after dwell 7.
+Each question still represents exactly 24 current trials per goal. Across those trials add 16 current calibration interactions when reporting cost. The 630 optional calibration units are already in the material scores. The earlier depth-5 diagnosis costs separately 48 interactions including 24 probes and 756 optional units. Preserve the history in the key. Original mask 17 has 90 paid units after dwell 5 and 126 after dwell 7.

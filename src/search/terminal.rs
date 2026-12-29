@@ -29,6 +29,34 @@ pub(super) fn solve(
     group: &[&World],
     can_act: bool,
 ) -> (Option<Action>, Outcome, u32) {
+    let mut winner = None;
+    let mut best = Outcome::default();
+    let count = visit::<false>(p, group, can_act, |action, now, _| {
+        let replace = match action {
+            None => true,
+            Some(Action::Probe(_)) => now.declarations > best.declarations,
+            Some(cut) => {
+                now.key() > best.key()
+                    || (now.key() == best.key()
+                        && winner.is_some_and(|prev| code(p, cut) < code(p, prev)))
+            }
+        };
+        if replace {
+            winner = action;
+            best = now;
+        }
+    });
+    (winner, best, count)
+}
+
+/// Visit free stop, probes and material-changing cuts. Count every admitted
+/// paid request including aliases. A constant reading encodes unsplit stop.
+pub(super) fn visit<const FUTURE: bool>(
+    p: &Problem,
+    group: &[&World],
+    can_act: bool,
+    mut emit: impl FnMut(Option<Action>, Outcome, &[u8]),
+) -> u32 {
     let n = group.len();
     let mut left = [0u32; 8];
     let mut initial = Outcome::default();
@@ -46,31 +74,27 @@ pub(super) fn solve(
     if initial.remaining == 0 {
         initial.declarations = n as u32;
     }
+    let mut readings = [0u8; 8];
+    emit(None, initial, &readings[..n]);
     if !can_act || initial.remaining == 0 {
-        return (None, initial, 0);
+        return 0;
     }
 
-    // A final probe can only distinguish pieces that already conform.
-    // Count the entire admitted catalogue, even for analytically tied probes.
+    // Without a future a probe can only distinguish pieces that already
+    // conform. For a later blank the partition itself can be valuable.
     let mut count = p.bands().len() as u32;
-    let mut winner = None;
-    let mut best = initial;
-    let mut readings = [0u8; 8];
-    if done != 0 {
+    if FUTURE || done != 0 {
         for j in 0..p.bands().len() {
             for (i, w) in group.iter().enumerate() {
                 readings[i] = w.z[j];
             }
-            let d = declared(&readings, done, n);
-            if d > best.declarations {
-                best = Outcome {
-                    declarations: d,
-                    interactions: n as u32,
-                    probes: n as u32,
-                    ..initial
-                };
-                winner = Some(Action::Probe(Site(j)));
-            }
+            let now = Outcome {
+                declarations: declared(&readings, done, n),
+                interactions: n as u32,
+                probes: n as u32,
+                ..initial
+            };
+            emit(Some(Action::Probe(Site(j))), now, &readings[..n]);
         }
     }
 
@@ -117,15 +141,8 @@ pub(super) fn solve(
             }
             now.passes = complete.count_ones();
             now.declarations = declared(&readings, complete, n);
-            let action = Action::Cut(id, d);
-            if now.key() > best.key()
-                || (now.key() == best.key()
-                    && winner.is_some_and(|prev| code(p, action) < code(p, prev)))
-            {
-                best = now;
-                winner = Some(action);
-            }
+            emit(Some(Action::Cut(id, d)), now, &readings[..n]);
         }
     }
-    (winner, best, count)
+    count
 }
