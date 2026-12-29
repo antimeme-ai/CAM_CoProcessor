@@ -1,0 +1,17 @@
+[package]
+name = "cam-coprocessor"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Offline experiments in self-modeling machine tools"
+repository = "https://github.com/antimeme-ai/CAM_CoProcessor"
+
+[lib]
+path = "src/lib.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[[bin]]
+name = "cam"
+path = "src/main.rs"
