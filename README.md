@@ -22,6 +22,12 @@ target/release/cam trace 6 1 5 3
 target/release/cam replay > replay.html
 ```
 
+## Which actions deserve more computation?
+
+The tool can also [predict which actions are worth examining](docs/results/interventions.md). Given only two physical moves, it can spend more computation on a few opening choices, branch on what it might read and decide how to finish. A simple rule using progress and information matched all 3,412 declared finishes attainable by exhaustive search across 17,280 simulated trials. It examined two openings per state, leaving more unfinished work overall. The rule was designed after studying the shapes in this catalogue.
+
+Across five training seeds the direct ranking model averaged 3,286.2 finishes. A JEPA-inspired auxiliary objective averaged 3,244.6. A [fitted 6,320-byte student](docs/results/interventions/1311.bin) runs offline in the simulator. The [experiment](docs/results/interventions.md#reproduce) includes independent replay of every branch, competing models and the prediction made before implementation.
+
 ## What we have tested
 
 | Question | Evidence so far |
