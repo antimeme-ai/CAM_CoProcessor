@@ -25,6 +25,8 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [19 · Three bits about the next job](frumentarii/19_prices.md) | In-project calculations | Why seven messages suffice for declarations, how to prove six fail, and a two-site edit that defeats the rule |
 | [20 · Which differences matter](frumentarii/20_future_control.md) | [14 objects](manifests/20_future_control.tsv) | Twelve costs of uncertainty, how to test a predictive representation and why a lost action on A needs a price in the same units on B |
 | [21 · What a measured answer buys](frumentarii/21_measured_value.md) | [9 objects](manifests/21_measured_value.tsv) | Repeated grinding conditions, dated diameter measurements, last usable observation times and the limits of retrospective questions |
+| [22 · New combinations of limits](frumentarii/22_unseen.md) | Proposed trials | Which local tolerance edits change what the tool should measure on the preceding piece, and when its dictionary cannot work |
+| [23 · Which cut changes what can be done next?](frumentarii/23_representation.md) | Proposed trials | A joint predictive objective for the interaction of a local edit with an earlier action, with controls for its effect on decisions |
 
 The ledgers contain **581 distinct originals** totaling 51,867,845,540 bytes before extraction. They include 288 paper records, 116 source snapshots, 107 data files, 33 technical package files and 37 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 
