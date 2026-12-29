@@ -10,7 +10,7 @@ Two tools try to make the same part. Both read 6 after the first cut. Each has t
 
 [![Two simulated tools see different readings after probing the same site](docs/results/body/paired.png)](docs/results/body/replay.html)
 
-[Download the offline replay](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/body/replay.html) and open the saved HTML in a browser. Step through experiment 04 and switch between the tool's estimate and the evaluator's view. The [experiment report](docs/results/body.md) explains the model and where it fails.
+[Download the offline replay](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/body/replay.html) and open the saved HTML in a browser. Step through experiment 01 to reproduce this decision. In experiment 04 a body change makes the tool's estimate disagree with the actual stock. The [experiment report](docs/results/body.md) explains the model and where it fails.
 
 To generate the replay locally, use Rust 1.88 or later. No outside crates, datasets or equipment are needed.
 
