@@ -1,0 +1,5 @@
+# 0011 · 2026-12-29 · Restore the evidence without running it
+
+The [corpus tests](../tests/test_corpus.py) first failed with an import error for the absent module. Implemented numeric lookup, explicit selection, local verification, staged transfers and extraction of regular source files. Seven tests passed. The [code review](../docs/reviews/03_code_environment.md) found the argument parser treated an abbreviated option as a bulk request. With the transport mocked the new test failed on the old CLI with “SystemExit not raised”. Disabled abbreviation. All eight tests now pass.
+
+A fresh download in a separate directory matched all three requested originals, measured pocket data 2302, the CNC paper 5001 and conditional predictors 10101. Verified the three again offline and extracted the source. The complete verification read all 461 local originals and returned no failures. Extraction from a fresh local mirror of the originals succeeded on all 87 source snapshots. This checks local restoration for the entire collection and current network access for the three test objects. No guarantee of continuing upstream availability follows.
