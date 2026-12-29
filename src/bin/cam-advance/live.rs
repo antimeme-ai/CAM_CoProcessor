@@ -45,7 +45,7 @@ pub fn infer(path: &Path) -> io::Result<()> {
     out.flush()
 }
 
-fn alternatives(p: &Problem, job: u64) -> io::Result<Frontier> {
+pub(super) fn alternatives(p: &Problem, job: u64) -> io::Result<Frontier> {
     let prior = valid(cold(p, 255, job))?;
     let frontier = valid(Catalogue::new(&prior))?.frontier();
     if frontier.masks().iter().any(|m| !MASKS.contains(m)) {
@@ -54,7 +54,7 @@ fn alternatives(p: &Problem, job: u64) -> io::Result<Frontier> {
     Ok(frontier)
 }
 
-fn select(frontier: &Frontier, row: Row) -> Plan {
+pub(super) fn select(frontier: &Frontier, row: Row) -> Plan {
     let (price, scale) = row.future();
     frontier.select(&price, scale).0
 }

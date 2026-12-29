@@ -6,13 +6,33 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from scripts.advance.data import MASKS
-
 BASE = Path("docs/results/advance")
 EXE = Path(os.environ.get("CARGO_TARGET_DIR", "target")) / "release" / "cam-advance"
 GOALS = (*range(3921, 5073), *range(6001, 6025))
 CODES = (0, 1, 2, 4, 5, 6, 7, 8)
-SUPPORTS = tuple(map(int, MASKS))
+SUPPORTS = (
+    1,
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    17,
+    32,
+    34,
+    64,
+    68,
+    96,
+    102,
+    128,
+    136,
+    192,
+    196,
+    204,
+    238,
+    255,
+)
 
 
 def build():

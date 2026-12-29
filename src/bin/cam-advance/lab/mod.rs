@@ -1,6 +1,7 @@
 //! One local request per process. See docs/WORKBENCH_WIRE.md.
 mod hybrid;
 mod patches;
+mod trials;
 
 use crate::goals::{Fold, Grid, Task};
 use crate::live::valid;
@@ -54,19 +55,30 @@ fn answer(input: &[u8]) -> io::Result<Vec<u8>> {
         return Err(invalid());
     }
     let count = usize::from(short(&input[5..]));
-    if input[4] != 1 || !(1..=MAX).contains(&count) || input.len() != 7 + count * 6 {
-        return Err(invalid());
-    }
+    let (a, requests) = match input[4] {
+        1 if (1..=MAX).contains(&count) && input.len() == 7 + count * 6 => (None, &input[7..]),
+        2 if count == 1 && input.len() == 15 => {
+            let a = task(&input[7..9])?;
+            if !matches!(a.fold, Fold::Compare | Fold::Lowered) || a.patches != 1 {
+                return Err(invalid());
+            }
+            (Some(a), &input[9..])
+        }
+        _ => return Err(invalid()),
+    };
     let mut bytes = input.to_vec();
     bytes[1] = b'R';
     let student = Student::decode(MODEL)?;
     let refs = hybrid::Reference::new(&student)?;
-    for item in input[7..].as_chunks::<6>().0 {
+    for item in requests.as_chunks::<6>().0 {
         let grid = future(item)?;
         let p = valid(Problem::new(25, 9, grid.to_vec()))?;
         bytes.push(student.message(&grid)? as u8);
         let hybrid = hybrid::predict(&p, &refs, &student)?;
         hybrid.emit(&mut bytes);
+        if let Some(first) = a {
+            trials::solve(&mut bytes, first, task(item)?, &p, &student, &hybrid)?;
+        }
     }
     Ok(bytes)
 }
