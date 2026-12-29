@@ -94,6 +94,7 @@ pub struct Tool<'a> {
     budget: u16,
     pub(crate) pending: Option<Request>,
     pub(crate) fault: Option<Stop>,
+    pub(crate) exact_history: bool,
 }
 
 impl<'a> Tool<'a> {
@@ -135,6 +136,7 @@ impl<'a> Tool<'a> {
             budget,
             pending: None,
             fault: None,
+            exact_history: true,
         })
     }
 
@@ -237,6 +239,7 @@ impl<'a> Tool<'a> {
         if lo > hi || hi > 16 {
             return Err(Stop::InvalidReading);
         }
+        self.exact_history &= lo == hi;
         let i = issued.site.0;
         if self.mode != Mode::Withheld {
             self.worlds.retain(|w| (lo..=hi).contains(&w.z[i]));

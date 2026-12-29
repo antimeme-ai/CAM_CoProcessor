@@ -30,7 +30,7 @@ struct Rank {
 
 /// Largest request that could be admitted by this individual hypothesis.
 /// floor(g*(D-m-loss)/3) <= headroom iff g*(D-m-loss) <= 3*headroom+2.
-fn limit(p: &Problem, seg: &Segment, h: Body, z: &[u8]) -> u8 {
+pub(crate) fn limit_and_min(p: &Problem, seg: &Segment, h: Body, z: &[u8]) -> (u8, u8) {
     let sites = seg.support(h);
     let mut m = 16;
     let mut max_floor = 16;
@@ -38,7 +38,14 @@ fn limit(p: &Problem, seg: &Segment, h: Body, z: &[u8]) -> u8 {
         m = m.min(z[s.0]);
         max_floor = max_floor.min(p.bands()[s.0].hi);
     }
-    (m + h.loss() + (3 * (max_floor - m) + 2) / h.gain()).min(16)
+    (
+        (m + h.loss() + (3 * (max_floor - m) + 2) / h.gain()).min(16),
+        m,
+    )
+}
+
+fn limit(p: &Problem, seg: &Segment, h: Body, z: &[u8]) -> u8 {
+    limit_and_min(p, seg, h, z).0
 }
 
 /// Sum useful progress and find the smallest request that makes all of it.
@@ -66,7 +73,8 @@ fn separate(groups: &[u8], n: u32) -> u32 {
 impl Tool<'_> {
     /// Rank using only the supplied subset of the current explanation set.
     /// The repeat baseline has the same guard but its own nominal ranker.
-    fn best(&self, mask: u8) -> Option<Rank> {
+    fn best(&self, mask: u8, scans: &mut u32) -> Option<Rank> {
+        *scans += 1;
         let mut winner = None;
         for (id, seg) in self.problem.segments() {
             let matching = || self.worlds.iter().filter(|w| w.body.bit() & mask != 0);
@@ -101,7 +109,11 @@ impl Tool<'_> {
         winner
     }
 
-    fn probe(&self, gain: u32) -> Option<Site> {
+    pub(crate) fn max_gain(&self, mask: u8, scans: &mut u32) -> u32 {
+        self.best(mask, scans).map_or(0, |r| r.sum)
+    }
+
+    fn probe(&self, gain: u32, scans: &mut u32) -> Option<Site> {
         let mask = self.mask();
         let n = mask.count_ones();
         let last = self.remaining() == 1;
@@ -137,9 +149,7 @@ impl Tool<'_> {
                 done
             } else {
                 let after: u32 = nonempty
-                    .map(|g| {
-                        *cache[g as usize].get_or_insert_with(|| self.best(g).map_or(0, |r| r.sum))
-                    })
+                    .map(|g| *cache[g as usize].get_or_insert_with(|| self.max_gain(g, scans)))
                     .sum();
                 if gain > 0 && (after < 2 * gain || (after == 2 * gain && self.mode == Mode::Rate))
                 {
@@ -228,6 +238,11 @@ impl Tool<'_> {
     }
 
     pub fn choose(&self) -> Result<Decision, Error> {
+        self.choose_counted(&mut 0)
+    }
+
+    /// Count calls to the maximum over eligible cuts, including probe lookahead.
+    pub(crate) fn choose_counted(&self, scans: &mut u32) -> Result<Decision, Error> {
         if self.pending.is_some() {
             return Err(Error::OutOfSequence);
         }
@@ -245,9 +260,9 @@ impl Tool<'_> {
         {
             return Ok(Decision::Take(action, Purpose::Repeat));
         }
-        let best = self.best(self.mask());
+        let best = self.best(self.mask(), scans);
         if matches!(self.mode, Mode::Rate | Mode::Dual)
-            && let Some(site) = self.probe(best.as_ref().map_or(0, |r| r.sum))
+            && let Some(site) = self.probe(best.as_ref().map_or(0, |r| r.sum), scans)
         {
             return Ok(Decision::Take(Action::Probe(site), Purpose::Sense));
         }

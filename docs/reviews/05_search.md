@@ -1,12 +1,12 @@
 # Plan review · Exact search, replay and priorities
 
-[Plan §7](../INTERVENTION_PLAN.md#7--exact-file-and-replay-contracts-after-review) resolves the two material gaps I found. Keep the integer priorities and body-indexed records. Aggregate outcomes alone can hide a different measurement. The checks below are hand calculations on fitting goals. Keep the [held predictions](04_search.md) sealed until scoring is frozen.
+[Plan §7](../INTERVENTION_PLAN.md#7--exact-file-and-replay-contracts-after-review) resolves the two material gaps I found. Keep the integer priorities and body-indexed records. Aggregate outcomes alone can hide a different measurement. The checks below are hand calculations on fitting goals. Check the [held predictions](04_search.md) against computed outcomes only after scoring is frozen.
 
 ## 1 · Floating point can reverse a priority
 
 Family 1, T = 10, e = s = 0, B tip, history 0. In body order, the depth-5 A center dwell gains (5,4,3,2,5,4,3,2). The depth-9 B center dwell gains (0,0,0,0,9,8,6,5). Each sums to 28. A wins by minimum gain 2 versus 0. Dividing each gain by W = 20 before summing left to right and averaging in binary64 gives 0.175 versus 0.17500000000000002. Require the exact A-before-B ordering even when the displayed means disagree. At these roots the equal initial W also allows computing the mean from one integer total.
 
-## 2 · Golden record for a mixed final branch
+## 2 · Exact record for a mixed final branch
 
 Goal 181 is family 2 with T = 3, e = s = 0 and B absent. History 1 with reading 5 gives mask 17. Force code 2003, the depth-3 dwell at (12,4).
 
