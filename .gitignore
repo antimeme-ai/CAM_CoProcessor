@@ -42,3 +42,6 @@ __pycache__/
 .ruff_cache/
 
 /replay.html
+
+# The in-project synthetic student used in the live comparison
+!/docs/results/interventions/1311.bin
