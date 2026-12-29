@@ -1,0 +1,9 @@
+# Native geometry review
+
+**No material discrepancy found.** I checked the existing release executable against all 1,176 [forecasts](../results/advance/README.md#explicit-geometry), including the exact support rows on 600 jobs and independently calculated nearest distances on 576. I reconstructed all 576 descriptor groups, multiplicities and price sums from the 1,532 fitting examples, checked the projection and matched the dictionary in 311. The [packed reference](../results/advance/geometry.bin) agreed throughout.
+
+**Why fresh contact holds.** With two required components a successful member needs a positive stroke in each. For any profitable branch the second stroke's centerline lies in the other component. Its endpoint is untouched for every member, including those that missed required work on the first contact. The footprint thus has minimum zero. If a wider member's second footprint reaches the first component it crosses a protected site, making every positive depth illegal for that member. Zero remains possible. The [solver](../../src/bin/cam-advance/lab/patches.rs) checks admission on the full group and retains failed members in the final declaration test.
+
+**Independent check.** I compared 15 cases including 13 edited jobs over all 21 priors. I enumerated squared-distance supports and checked second requests on the actual first stock, using its footprint minimum and old endpoint depth. I excluded probes after checking that no single stroke could finish, and pruned openings whose remaining marks could not improve the incumbent. All 315 declaration totals matched.
+
+A useful [test](../../tests/test_lab_forecasts.py) for the next physical replay is B4114 with U(16,4) = 16 and U(18,4) = 0. It has two work components. Masks 1, 2, 4, 6, 8 and 12 earn 1, 1, 1, 2, 1 and 2. Every other support earns zero. For connected B4111 check distance 28 with six tied examples. Its twelve zero costs alone cannot verify the distance.

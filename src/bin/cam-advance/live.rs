@@ -20,7 +20,7 @@ fn load(id: &str) -> io::Result<Task> {
     id.parse().ok().and_then(Task::new).ok_or_else(invalid)
 }
 
-fn valid<T>(r: Result<T, Error>) -> io::Result<T> {
+pub(super) fn valid<T>(r: Result<T, Error>) -> io::Result<T> {
     r.map_err(|e| io::Error::other(format!("{e:?}")))
 }
 

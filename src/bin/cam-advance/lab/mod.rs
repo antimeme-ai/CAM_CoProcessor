@@ -1,0 +1,84 @@
+//! One local request per process. See docs/WORKBENCH_WIRE.md.
+mod hybrid;
+mod patches;
+
+use crate::goals::{Fold, Grid, Task};
+use crate::live::valid;
+use crate::student::Student;
+use cam_coprocessor::Problem;
+use std::io::{self, Read, Write};
+
+const MAX: usize = 1176;
+const MODEL: &[u8] = include_bytes!("../../../../docs/results/advance/311.bin");
+
+fn invalid() -> io::Error {
+    io::Error::new(
+        io::ErrorKind::InvalidInput,
+        "Invalid workbench request or inconsistent experiment",
+    )
+}
+
+fn short(bytes: &[u8]) -> u16 {
+    u16::from_le_bytes([bytes[0], bytes[1]])
+}
+
+fn task(bytes: &[u8]) -> io::Result<Task> {
+    Task::new(u32::from(short(bytes))).ok_or_else(invalid)
+}
+
+fn future(bytes: &[u8]) -> io::Result<Grid> {
+    let b = task(bytes)?;
+    if !matches!(b.fold, Fold::Compare | Fold::Uniform) {
+        return Err(invalid());
+    }
+    let mut grid = b.grid();
+    let mut minimum = 0usize;
+    for &[i, v] in bytes[2..].as_chunks::<2>().0 {
+        if i == 255 && v == 0 {
+            minimum = grid.len();
+            continue;
+        }
+        let site = usize::from(i);
+        let band = grid.get_mut(site).ok_or_else(invalid)?;
+        if site < minimum || v < band.lo || v > 16 || v == band.hi {
+            return Err(invalid());
+        }
+        band.hi = v;
+        minimum = site + 1;
+    }
+    Ok(grid)
+}
+
+fn answer(input: &[u8]) -> io::Result<Vec<u8>> {
+    if input.len() < 7 || &input[..4] != b"CW01" {
+        return Err(invalid());
+    }
+    let count = usize::from(short(&input[5..]));
+    if input[4] != 1 || !(1..=MAX).contains(&count) || input.len() != 7 + count * 6 {
+        return Err(invalid());
+    }
+    let mut bytes = input.to_vec();
+    bytes[1] = b'R';
+    let student = Student::decode(MODEL)?;
+    let refs = hybrid::Reference::new(&student)?;
+    for item in input[7..].as_chunks::<6>().0 {
+        let grid = future(item)?;
+        let p = valid(Problem::new(25, 9, grid.to_vec()))?;
+        bytes.push(student.message(&grid)? as u8);
+        let hybrid = hybrid::predict(&p, &refs, &student)?;
+        hybrid.emit(&mut bytes);
+    }
+    Ok(bytes)
+}
+
+pub fn run() -> io::Result<()> {
+    let mut input = Vec::new();
+    io::stdin()
+        .lock()
+        .take((7 + 6 * MAX + 1) as u64)
+        .read_to_end(&mut input)?;
+    let out = answer(&input)?;
+    let mut output = io::stdout().lock();
+    output.write_all(&out)?;
+    output.flush()
+}

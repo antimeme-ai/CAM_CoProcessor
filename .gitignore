@@ -48,3 +48,6 @@ __pycache__/
 
 # The three-bit forecast student trained on the finite simulator
 !/docs/results/advance/311.bin
+
+# Compact fitting descriptors and projection for the live geometry forecast
+!/docs/results/advance/geometry.bin

@@ -9,7 +9,7 @@ use std::path::Path;
 const WIDTH: usize = 32;
 const FEATURES: usize = 900;
 const CODES: usize = 8;
-const COL: [u8; 12] = [6, 12, 17, 34, 68, 102, 136, 192, 196, 204, 238, 255];
+pub(super) const COL: [u8; 12] = [6, 12, 17, 34, 68, 102, 136, 192, 196, 204, 238, 255];
 const PARAMETERS: usize = (FEATURES + 1) * WIDTH + (WIDTH + 1) * CODES;
 const FIXED: usize = 8 + 4 * (9 + CODES * 13);
 
@@ -62,6 +62,10 @@ impl Student {
         File::open(path)?
             .take((FIXED + 8 * PARAMETERS + 1) as u64)
             .read_to_end(&mut bytes)?;
+        Self::decode(&bytes)
+    }
+
+    pub(super) fn decode(bytes: &[u8]) -> io::Result<Self> {
         if bytes.len() < FIXED || &bytes[..8] != b"CAMADV01" {
             return Err(invalid());
         }
