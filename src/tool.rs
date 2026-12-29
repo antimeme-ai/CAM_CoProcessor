@@ -143,6 +143,9 @@ impl<'a> Tool<'a> {
     pub fn mask(&self) -> u8 {
         self.worlds.iter().fold(0, |bits, w| bits | w.body.bit())
     }
+    pub(crate) fn spent(&self) -> u16 {
+        self.spent
+    }
     pub fn remaining(&self) -> u16 {
         self.budget - self.spent
     }

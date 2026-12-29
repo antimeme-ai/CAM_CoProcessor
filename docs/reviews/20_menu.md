@@ -1,0 +1,11 @@
+# Cold menus · opening classes and final partitions
+
+**One boundary defect, corrected.** On old goal 901, give the full blank observer three tickets. Commit a probe at site 0 and observe exact zero. Every member and surface survives, with two slots left. The original [cold menu](../../src/search/cross/cold.rs) accepted the observer and returned 35 plans. Its best current plan charges 16 interactions across the eight bodies. Counting it as a fresh trial would omit eight earlier probes. I repeated the test after the new spent-ticket guard. The call now returns `InvalidPrior` and all five [menu tests](../../tests/advance_menu.rs) pass.
+
+## Independent checks
+
+- I enumerated raw choices on 50 synthetic blanks from 5 × 5 through 8 × 7, old goals 901, 970, 1081, 1221 and 1620, and both diagonal development blanks. I generated segments directly from endpoint coordinates, used unions of integer diamonds, and applied the response law to explicit member grids. I included free stop, the paid blank probe class, raw second probes and all nominal depths, stopping completed groups. All 3,991 opening classes agreed in multiplicity, admitted second requests and best declarations for every attainable partition. All 1,285 retained plans matched on the six counts, opening, ordered reading groups, masks and continuations.
+- For a separate bound I grouped first responses at each demand. A second footprint either lies inside the first at both widths or escapes it at both, giving minimum y or zero. The old endpoint depths by width can be (0,0), (0,y) or (y,y). Combining the possible splits from stop, probe and second contacts gives at most 8, 6, 12 and 20 partitions for first demands 1–4 respectively. Further demands repeat 16, 16, 20. Their union including immediate stop has 43 members. The synthetic blanks reached all 43.
+- I ran all 1,620 prior goals. The 531,500 and 426,136 opening–partition counts reproduce [study 19](../../papers/frumentarii/19_prices.md#checks-and-scope). Merging leaves 62,820 plans. Exactly 855 menus have 35 entries and 765 have 43. The decoder accepted precisely their union over all 16,777,216 possible 24-bit values.
+
+No further discrepancy found. The new population was excluded.

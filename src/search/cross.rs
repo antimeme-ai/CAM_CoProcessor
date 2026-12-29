@@ -1,5 +1,8 @@
 //! Reuse a first piece's admissible choices across different future goals.
 
+mod cold;
+pub use cold::{ColdMenu, ColdPartition, ColdStart};
+
 use super::{Catalogue, Continuation, Outcome, Plan, code, terminal};
 use crate::tool::World;
 use crate::{Action, Problem};
