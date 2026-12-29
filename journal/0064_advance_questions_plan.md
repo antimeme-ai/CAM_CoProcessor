@@ -1,0 +1,5 @@
+# 0064 · The two ways a cap edit can change the next opportunity
+
+For [phase 4](../docs/ADVANCE_PLAN.md#4--ask-counterfactual-questions-without-optimal-actions), form the complete sampling schedule from fitting grids before measuring effects. Check the original supports, canonical paths, permissible depths, six ordered-by-index sibling pairs and two independent draws. Include null responses and optional sites. Keep the two blank contrasts distinct. Each reading gets a single signed four-way contrast after the first mark.
+
+Test the worked quartet at readings 2 and 3, the zero at request 1, all sign reversals, a completed group and a partially complete group. Recompute proposals with the independent member-by-member replay over the geometric paths. Check the result under reversed depth order. Check that the only conditional input is the reading, and account for admissions, rejected proposals, unavailable actions, member evaluations and group weights. No plan, best action, solver record, family or comparison outcome enters this generator.
