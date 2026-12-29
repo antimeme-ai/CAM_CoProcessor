@@ -1,15 +1,9 @@
 # CAM_CoProcessor
 
-Can a small mill explain **how it would make a part, which constraints bind, and when it lacks the evidence to choose a cut**?
+**What if the AI is the machine tool?**
 
-This project studies a CAM co-processor that works beside a machine controller. A designer supplies a target, stock, tools, fixtures and machine capabilities. The co-processor should compare plans against the material still in the way, predict what can be measured, and show why it rejected alternatives.
+Tell the tool what should be true of a piece of material. Give it a way to sense and change that material. The tool must learn what it can do, choose where to act or measure, and account for what it actually made. Milling gives this idea a hard test. A wrong cut can destroy the workpiece.
 
-Milling is the first application. The work starts offline. No controller connection or authorization to move a machine is part of this repository.
+Our first [research question](SEED_NOTE.md) concerns the difference between two apparently identical tools that leave different surfaces. Can each learn its own behavior, change what it does next, and tell when it cannot finish the job?
 
-## First questions
-
-- Can we reproduce material removal and detect an infeasible operation with a geometric oracle, even when a planner is confidently wrong?
-- Where do learned models improve over search, physical models or a lookup on held-out parts and machines?
-- What minimum measurements must a new machine supply before a prediction can transfer?
-
-The [engineering journal](journal/0000_charter.md) records the first investigation. Research reports and source manifests are public. Third-party files stay outside Git.
+This is offline research. No connection to a machine is required or provided. Research reports and source manifests are public. Third-party files stay outside Git.
