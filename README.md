@@ -22,6 +22,21 @@ target/release/cam trace 6 1 5 3
 target/release/cam replay > replay.html
 ```
 
+## What should the tool learn for the next piece?
+
+Change one tolerance on the *next* blank. The best opening on the *current* blank switches from a calibration mark to a productive cut. In another pair of jobs the same reading of 2 calls for two different questions. One next part needs the tool to know its radius. The other needs it to know its depth response.
+
+The [two-piece experiment](docs/results/experience.md) covers 518,400 ordered pairs of goals on eight simulated bodies. Optimizing each job and keeping the evidence earned 1,473,586 accepted pieces. Valuing future work with a small table of averages earned 3,150,556. Giving the tool the exact next goal raised that to 3,157,942. Each policy had 8,294,400 pieces to make.
+
+```sh
+target/release/cam-life demo
+target/release/cam-life trace 901 912 2
+target/release/cam-life trace 901 1102 2
+target/release/cam-life swap 1082 0 1 5
+```
+
+In the last example the body changes. Both readings agree with the old model while the tool removes protected stock. [Read the traces](docs/results/experience/examples.txt) or [run the entire study](docs/EXPERIENCE_RUN.md).
+
 ## Which actions deserve more computation?
 
 The tool can also [predict which actions are worth examining](docs/results/interventions.md). Given only two physical moves, it can spend more computation on a few opening choices, branch on what it might read and decide how to finish. A simple rule using progress and information matched all 3,412 declared finishes attainable by exhaustive search across 17,280 simulated trials. It examined two openings per state, leaving more unfinished work overall. The rule was designed after studying the shapes in this catalogue.

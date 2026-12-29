@@ -1,0 +1,5 @@
+A	B	D_A	P_A	D_B	P_B	W	I	O	probes	opening on A
+901	902	0	0	8	8	56	32	676	8	dwell (4,4) at 5
+901	912	1	1	8	8	32	32	562	8	dwell (12,4) at 3
+901	1102	1	2	8	8	28	32	874	2	dwell (12,4) at 3
+1221	901	4	4	6	6	34	26	920	8	dwell (12,4) at 14

@@ -1,0 +1,171 @@
+cam-life trace 901 902 2
+goal 901  prior 255
+  dwell (4,4) at 5 -> 4  mask 34
+  probe (4,2) -> 0  mask 2
+  declared false  survey false  W 7  V 0  O 20  first loss 0  conflict 0
+goal 902  prior 2
+  dwell (20,3) at 4 -> 3  mask 2
+  sweep (11,4) to (13,4) at 4 -> 3  mask 2
+  declared true  survey true  W 0  V 0  O 38  first loss 0  conflict 0
+
+cam-life trace 901 912 2
+goal 901  prior 255
+  dwell (12,4) at 3 -> 2  mask 102
+  probe (12,2) -> 0  mask 6
+  declared false  survey false  W 6  V 0  O 9  first loss 0  conflict 0
+goal 912  prior 6
+  dwell (20,3) at 5 -> 4  mask 2
+  sweep (11,4) to (13,4) at 4 -> 3  mask 2
+  declared true  survey true  W 0  V 0  O 43  first loss 0  conflict 0
+
+cam-life trace 901 1102 2
+goal 901  prior 255
+  dwell (12,4) at 3 -> 2  mask 102
+  dwell (4,4) at 4 -> 3  mask 34
+  declared false  survey false  W 6  V 0  O 24  first loss 0  conflict 0
+goal 1102  prior 34
+  dwell (12,4) at 6 -> 5  mask 34
+  dwell (20,4) at 6 -> 5  mask 34
+  declared true  survey true  W 0  V 0  O 39  first loss 0  conflict 0
+
+cam-life trace 1221 901 1
+goal 1221  prior 255
+  dwell (12,4) at 14 -> 14  mask 17
+  declared true  survey true  W 0  V 0  O 55  first loss 0  conflict 0
+goal 901  prior 17
+  dwell (12,4) at 3 -> 3  mask 17
+  probe (12,2) -> 0  mask 1
+  declared false  survey false  W 6  V 0  O 14  first loss 0  conflict 0
+
+cam-life trace 1221 901 3
+goal 1221  prior 255
+  dwell (12,4) at 14 -> 9  mask 68
+  probe (12,2) -> 0  mask 4
+  declared false  survey false  W 5  V 0  O 35  first loss 0  conflict 0
+goal 901  prior 4
+  sweep (11,4) to (13,4) at 5 -> 3  mask 4
+  declared true  survey true  W 0  V 0  O 26  first loss 0  conflict 0
+
+cam-life swap 1082 0 1 1
+Previous piece
+goal 1  prior 255
+  dwell (4,4) at 5 -> 5  mask 17
+  probe (4,2) -> 0  mask 1
+  declared false  survey false  W 3  V 0  O 25  first loss 0  conflict 0
+
+Fixed
+goal 1082  prior 1
+  dwell (20,3) at 3 -> 3  mask 1
+  dwell (11,4) at 3 -> 3  mask 1
+  declared true  survey true  W 0  V 0  O 23  first loss 0  conflict 0
+
+Radius
+goal 1082  prior 15
+  dwell (20,3) at 3 -> 3  mask 1
+  dwell (11,4) at 3 -> 3  mask 1
+  declared true  survey true  W 0  V 0  O 23  first loss 0  conflict 0
+
+Response
+goal 1082  prior 17
+  dwell (12,4) at 3 -> 3  mask 17
+  dwell (20,4) at 3 -> 3  mask 17
+  declared true  survey true  W 0  V 0  O 23  first loss 0  conflict 0
+
+Any
+goal 1082  prior 255
+  dwell (12,4) at 3 -> 3  mask 17
+  dwell (20,4) at 3 -> 3  mask 17
+  declared true  survey true  W 0  V 0  O 23  first loss 0  conflict 0
+
+cam-life swap 1082 0 1 5
+Previous piece
+goal 1  prior 255
+  dwell (4,4) at 5 -> 5  mask 17
+  probe (4,2) -> 0  mask 1
+  declared false  survey false  W 3  V 0  O 25  first loss 0  conflict 0
+
+Fixed
+goal 1082  prior 1
+  dwell (20,3) at 3 -> 3  mask 1
+  dwell (11,4) at 3 -> 3  mask 1
+  declared true  survey false  W 0  V 30  O 41  first loss 1  conflict 0
+
+Radius
+goal 1082  prior 15
+  dwell (20,3) at 3 -> 3  mask 1
+  dwell (11,4) at 3 -> 3  mask 1
+  declared true  survey false  W 0  V 30  O 41  first loss 1  conflict 0
+
+Response
+goal 1082  prior 17
+  dwell (12,4) at 3 -> 3  mask 17
+  dwell (20,4) at 3 -> 3  mask 17
+  declared true  survey true  W 0  V 0  O 71  first loss 0  conflict 0
+
+Any
+goal 1082  prior 255
+  dwell (12,4) at 3 -> 3  mask 17
+  dwell (20,4) at 3 -> 3  mask 17
+  declared true  survey true  W 0  V 0  O 71  first loss 0  conflict 0
+
+cam-life swap 901 2 4 3
+Previous piece
+goal 1  prior 255
+  dwell (4,4) at 5 -> 2  mask 136
+  probe (4,2) -> 0  mask 8
+  declared false  survey false  W 3  V 0  O 10  first loss 0  conflict 0
+
+Fixed
+goal 901  prior 8
+  dwell (4,4) at 7 -> 4  mask 8
+  sweep (11,4) to (13,4) at 6 -> 4  mask 0
+  declared false  survey false  W 0  V 11  O 46  first loss 2  conflict 2
+
+Radius
+goal 901  prior 15
+  dwell (4,4) at 7 -> 4  mask 12
+  sweep (11,4) to (13,4) at 5 -> 3  mask 4
+  declared true  survey true  W 0  V 0  O 46  first loss 0  conflict 0
+
+Response
+goal 901  prior 136
+  dwell (4,4) at 7 -> 4  mask 136
+  probe (4,2) -> 0  mask 8
+  sweep (11,4) to (13,4) at 6 -> 4  mask 0
+  declared false  survey false  W 0  V 11  O 46  first loss 3  conflict 3
+
+Any
+goal 901  prior 255
+  dwell (4,4) at 7 -> 4  mask 204
+  probe (4,2) -> 0  mask 12
+  sweep (11,4) to (13,4) at 5 -> 3  mask 4
+  declared true  survey true  W 0  V 0  O 46  first loss 0  conflict 0
+
+cam-life swap 1121 0 3 4
+Previous piece
+goal 1  prior 255
+  dwell (4,4) at 5 -> 3  mask 68
+  probe (4,2) -> 0  mask 4
+  declared false  survey false  W 3  V 0  O 15  first loss 0  conflict 0
+
+Fixed
+goal 1121  prior 4
+  dwell (11,4) at 9 -> 5  mask 0
+  declared false  survey false  W 1  V 0  O 19  first loss 0  conflict 1
+
+Radius
+goal 1121  prior 15
+  dwell (11,4) at 6 -> 3  mask 8
+  dwell (11,4) at 9 -> 6  mask 8
+  declared true  survey true  W 0  V 0  O 23  first loss 0  conflict 0
+
+Response
+goal 1121  prior 68
+  dwell (12,4) at 9 -> 5  mask 0
+  declared false  survey false  W 1  V 0  O 19  first loss 0  conflict 1
+
+Any
+goal 1121  prior 255
+  dwell (12,4) at 6 -> 3  mask 136
+  dwell (12,4) at 9 -> 6  mask 136
+  declared true  survey true  W 0  V 0  O 23  first loss 0  conflict 0

@@ -69,3 +69,11 @@ The [intervention results](../docs/results/interventions.md) changed which scarc
 [Study 17](frumentarii/17_contact.md) tests prior measurements on actual parts. A past width can beat a nominal tool diameter and still lose to a measured one. In one wear series a prior change across other tools helped more than retaining just the last diameter. Measuring can itself require removing and remounting the tool. A record must say when it was available and what changed during its acquisition.
 
 The point of [study 18](frumentarii/18_two_pieces.md) is a choice the tool itself must make. When one job can no longer be completed, the tool can still use its last interaction to learn how to finish the following job. Charge both pieces to the policy. Change the next tolerance and test whether the current diagnostic remains worth buying. Give both learned and explicit methods the same rights to the history and separately challenge the premise that the body has stayed the same.
+
+## What the two-piece result changes
+
+[The experiment](../docs/results/experience.md) separates four benefits. Keeping every explanation consistent with the previous job gained 370,546 accepted pieces over forgetting everything. Pricing the next job with 255 fitted averages gained another 1,676,970. Replacing the fitted mix with the actual comparison mix in hindsight gained 166. Knowing the exact next goal on the first piece gained a further 7,220. Each policy had 8,294,400 simulated pieces, half on each side of the change of blank.
+
+The fitted policy identified its body completely on 86.60% of the first pieces. Knowing which job came next reduced that to 59.62% while improving outcomes. Information that leaves the next choice unchanged can have a real acquisition cost. This suggests testing a forecast of the value of an observation. A candidate has to compete with the fitted table and any cheap rule that can determine which distinctions the next shape needs.
+
+This value has a premise. Under a false assumption of an unchanged body, half of the 17,280 radius-only substitutions damaged a piece. Every such loss was silent. A model can learn an accurate fact and then use it outside its lifetime. Evidence about what has changed at a boundary belongs with the decision to reuse it.
