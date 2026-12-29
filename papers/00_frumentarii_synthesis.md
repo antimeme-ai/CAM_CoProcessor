@@ -59,3 +59,11 @@ The [inspection trial](../docs/results/pockets.md) showed why changing the ranki
 | [14 · Ranking](frumentarii/14_ranking.md) shows that the better squared-error estimate can discard both optimal actions. | Give a ranker a limited number of continuations to expand. Measure the loss against exhaustive search and include tied optima. Account for physical and computational costs separately. |
 
 A narrow next role for a co-processor is to **allocate exact calculations** while deciding between a probe, useful work and a cut that reveals how the body behaves. Keep the learned preference removable. The same evaluator can then price what the exact rules already get right and what the predictor adds.
+
+## After measuring the cost of search
+
+The [intervention results](../docs/results/interventions.md) changed which scarcity looks most important. An explicit two-opening rule recovered every attainable declaration on the original test catalogue. Joint trailed the direct value learner in all five paired runs. Giving the exact planner a better understanding of its own body had a much larger effect on which finishes were attainable. How can the tool acquire the relevant knowledge before it needs to act?
+
+[Study 15](frumentarii/15_rule_limits.md) ranks every binary partition of the eight bodies. Remembering the radius wins on both folds. A partly worked surface gives a different answer. A deeper endpoint can hide different responses at the edge, so remembering the radius alone still leaves the hand rule choosing a bad opening. [Study 16](frumentarii/16_experience.md) distinguishes keeping a fact from keeping the underlying evidence available for a later question. It reads the new work on cross-episode JEPA memory against explicit estimation and adaptive planning.
+
+The point of [study 18](frumentarii/18_two_pieces.md) is a choice the tool itself must make. When one job can no longer be completed, the tool can still use its last interaction to learn how to finish the following job. Charge both pieces to the policy. Change the next tolerance and test whether the current diagnostic remains worth buying. Give both learned and explicit methods the same rights to the history and separately challenge the premise that the body has stayed the same.

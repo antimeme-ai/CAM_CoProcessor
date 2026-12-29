@@ -29,6 +29,10 @@ The [VISReg reference](https://github.com/altoslabs/visreg/blob/f967dd522cfb03ec
 - **Memory.** Request the raw records for the 14 pairs reported by [Abeni et al.](https://doi.org/10.3390/mi15030305) from the University of Brescia. Clarify reuse of 13201. [Study 13](papers/frumentarii/13_memory.md) needs registered witness coverage, independent inspection of the current body, a timed change before or after the last check, latency and independent full-field surveys with unchanged controls.
 - **Selection.** Preserve rejected alternatives, their admissibility, the stop option, the available information before commitment and matched fresh starts where different actions can be observed independently. [Study 14](papers/frumentarii/14_ranking.md) separates three costs to record for each decision. Count the alternatives considered, computation time and changes to real stock.
 
+## What survives a change of piece?
+
+- **Experience across trials.** Obtain the training and evaluation implementation for [LeMémoire](https://arxiv.org/abs/2611.38780v1), seeds, ordered actions and observations, memory contents and reset times, and the same-world and wrong-world comparisons. A project page alone cannot reproduce those swaps. For [IIDA](https://github.com/bennevans/iida/tree/583d0ae8fc6d7e063ad1a171e3cfef30340e9561) seek the matched robot trials underlying Table II, the assignment of context and query objects, the selected actions and the corresponding outcomes. The included CSV uses a different set of objects.
+
 ## For any technical data package
 
 Preserve native editable models, assemblies, BOM, revisioned drawings and tolerances, material and initial stock, neutral exchange files, setups, tooling, fixtures, calibration, controller and post assumptions, inspection instructions and raw test evidence with the applicable terms. Document what is missing. A nominal model alone cannot identify a measured piece. No specific machine or machine program is needed to run the current experiments.

@@ -53,6 +53,6 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m scripts.pockets --tables out
 
 ## Research trail
 
-Start with the [original question](SEED_NOTE.md), [research synthesis](papers/00_frumentarii_synthesis.md) and [14 studies with source ledgers](papers/README.md). The [design](docs/DESIGN_SPEC.md), [implementation plan](docs/IMPLEMENTATION.md), [adversarial reviews](docs/reviews/) and [journal](journal/) trace how decisions changed. [Restore a source](QUARANTINE.md) or see [which evidence is still missing](SHOPPING_LIST.md).
+Start with the [original question](SEED_NOTE.md), [research synthesis](papers/00_frumentarii_synthesis.md) and [studies and source ledgers](papers/README.md). The [design](docs/DESIGN_SPEC.md), [implementation plan](docs/IMPLEMENTATION.md), [adversarial reviews](docs/reviews/) and [journal](journal/) trace how decisions changed. [Restore a source](QUARANTINE.md) or see [which evidence is still missing](SHOPPING_LIST.md).
 
 This is offline research. It provides no machine connection, machine settings or authorization to cut. Source reports are public. Third-party originals stay outside Git under their respective terms.
