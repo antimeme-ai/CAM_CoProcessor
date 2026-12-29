@@ -1,0 +1,8 @@
+# Plan review · The same cost can put the tool on a different piece
+
+[Plan §§4–5](../PAIR_VIEW_PLAN.md#4--show-the-causal-order) can preserve the decisions. I checked the following boundaries against the full records and the Rust trace command.
+
+- **Use a phase within a piece.** On Plan both, 1221 → 901, bodies 1 and 3 both spend three interactions. Their A and B lengths are (1, 2) and (2, 1). After the second paid action body 1 has already worked B. Body 3 has only just probed A. Test the handoff and a fragment round trip on both. When a selection shortens a trace, reset explicitly or preserve its semantic phase. A padded slot cannot consume a step or shift the handoff.
+- **Carry both indistinguishable histories into B.** On Carry, 901 → 912, bodies 2 and 6 disagree on A's survey. Both enter B at 102, see code 3373 read 4 leaving 34, then 2743 read 3 leaving 34. Only 6 passes the B survey. Neither declares either piece. In tool mode check every possible depth agrees across those bodies on both jobs. Keep any selected-body recap visually separate. Switching to Known should change the starting support even before action one.
+- **Keep the four-body counterfactual attached to its prefix.** On 901 → 912 body 5, Plan both reads 3 and reaches 17. The mask-102 comparison pertains to an alternative observation. Hide it there or explicitly label the other branch. Switching to Witness also changes the opening.
+- **An acceptance tie can select Witness.** On 1221 → 1130, Carry and Witness each earn four declarations and four passes. Witness leaves 240 required units versus 246 despite costing six more actions. Assert the displayed strategy against the [full objective](../../src/bin/cam-life/pairs.rs), including after changing the displayed body.

@@ -1,0 +1,43 @@
+# Pack every paired decision into one local file
+
+Implement the [pair viewer](PAIR_VIEW.md) from the published [full study](results/experience.md). It uses the two fresh blank histories. Keep the unchanged job numbers, physical charges and information boundary. A reader can inspect unchosen alternatives after the fact. Nothing in this display can authorize another action.
+
+## 1 · Recover exact input
+
+Add `cam-life layout` for the segment endpoints in canonical order and the actual goal bands for goals 901–1620. Emit binary to standard output. Use eight bytes `CAMGRID1`, then 685 pairs of beginning and ending site numbers as little-endian u16, then 720 successive arrays of 225 low bytes and 225 high bytes. A test derives segment ordering, constraints and the allowance toggle independently. Do not copy every fixture formula into JavaScript.
+
+Read `pairs.tsv`, `trees.tsv` and `runs.tsv` under the [column contract](EXPERIENCE_RUN.md). Pin each input to its original SHA-256 from the first study. The export accepts the exact first measurement or a byte-identical reproduction. A different tree can produce the same three aggregate counts. No derivation from those counts can identify it. Keep the fingerprint at the external input boundary. Use NumPy integer tables and zero-based local positions internally. Work in a separate process from the study. Reject inconsistent dimensions, keys, masks, support coverage or scores. Write only to an unused path after all checks.
+
+## 2 · Compile the material once
+
+Take the actual eight transcripts for every A tree and every **member** transcript on B for each reachable prior. There are ten possible local tree positions 0–9 per goal in this release. Use the actual 21 delivered masks, including 15, 240 and 255. Include every member reintroduced by widening on B. In particular both splits after support 102 in the 912 and 1102 examples must have complete B entries. Keep the starting support explicit. On A each Known trajectory starts from the actual singleton. All other A plans start at 255. On B the initial support alone selects the plan within a goal.
+
+Use the integer diamond centered at every site of the executed segment to recover the footprint independently from its endpoints. Recompute the initial and final surfaces for each distinct command history and body. Compare the readings, W, V, O, conformity, mandatory stop on completion, probe charges, declaration and observation groups to the original rows. Validate that requests are shared within every possible preceding observation group and each realized body survives. A selected policy uses identical first actions until the first reading and thereafter identical continuations on each reading. Even if only a singleton ever actually emitted a widened prior, the chosen B plan must obey the entire widened support.
+
+Deduplicate the verified stock grids and transcript rows. Keep sitewise depths as bytes and row indices as bounded u16. Each user-visible trace has up to two steps because there is no calibration prefix. Reserve index zero for a missing trajectory and use all-zero stock index zero for a new blank. Each trajectory stores request codes, readings, resulting masks, declaration, survey pass, remaining and optional work, and two realized stock indices. A real depth reading of zero has a nonzero command. Include an empty decision correctly wherever stop occurs. Reject a missing trajectory.
+
+## 3 · Preserve whole decisions
+
+For each A store fixed tree indices for the single-job plan, Witness, Average future, Best blind and Known. Reset, Radius when known and Carry use that same single-job plan. For each (A,B) store one byte containing the Plan both index and a bit identifying Choose's strategy. Check membership in the two allowed presets and compare the entire paired objective, ties to Carry. The other fixed policies must have constant trees across B. All nine policies use the same second-job decisions where the initial supports agree. Verify per-pair D on A and B, and both accepted, by reconstructing the eight physical trials from the compact representation.
+
+Pass only owned binary values to the HTML document. Include a version and explicit dimensions. Use a single embedded base64 block, compressed using DEFLATE with the zlib wrapper. Chrome's local native DecompressionStream can decode it. Give an actionable error if decoding is unavailable or the input is invalid. No server, worker, font, storage or external library. A separate direct read of selected original trials will check the decisions after packing.
+
+## 4 · Show the causal order
+
+Show a compact example selector, numeric first and next goals, a one-click next-allowance switch and a labeled evaluator body. Keep the current policy and both grids visible. Let the reader step through actual interactions, the handoff on a blank and the survey. Keep a finished trial visible on first load. Support keyboard navigation and a compact mobile layout. Provide a cell readout with requirements, allowed removal and the set of possible or actual depths. For a tool view use the stored surfaces of all surviving members at the observed step. For an evaluator view show the one realized stock. Work and optional ranges for an uncertain surface must come from whole surviving surfaces.
+
+At the handoff show A's final mask and B's actual prior, including forgotten or restored possibilities. Until then B can show the goal alone. Its plan depends on that future handoff. Separate the independent conformance judgment on A from the arrival of any new observation. Never show a survey as part of the interval calculation. Label any end-of-trial comparisons displayed earlier for the reader. A short branch cannot carry an invented stop cost. The hash can specify only bounded integers for the goals, policy, actual body, phase and display mode. Treat crafted fragments as invalid. Use numeric text and fixed labels for external input.
+
+List the nine policies with the eight-body totals and distinguish the specific body's acceptance and paid work. Identify the strategy Choose committed to at this pair. Compare the allowance toggle on the whole A tree and on the selected trajectory through their first differing commands. For the two equal-information examples display the two counterfactual splits and exact downstream results over those four bodies only. Keep the exercise specific to the [recorded cases](reviews/13_view_pairs.md).
+
+## 5 · Attack the representation
+
+Write failing checks before each implementation step. Test malformed layouts and altered input, wrong tree indices, invalid commands, a missing or inconsistent branch, silent survey failure, an impossible depth inside a range, aliasing of an actual zero with stop, and invalid hash fields. Use independent examples from [geometry](reviews/13_view_pairs.md), [policy](reviews/13_view_policy.md) and [physical evidence](reviews/13_view_stock.md). Exercise desktop and phone layouts in Chromium with the network disabled and check stated values, actual controls and keyboard navigation. Explicitly test equality of the tool view for two indistinguishable histories, including all possible depths. Check that the selected body can never choose a better policy for itself. Inspect the result visually, review the code independently, resolve defects and generate the public artifact from the first run. Verify a separate generation from the public checkout.
+
+## 6 · Cases added in review
+
+The [packing review](reviews/14_pair_packing.md) found 34,680 A records and 34,560 B records. Count in wide integers until after deduplication. Use the exact reference to tree 9 on 1007 → 1465 and check all B members, including the 2,880 reintroduced possibilities never realized on those priors. A policy can stop unfinished. Test body 1 on Carry goal 905. Pin the verified layout as well as the three tables. Check every unpacked reference against its input.
+
+The [stock review](reviews/14_pair_stock.md) gives an overlapping cut on 917 → 905 that reports a deeper value than the request and a repeated cut where the second minimum is positive. Use one footprint minimum, the entire path, signed differences and wide sums for scores. Check 517 optional units on 1077 → 1465.
+
+The [policy review](reviews/14_pair_policy.md) gives two trajectories with the same effort and different handoff positions. Use within-piece phases and distinct boundary and final-survey stages. Preserve or reset the phase explicitly when changing body. Keep the four-member counterfactual attached to the history on which those four members were possible. Distinguish the eight-body strategy from what the actual body alone would have selected.
