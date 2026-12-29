@@ -1,0 +1,7 @@
+# 0056 · Keep the right alternatives
+
+The [plan](../docs/ADVANCE_PLAN.md) makes the geometry public independently of any solution. It factors the physical study over complete partitions and fresh-blank supports, with a second relation for the common-opening question. Solve development and earlier goals, fit and tune, then make the comparison predictions without held outcomes. Record the hybrid control separately because it calculates exact prices on disconnected jobs. After that, measure outcomes and compare live Rust execution with the stored factored study.
+
+- [Physical plan review](../docs/reviews/18_plan_physics.md) gives raw IDs, an explicit upper bound of 20 local products per opening, a paid witness at four and a case where preserving just the last reading groups the wrong bodies.
+- [Cost review](../docs/reviews/18_plan_costs.md) identifies an unpriced extra message hidden in a pooled fallback. Use one of the active codes instead. Preserve the difference between an unattainable partition and a zero declaration. The twelve losses recover declaration differences only. Compute physical scores separately and preserve exact membership for paired outcomes.
+- [Prediction review](../docs/reviews/18_plan_forecast.md) calls for repeated-index gradient checks, conditional mass tests, separate random streams and one defined numerical rule for the winning message. A failed rival cannot qualify another arm by its fallback score.
