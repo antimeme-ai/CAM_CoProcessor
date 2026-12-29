@@ -54,6 +54,19 @@ def main():
     scoring.add_argument("deploy", type=Path)
     scoring.add_argument("published", type=Path, help="contains ordinary/ and hybrid/")
     scoring.add_argument("output", type=Path)
+    audit = commands.add_parser(
+        "verify", help="compare native decisions to the first score run"
+    )
+    for item in ("base", "deploy", "published", "results", "output"):
+        audit.add_argument(item, type=Path)
+    audit.add_argument(
+        "--binary", type=Path, default=Path("target/release/cam-advance")
+    )
+    bound = commands.add_parser(
+        "bandwidth", help="retrospective common decisions and bandwidth bounds"
+    )
+    bound.add_argument("base", type=Path)
+    bound.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "fit":
         from .experiment import learn
@@ -71,6 +84,21 @@ def main():
         from .evaluation import scoring
 
         scoring(args.base, args.deploy, args.published, args.output)
+    elif args.command == "verify":
+        from .replay import verify
+
+        verify(
+            args.base,
+            args.deploy,
+            args.published,
+            args.results,
+            args.output,
+            args.binary,
+        )
+    elif args.command == "bandwidth":
+        from .bandwidth import analyze
+
+        analyze(args.base, args.output)
     elif args.command == "export":
         from .forecast import export
 
