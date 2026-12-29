@@ -70,6 +70,10 @@ Joint trailed Direct in every paired seed and every held family. It averaged 2.2
 
 Compared with Direct, Joint changed the two proposals on states representing 4,996 trials on average. It changed the actual opening on 3,498.4. In states representing 28.8 trials it gained declarations, and in states representing 106 it lost declarations. The net was 25.8 fewer accepted pieces. A changed action is weak evidence of a benefit.
 
+An [independent reconstruction of all 35 students](../reviews/06_held_learning.md) matched the 75,707,660 saved predictions and 554,400 shortlists. Omitting one seed at a time changes Joint's mean advantage over Raw from as little as −6.5 to as much as +15.5 declarations. Across the primary trials, 40.91% of Joint's scores fall outside the unit interval when weighted as in the error calculation. Scores serve to order actions. Treating them as probabilities would mislead the tool.
+
+**Which choice changed?** Eleven states had seeds favoring each learner in the Joint versus Direct comparison. The first, goal 956 on a blank, has 49 distinct openings. Only the depth-7 sweep from (12,4) to (14,4) allows any declaration. On readings 7 or 6 it leaves time to probe (12,2). That certifies two wide bodies in total. With seed 11, Direct ranks the sweep first and Joint ranks it third. With seed 53, Direct ranks it fourth and Joint ranks it first. Even though Direct has lower mean squared error over those openings at seed 53, it spends the two chances on choices that certify nothing. This example was selected after observing the outcomes.
+
 ### Search, work and material
 
 Across the 5,760 primary observer states, the explicit rule expanded 11,520 of the 243,684 distinct openings. It considered 17,742 reading groups versus 349,260 for full search. The legal second catalogues contained 16,523,378 and 331,485,089 requests respectively. These counts include whole ranges ruled out analytically. Neither count measures CPU time.
@@ -85,6 +89,8 @@ Across the 5,760 primary observer states, the explicit rule expanded 11,520 of t
 Every piece had one final survey. These simulated trials had zero protected removal given stationary bodies, complete support and exact readings. [Changing a body without notice](body.md) can break that result. W and optional removal sum abstract depth over cells. Optional removal includes all 453,600 units spent on prior calibration across the primary trials. Equal finish counts can conceal differences in material and time.
 
 All 25,788 extra units of remaining work under the explicit rule came from 740 observer states in which no declaration was attainable. Across the 1,532 states admitting at least one declaration, both methods left 10,123 units of work and spent 8,756 interventions including 1,752 probes. The explicit rule removed an extra 1,332 permitted units on 22 of those states. In goal 1164 it asks for depth 5 on the second patch. Depth 4 gives less information but still permits every finish while saving 54 units across the eight possible bodies.
+
+A [separate simulation](../reviews/06_held_search.md) checked every opening on every live body. The explicit rule and Full agreed on the identity of **each** passing and declared piece. Of the 6,802 physically conforming pieces, 3,390 remain unconfirmed. Revealing the body for free would allow 11,772 finishes in two interactions. This upper bound follows from the paid depth-5 witness and ring history, which identifies the body without changing either work patch.
 
 With the extra paid ring measurement, 7,740 of 11,520 trials could be declared. The explicit two-choice rule reached that count, as did Connected examining only one opening. Joint averaged 7,731.2. These protocols start with a different information state and a larger overall budget.
 
