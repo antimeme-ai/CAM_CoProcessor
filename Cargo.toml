@@ -2,6 +2,7 @@
 name = "cam-coprocessor"
 version = "0.1.0"
 edition = "2024"
+default-run = "cam"
 publish = false
 description = "Offline experiments in self-modeling machine tools"
 repository = "https://github.com/antimeme-ai/CAM_CoProcessor"
