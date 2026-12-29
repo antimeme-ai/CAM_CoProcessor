@@ -23,11 +23,47 @@ def main():
         type=int,
         help="reuse a measured length for the extended Direct control",
     )
+    for label in ("forecast", "hybrid"):
+        prediction = commands.add_parser(
+            label,
+            help="frozen three-bit messages"
+            if label == "forecast"
+            else "two-patch calculation after ordinary messages",
+        )
+        prediction.add_argument("base", type=Path, help="directory containing grids/")
+        prediction.add_argument(
+            "deploy", type=Path, help="selected deployment directory"
+        )
+        if label == "hybrid":
+            prediction.add_argument(
+                "ordinary", type=Path, help="saved ordinary forecast directory"
+            )
+        prediction.add_argument("output", type=Path)
+        prediction.add_argument(
+            "--development", action="store_true", help="worked examples only"
+        )
+    model = commands.add_parser(
+        "export", help="write the native Joint seed 11 student and price table"
+    )
+    model.add_argument("deploy", type=Path)
+    model.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "fit":
         from .experiment import learn
 
         learn(args.base, args.output, args.workers, args.steps)
+    elif args.command == "forecast":
+        from .forecast import ordinary
+
+        ordinary(args.base, args.deploy, args.output, args.development)
+    elif args.command == "hybrid":
+        from .forecast import hybrid
+
+        hybrid(args.base, args.deploy, args.ordinary, args.output, args.development)
+    elif args.command == "export":
+        from .forecast import export
+
+        export(args.deploy, args.output)
 
 
 if __name__ == "__main__":
