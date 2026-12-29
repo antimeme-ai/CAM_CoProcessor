@@ -12,6 +12,8 @@ Tell the tool what should be true of a piece of material. Give it a body that ca
 
 Try your own changes to the ceilings on B. The [workbench](docs/WORKBENCH_RUN.md) runs the trained model, the geometry predictor and a complete search for the comparison on your computer. Each cut or probe is paid for. The tool gets only the evidence it has earned. The environment is an offline simulation with a stationary hidden body.
 
+**Can a harmless tolerance on B spoil A?** Raising a limit at a site the next tool actually cuts caused the learned model to lose five declarations on A. A [reduction of the drawing](docs/results/effective.md) preserved every contact limit and eliminated the effect of 6,121,816 irrelevant edits. It also exposed a case where genuinely different contact limits call for different first actions and the model misses the distinction.
+
 ## The same reading, two different cuts
 
 Two tools try to make the same part. Both read 6 after the first cut. Each has two interactions left. A measurement two sites away tells one tool to sweep across the next feature and the other to hold still at its center. Both finish. A sweep with the wider body would damage protected stock.
