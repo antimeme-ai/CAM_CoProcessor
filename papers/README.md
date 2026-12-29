@@ -14,8 +14,12 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [08 · JEPA objectives](frumentarii/08_jepa_objectives.md) | [43 objects](manifests/08_jepa_objectives.tsv) | LeJEPA, SIGReg, VICReg, collapse, conditioning and discrepancies between equations and implementations |
 | [09 · Inspection records](frumentarii/09_measurement.md) | [14 objects](manifests/09_measurement.tsv) | Attaching evidence to the right occurrence of a part |
 | [10 · Choosing a measurement](frumentarii/10_sensing.md) | [11 objects](manifests/10_sensing.tsv) | Measurement strategy, conditional neural processes and conventional alternatives |
+| [11 · Decision-relevant futures](frumentarii/11_value_equivalence.md) | [18 objects](manifests/11_value_equivalence.tsv) | When an exact mean latent prediction loses the value of a probe, plus a replay of MiniGrid logs |
+| [12 · Contingent planning](frumentarii/12_contingent.md) | [27 objects](manifests/12_contingent.tsv) | Exact short-horizon decisions, reachability and the cost of granting the planner hidden information |
+| [13 · Memory validity](frumentarii/13_memory.md) | [18 objects](manifests/13_memory.tsv) | A missed point of contact, the last reversible decision and transfer between measured references |
+| [14 · Ranking computations](frumentarii/14_ranking.md) | [9 objects](manifests/14_ranking.tsv) | Distinguishing an accurate forecast from a useful ordering when only a few alternatives can be examined |
 
-The first acquisition contains **461 distinct originals** totaling 51,536,156,622 bytes before extraction. It includes 213 paper records, 87 source snapshots, 95 data files, 33 technical package files and 33 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
+The two acquisition rounds contain **533 distinct originals** totaling 51,677,591,273 bytes before extraction. They include 256 paper records, 107 source snapshots, 101 data files, 33 technical package files and 36 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 
 ## Small entry points
 

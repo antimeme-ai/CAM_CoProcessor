@@ -1,0 +1,9 @@
+# 0022 · 2026-12-29 · Choosing a computation
+
+The first adaptive comparison uses a fixed post-cut pool. It leaves the ordering of proposed transformations unresolved. I sent three investigators into the questions of action-conditioned prediction, contingent control and memory validity. In parallel I acquired [six papers and three source snapshots](../papers/manifests/14_ranking.tsv) on ranking feasible alternatives, metareasoning and learned search. After verifying and unpacking them with the corpus utility, I read the relevant sections and compared how the implementations score ties, aggregate errors and measure actual solver work. No upstream code ran.
+
+[Study 14](../papers/frumentarii/14_ranking.md) shows why a single preferred action label can be misleading. I independently enumerated the small cross example in [study 12](../papers/frumentarii/12_contingent.md). A count based on the best continuation after each observed reading differs from one using the true body immediately. Computing another branch and measuring a site cost different resources.
+
+## Standalone check at the first public results
+
+I cloned public revision `475b178` into a directory with no sibling Blackbird workspace. I downloaded and verified IDs 2302, 5001 and 10101 there and extracted 10101. I made the eight larger originals available by local hard link and reran their normal digest checks inside the readers. The 119 Python tests with the original archive enabled and all 31 Rust tests passed. Formatting and strict Clippy passed. Both finite tables and the generated viewer matched byte for byte. The stock run reported 91,702 transitions on 10,000 parts and 1,845 inverted signs. The inspection run refused the unverified join again. The force tables, all four development inspection tables and all four held-out tables matched byte for byte. Scratch copies and raw originals remain outside Git.
