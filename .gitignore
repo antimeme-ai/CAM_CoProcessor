@@ -40,3 +40,5 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 .ruff_cache/
+
+/replay.html

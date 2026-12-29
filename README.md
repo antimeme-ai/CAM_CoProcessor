@@ -2,19 +2,47 @@
 
 **What if the AI is the machine tool?**
 
-Tell the tool what should be true of a piece of material. Give it a way to sense and change that material. The tool must learn what it can do, choose where to act or measure, and account for what it actually made. Milling gives this idea a hard test. A wrong cut can destroy the workpiece.
+Tell the tool what should be true of a piece of material. Give it a body that can sense and change that material. The tool has to discover what it can do, decide where to act or measure, and account for what it actually made. Milling gives this idea a hard test. A wrong cut can destroy the workpiece.
 
-Our first [research question](SEED_NOTE.md) concerns the difference between two apparently identical tools that leave different surfaces. Can each learn its own behavior, change what it does next, and tell when it cannot finish the job?
+## The same reading, two different cuts
 
-This is offline research. No connection to a machine is required or provided. Research reports and source manifests are public. Third-party files stay outside Git.
+Two tools try to make the same part. Both read 6 after the first cut. Each has two interactions left. A measurement two sites away tells one tool to sweep across the next feature and the other to hold still at its center. Both finish. A sweep with the wider body would damage protected stock.
 
-## Starting points
+[![Two simulated tools see different readings after probing the same site](docs/results/body/paired.png)](docs/results/body/replay.html)
 
-- [Research synthesis and open questions](papers/00_frumentarii_synthesis.md)
-- [The hidden-body, inspection and transfer experiments](docs/DESIGN_SPEC.md)
-- [All ten studies and their source ledgers](papers/README.md)
-- [What is missing from existing experiments](SHOPPING_LIST.md)
-- [How a tool can learn its own behavior](papers/frumentarii/04_embodiment.md)
-- [JEPA as a candidate for choosing what to do next](papers/frumentarii/05_jepa_control.md)
-- [What the inspection data can verify](papers/frumentarii/09_measurement.md)
-- [Source records and restoration](QUARANTINE.md)
+[Download the offline replay](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/body/replay.html) and open the saved HTML in a browser. Step through experiment 04 and switch between the tool's estimate and the evaluator's view. The [experiment report](docs/results/body.md) explains the model and where it fails.
+
+To generate the replay locally, use Rust 1.88 or later. No outside crates, datasets or equipment are needed.
+
+```sh
+cargo test
+cargo build --release
+target/release/cam demo
+target/release/cam trace 6 1 5 3
+target/release/cam replay > replay.html
+```
+
+## What we have tested
+
+| Question | Evidence so far |
+| --- | --- |
+| [Can the tool discover how its own body behaves?](docs/results/body.md) | Of 55 feasible simulated task–body pairs, 32 finished with passive sensing, 48 with active probing and 55 with a known body and preparatory cuts at a budget of 16. A silent body change defeated the retained estimate. |
+| [Can a predictive embedding decide where to measure?](docs/results/pockets.md) | After eight probes on six held-out machined specimens, a joint-embedding model missed the largest recorded deviation by 1.62 µm on average. A direct predictor missed by 0.92 µm and a model predicting raw readings by 0.85 µm. |
+| [How much does one load measurement tell us?](docs/results/force.md) | Transferring a local correction across cutting speeds made decisions worse in the first direction of transfer. The reverse experiment behaved differently. |
+| [Does the current shape matter?](docs/results/machineplan.md) | On 8,846 held-out simulated operations, scaling by current volume improved mean error over blank volume and worsened median error. |
+| [Which measurement belongs to which part?](docs/results/inspection.md) | We traced 4,229 readings through inspection records, including grouped results and missing links to geometry. |
+
+A joint-embedding predictive architecture (JEPA) is a [candidate for the control plane](papers/frumentarii/05_jepa_control.md). It might help choose what to investigate before acting. The physical result, independent checks and competing ways to choose remain available when the predictor is removed.
+
+To repeat the inspection comparison, use Python 3.11+ with [NumPy](requirements.txt) installed. Only the first command downloads data, a 278 kB archive of measured deviations.
+
+```sh
+python3 -m scripts.corpus fetch 2302
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m scripts.pockets --tables outputs/pockets
+```
+
+## Research trail
+
+Start with the [original question](SEED_NOTE.md), [research synthesis](papers/00_frumentarii_synthesis.md) and [14 studies with source ledgers](papers/README.md). The [design](docs/DESIGN_SPEC.md), [implementation plan](docs/IMPLEMENTATION.md), [adversarial reviews](docs/reviews/) and [journal](journal/) trace how decisions changed. [Restore a source](QUARANTINE.md) or see [which evidence is still missing](SHOPPING_LIST.md).
+
+This is offline research. It provides no machine connection, machine settings or authorization to cut. Source reports are public. Third-party originals stay outside Git under their respective terms.
