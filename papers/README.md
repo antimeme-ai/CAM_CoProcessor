@@ -29,6 +29,9 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [23 · Which cut changes what can be done next?](frumentarii/23_representation.md) | Proposed trials | A joint predictive objective for the interaction of a local edit with an earlier action, with controls for its effect on decisions |
 | [24 · What the eighth message buys](frumentarii/24_bandwidth.md) | [Outcome analysis](../docs/results/advance/bandwidth/) | Exact message budgets, the cost of one fewer and a real limit of all old price mixtures |
 | [25 · Which change made the tool choose differently?](frumentarii/25_counterfactual.md) | [Live experiments](../docs/results/advance/replay/) | Useful cap changes, a physical tie the observer cannot see and an unreachable corner that fools a learned model |
+| [26 · Which ceilings can a cut detect?](frumentarii/26_effective_limits.md) | [Admission analysis](../docs/EFFECTIVE.md) | The least valid set of limits with identical legal cuts, how many limits can be discarded and when that guarantee ends |
+| [27 · When the second sensor lands on the first mark](frumentarii/27_capabilities.md) | Development example | A pair of goals with identical fresh stroke statistics that require different messages |
+| [28 · Which ceilings can a cut distinguish?](frumentarii/28_reachable_contact.md) | [Physical controls](../docs/EFFECTIVE.md#discriminating-cases) | Swapping limits on sites the tool actually cuts, a joint bottleneck and a ceiling that only matters under a fault |
 
 The ledgers contain **581 distinct originals** totaling 51,867,845,540 bytes before extraction. They include 288 paper records, 116 source snapshots, 107 data files, 33 technical package files and 37 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 
