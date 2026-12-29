@@ -7,3 +7,10 @@ Tell the tool what should be true of a piece of material. Give it a way to sense
 Our first [research question](SEED_NOTE.md) concerns the difference between two apparently identical tools that leave different surfaces. Can each learn its own behavior, change what it does next, and tell when it cannot finish the job?
 
 This is offline research. No connection to a machine is required or provided. Research reports and source manifests are public. Third-party files stay outside Git.
+
+## Starting points
+
+- [How a tool can learn its own behavior](papers/frumentarii/04_embodiment.md)
+- [JEPA as a candidate for choosing what to do next](papers/frumentarii/05_jepa_control.md)
+- [What the inspection data can verify](papers/frumentarii/09_measurement.md)
+- [Source records and restoration](QUARANTINE.md)

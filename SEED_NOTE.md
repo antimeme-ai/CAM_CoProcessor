@@ -11,3 +11,7 @@ Milling provides the first test because removing material is irreversible. No pa
 Give two tools the same goal and the same prior information. Change a hidden aspect of how their bodies interact with material. Reveal only the consequences they can sense. Look for an observation that causes each tool to make a *different, better* next choice. Remove the ability to learn from the observation and measure the difference. Compare with a tool that already knows its body and with ordinary feedback that just repeats a cut. Expose failures, unmeasurable dimensions and cases that require stopping.
 
 This experiment tests one implication of the idea. It leaves the full architecture open. A simulator can test logic and learning under specified assumptions. The long-term question is what survives contact with material.
+
+## The control plane is an open experiment
+
+A joint-embedding predictive architecture (JEPA) is a candidate for directing attention and comparing possible interventions. Give it a defined decision to improve. Compare it to explicit estimation, ordinary feedback and a matched learner without the latent prediction objective. Preserve the observations, physical units, constraints and task outcome independently of the model that proposes a choice. The central representation, learning rule and physical organization remain open questions.
