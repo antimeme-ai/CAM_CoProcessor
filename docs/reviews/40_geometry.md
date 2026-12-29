@@ -1,0 +1,7 @@
+# Geometry review · census
+
+**The [generator](../../scripts/effective/drawings.py) agrees with the [specified ordinary population](../EFFECTIVE.md).** The [tests](../../tests/test_effective_census.py) check direct recalculation on representative Bs and the [independent counts](37_geometry.md). Counting both orientations once each gives 3,611,424 singles + 5,800 exchanges + 2 × (138,240 corners + 1,114,056 active pairs) = 6,121,816 edited jobs.
+
+- I checked two adjacent narrow crosses centered at 112 and 113. Set U = 2 on their union, 1 at 112 and zero elsewhere, with L = 0. Both minima depend on 112. Swapping with 113 preserves both. Swapping with 111 or 114 changes exactly one. This checks intersection over repeated minimizers. A separate three-way tie allowed every two-site increase, including 14 → 15 and 16. The existing two-way test correctly blocks that release.
+- On B3922 and B4517 I assigned synthetic forecast codes and independently counted original, first and second codes in a sequential pass. All 331 [summary rows](../../scripts/effective/census.py) matched in count and first witness. No full rerun was needed.
+- **Scope guard.** All 12 geometrically uncovered sites have U = 0 on all 1,152 ordinary Bs. The initial sign arithmetic labels decreases at such a site as protected if a different input has positive U there. With U(1,0) = 2 alone, lowering it to 1 exposes the issue. Restrict this census helper to the verified precondition. Separately, the audit counts positive sites with E = 0, including sites inside footprints blocked elsewhere.
