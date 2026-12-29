@@ -17,6 +17,7 @@ from .experiment import Timings
 from .fit import arrays, write
 from .forecast import export
 from .network import predict, select
+from .prices import Rows
 
 
 def examples(actual, exact, blind, hybrid, strict):
@@ -134,15 +135,28 @@ class Runner:
         return out
 
 
-def _cases(folder, p, codes, rows):
-    """Check all ordinary message selections before choosing the live sample."""
-    chosen, d, saved = arrays(folder / "pair" / "311.npz")
-    same(saved, codes, "scored Joint messages")
-    same(chosen, p.plans(rows)[:, codes], "scored Joint plans")
-    same(d, p.physical(chosen).total, "scored Joint totals")
-    blind = arrays(folder / "pair" / "5.npz")[1]
-    hybrid = arrays(folder / "pair" / "13.npz")[1]
-    limits = arrays(folder / "strict.npz") if (folder / "strict.npz").exists() else None
+def _cases(folder, p, codes, rows, hybrid_codes, cohort):
+    """Match the sample and both references before selecting any demonstrations."""
+
+    def checked(k, plans, code):
+        chosen, d, saved = arrays(folder / "pair" / f"{k}.npz")
+        same(saved, code, "scored messages")
+        same(chosen, plans, "scored plans")
+        same(d, p.physical(plans).total, "scored totals")
+        return d
+
+    menu = p.plans(rows)
+    d = checked(311, menu[:, codes], codes)
+    blind = checked(5, p.plans(Rows.mean(p.second.loss)), np.empty(0, int))
+    hybrid = checked(13, menu[:, hybrid_codes], hybrid_codes)
+    chosen = menu[:, codes]
+    limits = None
+    path = folder / "strict.npz"
+    require(path.is_file() == (cohort <= 3), "edge population")
+    if cohort <= 3:
+        limits = arrays(path)
+        exact = p.edges()
+        same(limits, (exact.tree, exact.opening), "strict deficits")
     samples = examples(d, p.exact, blind, hybrid, limits)
     for k, i, j in samples:
         yield (
@@ -189,8 +203,9 @@ def verify(base, deploy, published, results, output, executable):
         a_bank = low if c == 3 else ordinary
         b_bank = uniform if c > 3 else ordinary
         pairs = Pairs(First(a_bank, a), Second(b_bank, b))
-        codes = forecasts.subset(b)[0].code(311)
-        for data in _cases(results / str(c), pairs, codes, rows):
+        f, h = forecasts.subset(b)
+        codes = f.code(311)
+        for data in _cases(results / str(c), pairs, codes, rows, h.codes, c):
             cases.append((c, *data))
     # Development cases have no assigned comparison outcomes.
     p = Pairs(First(dev), Second(dev))

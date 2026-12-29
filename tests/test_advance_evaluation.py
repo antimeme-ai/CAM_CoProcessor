@@ -180,6 +180,56 @@ class EvaluationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fitting bands"):
             check_dictionary(s.book, self.g, self.b)
 
+    def test_analysis_on_corrupt_comparison(self):
+        from scripts.advance.diagnostics import records
+        from scripts.advance.replay import _cases
+
+        s = Saved.load(self.g, self.deploy, self.root, development=True)
+        a, b = jobs = np.array([901, 970]), np.arange(2193, 2197)
+        with patch("scripts.advance.evaluation.exercise"):
+            pop = prepare_population(self.g, s, 1, self.b, self.b, jobs)
+        p = pop.study.pairs
+        r, h = p.first.menu.r, p.second.h
+        out = self.root / "damaged"
+        report(pop, novelty(r, h, r[:1], h[:1]), out)
+        f, h = s.subset(b)
+
+        def run():
+            return list(_cases(out, p, f.code(311), s.book.rows, h.codes, 1))
+
+        def evaluate():
+            return list(records(out, 1, a, b, f, h, s.book))
+
+        self.assertTrue(len(run()))
+        self.assertEqual(len(evaluate()), 97)
+
+        def damage(path, replacement, call):
+            data = path.read_bytes()
+            try:
+                if replacement is None:
+                    path.unlink()
+                else:
+                    with np.load(path) as items:
+                        vals = [v.copy() for v in items.values()]
+                    vals[replacement].flat[0] += 1
+                    np.savez(path, *vals)
+                with (
+                    self.subTest(path=path, cell=replacement),
+                    self.assertRaises(ValueError),
+                ):
+                    call()
+            finally:
+                path.write_bytes(data)
+
+        for file in ("5", "13"):
+            damage(out / "pair" / (file + ".npz"), 1, run)
+        damage(out / "strict.npz", None, run)
+        damage(out / "strict.npz", 0, run)
+        damage(out / "pair" / "111.npz", None, evaluate)
+        damage(out / "pair" / "111.npz", 2, evaluate)
+        damage(out / "pair" / "111.npz", 1, evaluate)
+        damage(out / "positions.npz", 0, evaluate)
+
     @unittest.skipUnless(os.environ.get("CAM_ADVANCE"), "needs fitting examples")
     def test_grouped_comparison(self):
         # Give three fitting families new labels only for the report. Leave

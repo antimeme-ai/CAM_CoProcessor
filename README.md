@@ -41,6 +41,19 @@ target/release/cam-life swap 1082 0 1 5
 
 In the last example the body changes. Both readings agree with the old model while the tool removes protected stock. [Read the traces](docs/results/experience/examples.txt) or [run the entire study](docs/EXPERIENCE_RUN.md).
 
+## Can the tool predict which uncertainty will matter?
+
+Give it three bits about the next job. A message tells the current planner how much it could cost to leave the width or depth response unresolved. On one pair, moving a cap from the center to the end of a future patch makes a productive cut worth more than a calibration mark today.
+
+An explicit method using geometry recovered **98.75%** of the available improvement over the best blind common plan. A joint predictive embedding objective recovered **9.91%**. The [comparison](docs/results/advance.md) covers 663,552 ordered pairs. Eight messages suffice for an ideal assignment on these goals. Adding 24 depth challenges raises that requirement to nine. Those bounds use hindsight.
+
+Try the same simulated body with two different next pieces. The [saved student](docs/results/advance/311.bin) predicts a different message, and the A planner changes its first action. [Reproduce the study](docs/ADVANCE_RUN.md) or inspect the [first forecasts and outcomes](docs/results/advance/).
+
+```sh
+target/release/cam-advance demo docs/results/advance/311.bin 3921 4517 3
+target/release/cam-advance demo docs/results/advance/311.bin 3921 4518 3
+```
+
 ## Which actions deserve more computation?
 
 The tool can also [predict which actions are worth examining](docs/results/interventions.md). Given only two physical moves, it can spend more computation on a few opening choices, branch on what it might read and decide how to finish. A simple rule using progress and information matched all 3,412 declared finishes attainable by exhaustive search across 17,280 simulated trials. It examined two openings per state, leaving more unfinished work overall. The rule was designed after studying the shapes in this catalogue.

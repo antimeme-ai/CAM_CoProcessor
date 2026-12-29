@@ -27,6 +27,8 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [21 · What a measured answer buys](frumentarii/21_measured_value.md) | [9 objects](manifests/21_measured_value.tsv) | Repeated grinding conditions, dated diameter measurements, last usable observation times and the limits of retrospective questions |
 | [22 · New combinations of limits](frumentarii/22_unseen.md) | Proposed trials | Which local tolerance edits change what the tool should measure on the preceding piece, and when its dictionary cannot work |
 | [23 · Which cut changes what can be done next?](frumentarii/23_representation.md) | Proposed trials | A joint predictive objective for the interaction of a local edit with an earlier action, with controls for its effect on decisions |
+| [24 · What the eighth message buys](frumentarii/24_bandwidth.md) | [Outcome analysis](../docs/results/advance/bandwidth/) | Exact message budgets, the cost of one fewer and a real limit of all old price mixtures |
+| [25 · Which change made the tool choose differently?](frumentarii/25_counterfactual.md) | [Live experiments](../docs/results/advance/replay/) | Useful cap changes, a physical tie the observer cannot see and an unreachable corner that fools a learned model |
 
 The ledgers contain **581 distinct originals** totaling 51,867,845,540 bytes before extraction. They include 288 paper records, 116 source snapshots, 107 data files, 33 technical package files and 37 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 

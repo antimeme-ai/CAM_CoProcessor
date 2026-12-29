@@ -67,6 +67,16 @@ def main():
     )
     bound.add_argument("base", type=Path)
     bound.add_argument("output", type=Path)
+    limits = commands.add_parser(
+        "limits", help="verify the price symmetry and one-fewer-message costs"
+    )
+    limits.add_argument("base", type=Path)
+    limits.add_argument("output", type=Path)
+    diagnostics = commands.add_parser(
+        "diagnose", help="interpret saved fitting and comparison results"
+    )
+    for item in ("base", "training", "published", "results", "output"):
+        diagnostics.add_argument(item, type=Path)
     args = parser.parse_args()
     if args.command == "fit":
         from .experiment import learn
@@ -99,6 +109,14 @@ def main():
         from .bandwidth import analyze
 
         analyze(args.base, args.output)
+    elif args.command == "limits":
+        from .limits import certify
+
+        certify(args.base, args.output)
+    elif args.command == "diagnose":
+        from .diagnostics import diagnose
+
+        diagnose(args.base, args.training, args.published, args.results, args.output)
     elif args.command == "export":
         from .forecast import export
 
