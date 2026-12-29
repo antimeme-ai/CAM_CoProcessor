@@ -1,0 +1,48 @@
+# What would make the AI part of the tool?
+
+**The tool should learn, through its own actions, which changes it can still make to this piece of material.** The [project brief](../SEED_NOTE.md) poses this as a design question. The evidence suggests a first experiment small enough that we can tell when it is cheating.
+
+A request to lower a patch by six units might lower it by four. A second identical request might remove more, make no change or cut into material that must stay. The answer depends on both the state of the material *and* the body that acts on it. Swapping the body between otherwise indistinguishable episodes gives us a test. Keep its identity hidden. Watch what the tool chooses before and after the first observation. Check what it actually makes.
+
+## What we learned from acquiring the material
+
+Each study links to editions, source snapshots, individual files and counterexamples. Numbers in the studies are [manifest IDs](manifests/). Some evidence contradicts a convenient reading of an upstream label. Those cases are useful.
+
+| Study | Observation | Consequence |
+| --- | --- | --- |
+| [01 · Learned CAM](frumentarii/01_learned_cam.md) | Of 91,702 synthetic operations in MachinePlan-10K, 1,845 increase signed mesh volume. Labels agree with the magnitude of the change to rounding. | Preserve sign and spatial support. Compare against doing nothing and a training median conditioned on the candidate. A tool label can already explain a surprising amount. |
+| [02 · Geometry](frumentarii/02_geometry.md) | A through slot can share its proposed motion with an interrupted cut in a pre-existing void. A drawing, exchange model and a visually matching specimen can disagree in scale. | Keep an observed blank, an explicit frame, a local history, and separate lower and upper bounds. State what lies outside the representation. |
+| [03 · Process physics](frumentarii/03_physics.md) | The two NIST testbeds give comparable resultant readings in some matched passes and sharply different stationary frequency responses. Two differently labeled passes share the same force samples. | Keep body calibration distinct from stock. Group by complete physical trial. A fitted force statistic alone cannot identify material change. |
+| [04 · Embodiment](frumentarii/04_embodiment.md) | An intervention can both do useful work and separate response hypotheses. Distinct body descriptions can imply the same next action. | Keep competing joint explanations until observations separate them. Measure whether identifying the difference helps finish a goal. |
+| [05 · JEPA for decisions](frumentarii/05_jepa_control.md) | In the direct CNC case, normalized alternatives compete strongly. Matching 1,503,915 raw cycles still leaves the preparation of the learning tables unresolved. | Supply only available inputs. Test physical decisions and simple estimators under the same budgets. |
+| [06 · JEPA foundations](frumentarii/06_jepa_foundations.md) | A robot learner can be given differences of achieved poses. A good forecast with that conditioning says little about a proposal before it is executed. | Split the proposed change from the realized change. Withhold future measurements. Test for candidate sensitivity. |
+| [07 · Spatial and tactile representations](frumentarii/07_jepa_spatial.md) | A local feature can be erased by masking, pooling or the resolution of the sensor. | Deliberately put a small protected feature at risk. Keep a direct check at the specified resolution. |
+| [08 · JEPA objectives](frumentarii/08_jepa_objectives.md) | Diverse embeddings can vary with the body or specimen while ignoring the change that matters within a specimen. | Inspect conditional variation and decision loss with the latent objective removed. Keep targets available only at training time. |
+| [09 · Inspection records](frumentarii/09_measurement.md) | The box has 20 machining records and 19 first-article serials in a different order. A cover characteristic has a missing association. | Make the observation answer a specific question on a specific instance at a specific step. Stop on conflict. Never silently join by row. |
+| [10 · Choosing a measurement](frumentarii/10_sensing.md) | A sampling policy can look good at the points it selected while missing the only large error. | Compare adaptive and fixed policies on a complete recorded catalogue. Report how much error escaped detection, in micrometres. |
+
+Three kinds of truth survive this review. A drawing specifies what should remain. A physical measurement constrains what exists at a particular place and time. A simulation predicts what would follow from an action under assumptions. Store all three separately. Use the disagreement to decide what to observe next.
+
+## Where the control plane begins
+
+Consider two questions at one moment in a cut.
+
+*Which parts of this surface could still be too high?* A set of possible stock states answers in physical coordinates. An average of two plausible surfaces may be a surface that neither body can produce. For the first tool, carrying all surviving explanations is cheap.
+
+*Which unresolved difference should I attend to first?* This is where a learned predictive representation might pay for itself. It might select observations, allocate detailed simulation to a hard contact or rank feasible local changes. An action-conditioned predictor is only one possible implementation. A direct estimate, a Gaussian process and a small explicit search each have cases where they should win.
+
+In [LeCun's architecture](https://openreview.net/pdf?id=BZ5a1r-kVsf), the cost and actor have work of their own. [V-JEPA 2](https://arxiv.org/abs/2506.09985v1) illustrates how prediction can support planning. [The machining preprint](https://arxiv.org/abs/2609.16071v2) gives us industrial observations and concrete baselines. None supplies evidence that proximity to a goal embedding can certify a one-sided tolerance. Treat JEPA as a **candidate for a particular decision**. Keep the tool functional when the learner is absent. Account separately for usefulness of the observations, the attention rule, the representation and the admission rule.
+
+## Three experiments and the limits of each
+
+1. **A body hidden inside a material-removal process.** Start with a known blank. Compare a tool that retains and actively refines a set of possible bodies with a passive estimator, a repeated command, an unconditioned prediction and privileged knowledge of the body. Score remaining work, lost material, stop causes, actions and final observed conformance separately. Demonstrate both a consequential distinction and an unresolvable ambiguity. Simulated responses let us examine both branches of a fork. A passing result says nothing quantitative about an actual cutting force or a real tool radius.
+2. **Real recorded measurements with limited attention.** On [Uhlich et al.](https://doi.org/10.17632/smyg6cfwpk.1), learn with Pocket A, score each untouched Pocket B specimen and reveal only chosen outcomes. Compare the same predictor with a learned joint-embedding target, raw auxiliaries and no auxiliary. Add a strong conventional estimate updated by each reading. All methods can fail. The target is a consequential observation among the offered sites after machining. The record does not say how a different cut would have turned out.
+3. **A physical check on transfer.** In the NIST records, compare a response carried across setups with one updated after a small number of new observations. Preserve machine and pass boundaries. Explicitly exclude ambiguous duplicates and show sensitivity to segmentation. This is a retrospective test of memory and the limits of nominally matched conditions. A new measured process response is still a long way from an independently measured final part.
+
+The first two experiments deliberately use different evidence. Their common principle is to hold back the result until the tool asks a question, observe how the next choice changes and score a physical consequence outside the learner. Avoid claiming a single trained policy spans those domains.
+
+## What would change our minds
+
+A simple response estimator that wins on a new body is a good reason to keep it. A latent predictor that learns structure yet leaves decisions unchanged is a useful diagnostic. A consistently better sensing policy could earn a narrow role even if it is a poor account of geometry. An unmodeled body that destroys a feature before producing a contradictory reading is a reason to challenge the prior and the available sensing, even if the simulator passes every in-model case.
+
+The most valuable [missing record](../SHOPPING_LIST.md) follows one object across measured blank, proposed intervention, realized motion, process observation, independent intermediate measurement, revised decision and final inspection. Repeated starts with controlled changes would let us distinguish adaptation from a fortunate initial guess. Until then the design should make it easy to replace the body, the sensor or the learning rule independently and discover where an apparent result disappears.

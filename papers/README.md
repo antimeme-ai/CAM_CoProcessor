@@ -1,0 +1,24 @@
+# The evidence behind the tool
+
+Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our design. The studies are original research notes. They distinguish published claims from observations on the downloaded material. A number in a study refers to a row in a source ledger. The [restoration guide](../QUARANTINE.md) describes the local originals. The [shopping list](../SHOPPING_LIST.md) explains what remains unavailable.
+
+| Study | Source ledger | Start here if you want to understand |
+| --- | --- | --- |
+| [01 · Learned CAM](frumentarii/01_learned_cam.md) | [42 objects](manifests/01_learned_cam.tsv) | What a next-operation label conceals, 91,702 signed transitions and four alternative-strategy problems |
+| [02 · Geometry](frumentarii/02_geometry.md) | [97 objects](manifests/02_geometry.tsv) | Material history, contact, continuous geometry, native test parts and measured shapes |
+| [03 · Process physics](frumentarii/03_physics.md) | [114 objects](manifests/03_physics.tsv) | Force, calibration, regime changes and the difference between a signal and a part |
+| [04 · Embodiment](frumentarii/04_embodiment.md) | [43 objects](manifests/04_embodiment.tsv) | Why two bodies can need different actions for the same goal |
+| [05 · JEPA for decisions](frumentarii/05_jepa_control.md) | [40 objects](manifests/05_jepa_control.tsv) | The direct CNC study, its actual data and competing planning architectures |
+| [06 · JEPA foundations](frumentarii/06_jepa_foundations.md) | [25 objects](manifests/06_jepa_foundations.tsv) | I-JEPA through V-JEPA 2.1, causal masking, action conditioning and planning |
+| [07 · Spatial and tactile representations](frumentarii/07_jepa_spatial.md) | [32 objects](manifests/07_jepa_spatial.tsv) | B-reps, points, tactile sensing, registration and the risk of losing a tiny defect |
+| [08 · JEPA objectives](frumentarii/08_jepa_objectives.md) | [43 objects](manifests/08_jepa_objectives.tsv) | LeJEPA, SIGReg, VICReg, collapse, conditioning and discrepancies between equations and implementations |
+| [09 · Inspection records](frumentarii/09_measurement.md) | [14 objects](manifests/09_measurement.tsv) | Attaching evidence to the right occurrence of a part |
+| [10 · Choosing a measurement](frumentarii/10_sensing.md) | [11 objects](manifests/10_sensing.tsv) | Measurement strategy, conditional neural processes and conventional alternatives |
+
+The first acquisition contains **461 distinct originals** totaling 51,536,156,622 bytes before extraction. It includes 213 paper records, 87 source snapshots, 95 data files, 33 technical package files and 33 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
+
+## Small entry points
+
+- [2302](https://doi.org/10.17632/smyg6cfwpk.1) is a 278 kB ZIP with measured deviations on two pocket geometries. Its [description](https://data.mendeley.com/public-api/datasets/smyg6cfwpk?version=1) is 2324. The first inspection comparison needs this ZIP alone.
+- [5001](https://arxiv.org/abs/2609.16071v2) and [5101](https://github.com/ostertagmatthieu-dev/saac-jepa/tree/6cdfc4e16ba1acd65a20ef1faddebb722368614e) connect JEPA to industrial data. For how a planner uses a predicted representation, compare [5002](https://arxiv.org/abs/2603.19312v3) with [5102](https://github.com/lucas-maes/le-wm/tree/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac).
+- [1201](https://doi.org/10.5281/zenodo.21653081) is the large synthetic stock audit. [3031–3032](https://doi.org/10.18434/mds2-3121) and [3036–3037](https://doi.org/10.18434/mds2-3023) pair test conditions with measured force. [9101](https://github.com/usnistgov/smstestbed/tree/968279f14ebe96c03c8877eeb1901cf6b4c8fbab/tdp) contains technical packages with inspection documents. Start with the study for each before downloading large archives.
