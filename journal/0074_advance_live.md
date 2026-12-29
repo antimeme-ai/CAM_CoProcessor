@@ -1,0 +1,7 @@
+# 0074 · Execute the reduced student
+
+The integration checks initially lacked inference and live commands. Factoring out the trace writer also required correcting a mismatched parameter name. The first random check student emitted a constant across the development cases. A new cap-sensitive assertion failed on that fixture. Now a small constructed student reads site 112 and is required to send codes 0, 0, 1, 1 on the quartet in order, and both messages are exercised by the live trials. Keep the arbitrary full network as a second check. Test 24 fractional rows over six As, including the largest allowed denominator. On A 901 at denominator three a charge of three on the joint coordinate permits the work and ring plan by the survey tie. Four requires identification.
+
+A synthetic failed student first printed the ordinary demo text. Mark a fixed fallback explicitly in that case. All seven integration tests pass after correction. The [independent review](../docs/reviews/26_native.md) checked 777 scalar messages, 960 plans, 432 live pairs and every trial in the new development bank. The test binary exercises admission and real observation updates in the simulator. No motion is transmitted.
+
+A separate public checkout at 5eaf2f9 regenerated both training banks with 15 workers, then all 170 fits with the same worker count and the saved 5,883-step length. All files under the 170 run directories and the deployment directory match the first run byte for byte. Timings are kept separately.

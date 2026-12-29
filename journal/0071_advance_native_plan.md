@@ -1,0 +1,5 @@
+# 0071 · One integer into A
+
+Exercise the [native execution requirement](../docs/ADVANCE_PLAN.md#6--commit-the-predictions-before-revealing-the-comparison) on development and invented data. Transfer one little-endian student with dimensions, an explicit failure flag, an active fallback and eight denominator-plus-sum records. Validate counts and bounds, every weight, input and intermediate. Test ties, invalid grids, inactive maxima, deliberate fallback, repeated records, adverse summation order and exact Python parity. No hardware commands.
+
+Read B's bands in the encoder. Give A's frontier a single selected row with doubled costs and no future secondary credits. Compare all active rows against literal alternative selection on each development A. Expose a live trial of one stationary body. Execute A with its own job number and observations. Start B only from the actual surviving mask and its own blank, budget and job number. Require the exact oracle's commands, observations, scores and declarations on each of eight bodies. Preserve the printed machine-readable trace and a human-readable demo.

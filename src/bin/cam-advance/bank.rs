@@ -2,7 +2,7 @@
 use crate::goals::{Fold, Task, new_dir, tasks};
 use crate::physical::{Execution, MASKS, Piece, cold, diagnostic, full, replay};
 use cam_coprocessor::search::{Catalogue, Outcome, Plan, code};
-use cam_coprocessor::{Error, Problem};
+use cam_coprocessor::{Body, Error, Problem, life::Trial};
 use std::fs::File;
 use std::io::{self, BufWriter, Write};
 use std::path::Path;
@@ -80,7 +80,7 @@ fn valid<T>(r: Result<T, Error>) -> io::Result<T> {
     r.map_err(|e| io::Error::other(format!("{e:?}")))
 }
 
-fn outcome(out: &mut Vec<u8>, p: &Problem, plan: &Plan, t: Outcome) -> io::Result<()> {
+pub(super) fn outcome(out: &mut Vec<u8>, p: &Problem, plan: &Plan, t: Outcome) -> io::Result<()> {
     write!(out, "\t{}", plan.first.map_or(0, |a| code(p, a)))?;
     for j in 0..4 {
         let next = plan
@@ -99,31 +99,43 @@ fn outcome(out: &mut Vec<u8>, p: &Problem, plan: &Plan, t: Outcome) -> io::Resul
 
 fn tracks(out: &mut Vec<u8>, goal: u32, kind: u8, entry: u32, exec: &Execution) -> io::Result<()> {
     for (h, t) in &exec.trials {
+        track(out, goal, kind, entry, *h, t)?;
+    }
+    Ok(())
+}
+
+pub(super) fn track(
+    out: &mut Vec<u8>,
+    goal: u32,
+    kind: u8,
+    entry: u32,
+    h: Body,
+    t: &Trial,
+) -> io::Result<()> {
+    write!(
+        out,
+        "{goal}\t{kind}\t{entry}\t{}\t{}",
+        1 + h.bit().trailing_zeros(),
+        t.steps
+    )?;
+    for slot in 0..2 {
         write!(
             out,
-            "{goal}\t{kind}\t{entry}\t{}\t{}",
-            1 + h.bit().trailing_zeros(),
-            t.steps
-        )?;
-        for slot in 0..2 {
-            write!(
-                out,
-                "\t{}\t{}\t{}",
-                t.codes[slot], t.readings[slot], t.masks[slot]
-            )?;
-        }
-        writeln!(
-            out,
-            "\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
-            t.mask,
-            u8::from(t.declared),
-            t.outcome().passes,
-            t.score.remaining,
-            t.score.lost,
-            t.score.optional,
-            t.probes
+            "\t{}\t{}\t{}",
+            t.codes[slot], t.readings[slot], t.masks[slot]
         )?;
     }
+    writeln!(
+        out,
+        "\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+        t.mask,
+        u8::from(t.declared),
+        t.outcome().passes,
+        t.score.remaining,
+        t.score.lost,
+        t.score.optional,
+        t.probes
+    )?;
     Ok(())
 }
 
