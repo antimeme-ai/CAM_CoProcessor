@@ -44,3 +44,22 @@ Each combination has 36 settings of T, e and s. A strong response can reach any 
 4. **Reduction and counting.** The 25 × 9 grid has 685 segments, 10,960 nominal cuts and 225 probes before admission. Compare the reduced value with raw enumeration on small grids, including the winning representative and actual branch readings. An unchanged, uninformative action can be skipped because the next decision could be taken immediately. This proof applies to exhaustive choice. At limited k a wasted action could buy access to an unrestricted second search. Define every shortlist on the same already-reduced catalogue and report its size.
 
 Keep signed integer tuples through maximization. Each branch contributes its count once. For the primary fraction sum declarations over observer states and divide by 24 per goal. Multiplying the counts by n again would overweight broad groups. For uniform sampling sort m representatives best first by the full tuple and tie order. With 1 ≤ k ≤ m, representative i is the best sampled with probability C(m−i,k−1) / C(m,k), counting from one. Compare this winner with free stop. If stop already ties the best declaration count, coverage is one even for an empty catalogue. Verify the formula by small subset enumeration.
+
+## Is there room to beat progress and information?
+
+I predict **3,412 possible declarations in 17,280 primary test trials**, all recoverable by the revised progress and information shortlist at k = 2. This is a falsifiable prediction about the first coordinate alone. Check it before training. If it holds, the strict promotion gate cannot pass. A competing method can still lose fewer pieces than another learner or spend less computation. The explicit rule used knowledge of the geometry.
+
+| Test cases, summed over T, e, s and all bodies | 0 | 1 | 2 |
+| --- | ---: | ---: | ---: |
+| Family 6, A only | 54 | 240 | 228 |
+| Family 8, A only | 54 | 240 | 228 |
+| Family 9, A only | 54 | 120 | 114 |
+| Family 7, A only | 260 | 264 | 264 |
+| Family 7, B center at T | 108 | 240 | 228 |
+| Family 7, B center at 1 | 236 | 240 | 240 |
+| All other test cases | 0 | 0 | 0 |
+| **Total** | **766** | **1,344** | **1,302** |
+
+- **Families 6, 8 and 9.** On a blank the maximum-progress sweep permits 1 + e wide successes followed by a ring probe. No blank probe reveals radius. Two productive strokes on A have equal minima across the radii on the second stroke, either the prior depth for nested intervals or zero otherwise. To reveal radius by its endpoint while finishing a wide-only site, the second stroke would need an existing endpoint difference surviving the new depth. If the first stroke stayed below T and the second reaches T, that difference disappears. Only the strong responses can reach T on the opening. After calibration, probing first permits both widths to finish in families 6 and 8, only the wide one in family 9, subject to the depth limit. History 2 retains both weak losses together. At T of 3, 5 or 7 with e = 0 only the zero-loss weak body can finish in a shared single visit. A witness cut cannot also separate both radius and loss. A centered cut preserves radius ambiguity and an off-center cut touching protected material must leave the witness unchanged.
+- **Family 7, A alone.** On a blank both widths can reach T in two visits for all responses through T = 12. At T = 14 only the strong responses finish unless e = 1 permits opening 15, after which the zero-loss weak response can also finish. At 15 only the strong responses finish. The maximum-progress opening T + e followed by optimal feedback reaches these counts except at T = 7 with e = 0. The separating alternative at 6 resolves that case. Calibrated states allow the strongest safe first cut for their group, reaching the two-visit limits above.
+- **Family 7 with B.** At B target T the common maximum-progress cut must reach T on its first patch. Repeating the same depth on the other patch attains the upper bound. With B target 1, use B for information. On a blank, depth 5 separates all four responses and meets the unit requirement when permitted. For T = 3 and e = 1, depth 3 groups readings of 2 but a final request of 5 works for both responses in that group. With e = 0, depth 3 still leaves six successes. The shared reading of 2 prevents finishing both responses on A, and smaller B requests leave at least one response below 1. After calibration a separating weak-body cut at B can use depth 3. In each case the second shortlist slot favors finishing B for the most bodies and then splitting the responses.
