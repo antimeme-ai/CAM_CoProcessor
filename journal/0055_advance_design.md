@@ -1,0 +1,9 @@
+# 0055 · What the next job needs from the present one
+
+The [design](../docs/ADVANCE.md) uses three bits to value information the tool can buy on the current job. It leaves the observer and the solver for the second job exact. We have no outcomes on the new population yet.
+
+[Geometry review](../docs/reviews/17_advance_geometry.md) puts an upper bound of 43 on complete physical partitions. It identified partial matches among isolated work patches, none across folds. Keep these physically distinct placements and reweight by multiplicity as a sensitivity check. Include paid blank probes for common-opening analysis. At a lowered witness the ring can leave weak responses tied.
+
+[Decision review](../docs/reviews/17_advance_costs.md) separates regret from the chosen dictionary, distribution shift, tie handling and prediction. A common optimal partition for every pair of goals need not be common to the entire group. A lost declaration under one fitted dictionary cannot establish a need for more bits. Add matched uniform-depth 15 cases to the 16 challenge. Test strict changes before merging alternative openings.
+
+[Learning review](../docs/reviews/17_advance_learning.md) found an important structural zero. When both first actions permit finishing a separated two-patch job with the same second contact, the original mixed question has the same answer for each action. Furthermore, choosing only depths already admitted on all siblings hides the change at a tight cap. Keep this explicit negative control. Add a question about first action availability and gain before acting, for both sampled paths. Check the strength of the link to the hypothetical reading by withholding just that input. Report null targets, proper assignment effects and improvement beyond a single shared code separately.
