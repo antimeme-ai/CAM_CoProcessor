@@ -8,12 +8,13 @@ One binary request and one binary response over standard streams, also in the br
 
 - Operation 1. Predict from each of count B requests, 1–1,176. Repeats allowed.
 - Operation 2. Run one pair. Count must be 1. A ID (H) followed by one B request.
+- Operations 3 and 4 use the same request payloads as 1 and 2, respectively. Return both forecasts and their [effective limits](EFFECTIVE.md).
 
 A is a single-patch job in 3921–5072 or one of 7001–7096. Each B request is its ID in 3921–5072 or 6001–6024 (H), then two slots of site and new upper limit, one byte each. Site = 25 y + x with x in 0–24, y in 0–8. The limits are inclusive from the site's required depth to 16. Include only changes, in increasing site order. Fill unused slots at the end with (255,0).
 
 ## Response
 
-Echo the entire request, replacing `CW01` with `CR01`. Follow with one 52-byte forecast per request in the same order. Nothing else follows for operation 1.
+Echo the entire request, replacing `CW01` with `CR01`. Follow with forecasts in request order. For 1 and 2 emit one 52-byte forecast per B. For 3 and 4 emit that forecast, a second 52-byte forecast computed on C, then E in 225 bytes per B. A single forecast has these fields.
 
 | Field | Bytes |
 | --- | ---: |
@@ -23,7 +24,9 @@ Echo the entire request, replacing `CW01` with `CR01`. Follow with one 52-byte f
 | Twelve cost sums (H) in [price order](ADVANCE.md) | 24 |
 | Declarations per support, all 255 when predicted by neighbors | 21 |
 
-For operation 2, append A and edited B (225 lower/upper byte pairs each), then 225 original B upper bytes. Append eight A trees in code order 0,1,2,4,5,6,7,8 with 8 reserved here for the privileged comparator. For each of these trees the entering support is 255. Append 21 B trees in order of entering support 1,2,4,6,8,12,16,17,32,34,64,68,96,102,128,136,192,196,204,238,255. This is also the order of the forecast's declaration counts.
+End the stream here for 1 and 3. At count 1,176 the complete operation 3 response occupies 393,967 bytes. For operation 4 append E for the original unedited B in 225 bytes. Compute C locally by taking the larger of E and the lower requirement at each site. A site with E below its requirement blocks completion from a fresh blank.
+
+For both 2 and 4 append A and edited B (225 lower/upper byte pairs each), then 225 original B upper bytes. Append eight A trees in code order 0,1,2,4,5,6,7,8 with 8 reserved here for the privileged comparator. For each of these trees the entering support is 255. Append 21 B trees in order of entering support 1,2,4,6,8,12,16,17,32,34,64,68,96,102,128,136,192,196,204,238,255. This is also the order of the forecast's declaration counts.
 
 ### Tree
 

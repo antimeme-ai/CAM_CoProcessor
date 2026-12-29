@@ -150,7 +150,7 @@ class Predictions(unittest.TestCase):
             b"",
             good[:6],
             b"bad!" + good[4:],
-            good[:4] + b"\x03" + good[5:],
+            good[:4] + b"\x05" + good[5:],
             good + b"\0",
             batch(),
             batch(*([b] * 1177)),

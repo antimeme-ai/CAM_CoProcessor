@@ -125,7 +125,7 @@ pub(super) fn solve(
     b: Task,
     q: &Problem,
     student: &Student,
-    forecast: &Estimate,
+    forecasts: &[Estimate],
 ) -> io::Result<()> {
     let p = valid(Problem::new(25, 9, a.grid().to_vec()))?;
     let first = Piece::First.job(a.id);
@@ -144,9 +144,10 @@ pub(super) fn solve(
         let (plan, _) = valid(full(&catalogue))?;
         let tree = Tree::run(mask, q, second, mask, plan)?;
         let d = tree.actual.total.declarations;
-        if forecast
-            .exact
-            .is_some_and(|counts| d != u32::from(counts[i]))
+        if forecasts
+            .iter()
+            .filter_map(|f| f.exact.as_ref())
+            .any(|counts| d != u32::from(counts[i]))
         {
             return Err(io::Error::other(
                 "Disconnected forecast and full simulation disagree",

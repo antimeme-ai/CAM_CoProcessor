@@ -171,6 +171,30 @@ impl Problem {
     pub fn bands(&self) -> &[Band] {
         &self.bands
     }
+    /// Largest ceiling of a complete dwell covering each site. A fresh
+    /// conforming cut cannot exceed this value. Different sites may need
+    /// different bodies or more interactions than the tool has.
+    ///
+    /// For an equivalent predictor input, keep every lower requirement and
+    /// take the larger of that requirement and this value as upper bound.
+    /// Always keep the original bands for editing and physical inspection.
+    pub fn effective_depths(&self) -> Vec<u8> {
+        let mut depths = self.blank();
+        for segment in self.segments.iter().filter(|s| s.is_dwell()) {
+            for disc in &segment.discs {
+                let cap = disc
+                    .iter()
+                    .map(|&Site(i)| self.bands[i].hi)
+                    .min()
+                    .expect("a dwell covers its center");
+                for &Site(i) in disc {
+                    depths[i] = depths[i].max(cap);
+                }
+            }
+        }
+        depths
+    }
+
     pub fn blank(&self) -> Vec<u8> {
         vec![0; self.bands.len()]
     }

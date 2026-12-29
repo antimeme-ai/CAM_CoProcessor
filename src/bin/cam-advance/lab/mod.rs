@@ -56,8 +56,8 @@ fn answer(input: &[u8]) -> io::Result<Vec<u8>> {
     }
     let count = usize::from(short(&input[5..]));
     let (a, requests) = match input[4] {
-        1 if (1..=MAX).contains(&count) && input.len() == 7 + count * 6 => (None, &input[7..]),
-        2 if count == 1 && input.len() == 15 => {
+        1 | 3 if (1..=MAX).contains(&count) && input.len() == 7 + count * 6 => (None, &input[7..]),
+        2 | 4 if count == 1 && input.len() == 15 => {
             let a = task(&input[7..9])?;
             if !matches!(a.fold, Fold::Compare | Fold::Lowered) || a.patches != 1 {
                 return Err(invalid());
@@ -70,14 +70,32 @@ fn answer(input: &[u8]) -> io::Result<Vec<u8>> {
     bytes[1] = b'R';
     let student = Student::decode(MODEL)?;
     let refs = hybrid::Reference::new(&student)?;
+    let forecast = |grid: &Grid, p: &Problem, out: &mut Vec<u8>| -> io::Result<hybrid::Estimate> {
+        out.push(student.message(grid)? as u8);
+        let estimate = hybrid::predict(p, &refs, &student)?;
+        estimate.emit(out);
+        Ok(estimate)
+    };
     for item in requests.as_chunks::<6>().0 {
         let grid = future(item)?;
         let p = valid(Problem::new(25, 9, grid.to_vec()))?;
-        bytes.push(student.message(&grid)? as u8);
-        let hybrid = hybrid::predict(&p, &refs, &student)?;
-        hybrid.emit(&mut bytes);
+        let mut predictions = vec![forecast(&grid, &p, &mut bytes)?];
+        if matches!(input[4], 3 | 4) {
+            let limits = p.effective_depths();
+            let mut view = grid;
+            for (band, &cap) in view.iter_mut().zip(&limits) {
+                band.hi = band.lo.max(cap);
+            }
+            let reduced = valid(Problem::new(25, 9, view.to_vec()))?;
+            predictions.push(forecast(&view, &reduced, &mut bytes)?);
+            bytes.extend(limits);
+            if a.is_some() {
+                let original = valid(Problem::new(25, 9, task(item)?.grid().to_vec()))?;
+                bytes.extend(original.effective_depths());
+            }
+        }
         if let Some(first) = a {
-            trials::solve(&mut bytes, first, task(item)?, &p, &student, &hybrid)?;
+            trials::solve(&mut bytes, first, task(item)?, &p, &student, &predictions)?;
         }
     }
     Ok(bytes)
