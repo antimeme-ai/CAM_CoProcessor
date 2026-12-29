@@ -32,6 +32,8 @@ The [VISReg reference](https://github.com/altoslabs/visreg/blob/f967dd522cfb03ec
 ## What survives a change of piece?
 
 - **Experience across trials.** Obtain the training and evaluation implementation for [LeMémoire](https://arxiv.org/abs/2611.38780v1), seeds, ordered actions and observations, memory contents and reset times, and the same-world and wrong-world comparisons. A project page alone cannot reproduce those swaps. For [IIDA](https://github.com/bennevans/iida/tree/583d0ae8fc6d7e063ad1a171e3cfef30340e9561) seek the matched robot trials underlying Table II, the assignment of context and query objects, the selected actions and the corresponding outcomes. The included CSV uses a different set of objects.
+- **Repeated contact.** [Study 17](papers/frumentarii/17_contact.md) identifies 144 potentially comparable measurements in [Monroy Vázquez et al.](https://doi.org/10.3390/ma6041434). Obtain the rows with tool identity, actual randomized order, widths at three heights, depth, measurement availability times and remounts. Seek per-channel dimensions and timing for [Attanasio](https://doi.org/10.3390/mi8070221) including the last holder angle. For [Alhadeff et al.](https://doi.org/10.17632/w2k4358g62.1) seek the mapping from the two conflicting cut-count columns to acquisition time, the paired microscopy records and the results after measurement-related removal and remounting.
+- **Feedback across parts.** Seek time-stamped wheel readings, applied offsets, independent diameter checks and comparable no-update series for the five successive shafts in [Hansen and Fritz](https://doi.org/10.5281/zenodo.23110552).
 
 ## For any technical data package
 

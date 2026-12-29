@@ -20,9 +20,10 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [14 · Ranking computations](frumentarii/14_ranking.md) | [9 objects](manifests/14_ranking.tsv) | Distinguishing an accurate forecast from a useful ordering when only a few alternatives can be examined |
 | [15 · Retaining one fact](frumentarii/15_rule_limits.md) | In-project calculations | Why the radius matters on these goals, and what breaks the hand rule when the prior or starting surface changes |
 | [16 · Experience across trials](frumentarii/16_experience.md) | [16 objects](manifests/16_experience.tsv) | LeMémoire, what survives an episode reset, and asking a question about an old observation in light of a new goal |
+| [17 · Changes in contact](frumentarii/17_contact.md) | [9 objects](manifests/17_contact.tsv) | What a remount changes, when a measured reference beats recent history and why 24 folders provide just four distinct wear traces |
 | [18 · Two pieces](frumentarii/18_two_pieces.md) | In-project calculations | How changing the next tolerance can reverse the best action now, even on identical current stock |
 
-The ledgers contain **549 distinct originals** totaling 51,751,073,918 bytes before extraction. They include 267 paper records, 112 source snapshots, 101 data files, 33 technical package files and 36 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
+The ledgers contain **558 distinct originals** totaling 51,780,735,348 bytes before extraction. They include 274 paper records, 112 source snapshots, 103 data files, 33 technical package files and 36 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 
 ## Small entry points
 
