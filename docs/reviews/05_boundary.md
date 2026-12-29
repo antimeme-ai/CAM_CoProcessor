@@ -1,0 +1,7 @@
+# Plan review 05 · Which information crossed into scoring?
+
+A Python function that accepts the entire trial record and promises to ignore the label can accidentally fit a feature derived from a second action. Restrict its inference signature to numerical x and u arrays and a fitted student. The test scorer must also be able to run on the offer file alone in a process with no audit available. Check that the arrays and offered order used for scoring exactly match the audit before using the latter to evaluate rankings. A generated trajectory with a duplicate request code must be rejected even if the two feature rows are identical.
+
+Comparing two rounded scores at a half step can still disagree after two different matrix implementations. Test both signs and the adjacent binary64 numbers. Record any difference in shortlist or winning action as a failed interoperability check. A consistent tie on test data is evidence on this catalogue only.
+
+The active scorer should run without the training branch. A useful integration test is a model whose chosen two first requests have fewer possible continuations than the whole root. Check the exact counts of branches and final requests searched against the sum for just those two. The exhaustive evaluation of all training candidates supplies an oracle for those counts. The restricted pass must never invoke that evaluation even to find the better of the two, and must verify only its winner. Treat the full audit, restricted use of the model and end-to-end exhaustive timing as three distinct workloads.
