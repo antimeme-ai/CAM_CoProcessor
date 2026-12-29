@@ -6,7 +6,6 @@ from numpy.testing import assert_allclose, assert_array_equal
 from scripts.pockets.context import batch, context, draw, patch_indices
 from scripts.pockets.data import Exposure, Key, Scale, Specimen
 
-
 SCALE = Scale(Exposure.FULL, np.zeros(8), np.ones(8), 3., 2.)
 
 
@@ -67,7 +66,7 @@ class Prefix(TestCase):
         for i, q in enumerate(samples.query):
             k = samples.count[i]
             prefix = samples.paid[i, :k]
-            self.assertEqual(len(set([q,*prefix])), k+1)
+            self.assertEqual(len({q,*prefix}), k+1)
             assert_array_equal(rows.x[i], self.tab.x[q])
             vals = self.piece.y[prefix]
             assert_array_equal(rows.context[i], context(self.tab, prefix, vals, SCALE)[q])

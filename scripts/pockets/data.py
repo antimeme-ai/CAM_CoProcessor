@@ -6,9 +6,9 @@ signed deviation is the one purchased observation, converted from mm to µm.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from enum import IntEnum
-import re
 from typing import NamedTuple
 from zipfile import ZipFile
 
@@ -46,6 +46,12 @@ _SIZE = {
     for i in range(1, 10 if (f, c) == (1, 0) else 4)
     for s in ((0, 1) if f == 1 else (0,))
 }
+
+
+def random_catalogues(family):
+    """Expected numeric identity and site count for each primary file."""
+    return tuple((key, _SIZE[key]) for key in sorted(_SIZE)
+                 if key.family == family and not key.systematic)
 
 
 def read_file(key: Key, payload: bytes) -> Specimen:

@@ -1,14 +1,20 @@
 """Analytic and exhaustive checks of the conventional inspection comparators."""
 
-from itertools import combinations
 import math
 import unittest
+from itertools import combinations
 from unittest.mock import patch
 
 import numpy as np
 from numpy.testing import assert_allclose, assert_array_equal
 
-from scripts.pockets.baselines import ResidualModel, coverage, fit, improvement, uniform_miss
+from scripts.pockets.baselines import (
+    ResidualModel,
+    coverage,
+    fit,
+    improvement,
+    uniform_miss,
+)
 
 
 class UniformTests(unittest.TestCase):
@@ -54,6 +60,16 @@ class CoverageTests(unittest.TestCase):
         assert_allclose(coverage(xyz, d, []), [-52 / 9, -25 / 9, -73 / 9])
         assert_allclose(coverage(xyz + 20, d, [1]), [3, 0, 4])
         assert_allclose(coverage(xyz, d, [2, 1]), [3, 0, 0])
+
+    def test_opening_keeps_centroid_ties_in_a_translated_symmetric_catalogue(self):
+        # The two center points have equal squared distance to the centroid.
+        for radius in (0, 4, 50):
+            xyz = np.array([[x, 0., z] for x in (.1, .2) for z in range(-radius, radius + 1)])
+            d = np.linalg.norm(xyz[:, None] - xyz[None], axis=-1)
+            scores = coverage(xyz, d, [])
+            with self.subTest(n=len(xyz)):
+                self.assertEqual(scores.argmax(), radius)
+                self.assertEqual(scores[radius], scores[radius + len(xyz) // 2])
 
     def test_rounded_sites_stay_distinct_even_if_every_score_ties(self):
         xyz, d = np.ones((3, 3)), np.zeros((3, 3))

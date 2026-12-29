@@ -4,8 +4,8 @@ Distances are physical millimetres. Labels and predictions are signed micrometre
 Only uniform_miss, an evaluator calculation, receives the whole test label array.
 """
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -34,7 +34,12 @@ def coverage(xyz, distances, paid) -> np.ndarray:
     xyz = _array(xyz, 2)
     d, ids = _geometry(len(xyz), distances, paid)
     if not ids.size:
-        return -np.square(xyz - xyz.mean(axis=0)).sum(axis=1)
+        # Keep the centroid in a local frame. Opposite endpoints then cancel
+        # exactly even when their midpoint is inexact in global coordinates.
+        local = xyz - xyz.min(axis=0)
+        local -= local.max(axis=0) / 2
+        centroid = np.array([math.fsum(axis) / len(xyz) for axis in local.T])
+        return -np.square(local - centroid).sum(axis=1)
     return d[:, ids].min(axis=1)
 
 

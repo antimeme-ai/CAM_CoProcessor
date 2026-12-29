@@ -7,9 +7,14 @@ import numpy as np
 from numpy.testing import assert_allclose, assert_array_equal
 
 from scripts.pockets.data import (
-    Exposure, Key, Specimen, fit_scale, from_archive, read_file, training_rows,
+    Exposure,
+    Key,
+    Specimen,
+    fit_scale,
+    from_archive,
+    read_file,
+    training_rows,
 )
-
 
 HEADER = (b"MeasuredDeviation;WidthOfCut;DepthOfCut;HeightAtTool;"
           b"MaterialRemovalRate;Feedrate;X;Y;Z")
