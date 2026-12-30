@@ -14,6 +14,8 @@ In the first run the tool buys west on every piece. Piece 0 shows 3 and the othe
 
 In the second run it sees **3, 2, 1** instead. This order does not trigger a fourth question. The tool treats piece 0, even though its actual C mark had already been sufficient. Its earned evidence left other possibilities. Net is 106.5. On a piece needing treatment either way, the extra question would lose 6.5. To see it, change 22 to 20 in both commands. The [reason for buying after just one order](../papers/frumentarii/54_four_triggers.md) is to learn a relationship while keeping down the cost.
 
+Try [the actual fitted tool](CAMPAIGN_CONTROLLER.md) to let a model price its next question on a new set of pieces.
+
 ### What the trace shows
 
 - The operation and response are followed by its purpose, the number of profiles still possible on that piece and whether the tool can now certify it. The column of possible profiles comes from the independently advanced observer. Knowing a simulated distribution does not permit ruling out any physically possible reply.

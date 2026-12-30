@@ -1,0 +1,9 @@
+# 102 · One paid log per controller
+
+I reviewed the [packages](../../scripts/campaign/portable.py), [sample](../../scripts/campaign/sample.py) and [offers](../../scripts/campaign/offers.py) against [0164](../../journal/0164_campaign_portable.md) on development and hand examples.
+
+**Check the common acquisition.** I swapped campaigns 1 and 6, counting from zero, in trial package 224 alone and regenerated its local index entries. Every west reading still agreed with package 101. Three paid north readings now disagreed. The estimator reproduced its forecast from grouped counts and the initial library reader accepted all 30 methods. Reversing the campaigns in just package 301 also passed despite 1,262 west discrepancies. Verify common ordered west and every purchased north across files when assembling the library. Keep individual selective fits usable independently. An external package or index fingerprint is needed to distinguish a coherent replacement from the published sample.
+
+**Numerical check.** I enumerated single and pair assignments, integrated the prior, reconstructed the rank-seven cells and evaluated the four networks and mixture masses from the delivered parameters. Across 14 fits, maximum raw disagreement was below 1.1 × 10⁻¹⁵. Independent ordered transport, conditioning and a three-equation solve for the signed branches agreed on prices within 2 × 10⁻¹⁴.
+
+Across 60 price surfaces I checked 7,140 fresh decisions, 9,840 proposed orders, 53,760 final-pair edits and 9,000 earlier child continuations. Every selected code agreed. Maximum total discrepancy was below 5 × 10⁻¹⁴. The [near-threshold example](101_campaign_lab_models.md) correctly rejects the alternate mask change. Both sides of the threshold printed as +0.000000000 in the initial command output. Significant digits make this decision legible.
