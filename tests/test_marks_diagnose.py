@@ -65,6 +65,30 @@ class Test(unittest.TestCase):
             with np.load(out / "decisions.npz", allow_pickle=False) as stored:
                 same(stored["arr_1"], [[11, 0], [11, 9], [11, 10], [12, 0]])
 
+    def test_exchange_identity_and_class(self):
+        from scripts.marks.diagnose import Output, _record
+        from scripts.marks.intervene import Mode, Variant
+
+        s = self.s
+        t = s.truth.t
+        u = np.full_like(s.truth.u, 16)
+        free = intervene.decide(s.q, t, u, s.truth)
+        fixed = np.broadcast_to(np.arange(112), t.shape[:-1])
+        rotate = (fixed + 16) % 112
+        wrong = t.copy()
+        wrong[0, 0, 0, 0] = 1
+        for variant in (
+            Variant(Mode.EQUAL, t, u, rotate),
+            Variant(Mode.ROTATE, t, u, fixed),
+            Variant(Mode.EQUAL, t, u, fixed),
+            Variant(Mode.ROTATE, t, u),
+            Variant(Mode.REPAIR, t, u, rotate),
+            Variant(Mode.ROTATE, wrong, u, rotate),
+        ):
+            with self.assertRaises(ValueError):
+                _record(Output(111), s, variant, free, free)
+        _record(Output(111), s, Variant(Mode.ROTATE, t, u, rotate), free, free)
+
     def test_payment_for_an_unselected_message(self):
         from types import SimpleNamespace
 
@@ -155,6 +179,12 @@ class Test(unittest.TestCase):
             )
             same(np.unique(x["mode"]), [6, 7])
             self.assertEqual(len(x), 12)
+            y = np.genfromtxt(
+                out / "donors.tsv", names=True, dtype=None, encoding="ascii"
+            )
+            self.assertEqual(len(y), 216)
+            same(np.unique(y["mode"]), [6, 7])
+            self.assertEqual(y["n"][(y["mode"] == 7) & (y["different"] == 1)].sum(), 0)
             with np.load(out / "decisions.npz", allow_pickle=False) as stored:
                 same(stored["arr_1"][:, 1], np.arange(9))
                 same(stored["arr_2"][0], a.codes)

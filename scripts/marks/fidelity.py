@@ -295,3 +295,77 @@ def swap(donor, truth_t, truth_u, t, u, changed_u, w):
             np.stack(masks).reshape(6, -1).astype(np.int64) @ fields.reshape(-1, 9),
         )
     )
+
+
+DONORS = "live kind different original exchanged n changed"
+
+
+def donors(donor, t, u, proposal, w, audit):
+    """Match both forecasts to both targets for the same final command.
+
+    The first axis distinguishes the full virtual grid and histories live for
+    the recipient. The second partitions distinct, equal zero and equal positive
+    first marks. The final two assign each prediction to the recipient (0),
+    only the donor (1) or neither (2), even when both targets are the same.
+    """
+    n = len(t)
+    require(
+        n > 0 and donor.shape == (n, 8, 112) and donor.dtype.kind in "iu", "donor shape"
+    )
+    same(
+        np.sort(donor, axis=-1),
+        np.broadcast_to(np.arange(112), donor.shape),
+        "donor permutation",
+    )
+    require(
+        t.shape == (*donor.shape, 17) and t.dtype == np.uint8 and t.max() <= 16,
+        "first marks",
+    )
+    _depths(u, n)
+    _depths(proposal, n)
+    _aligned((w.reachable,), u.shape[:-1])
+    require(audit.shape == (6, 10), "exchange totals")
+    h, k, f = np.where(donor != np.arange(112))
+    g = donor[h, k, f]
+    recipient = h, k, f
+    other = h, k, g
+    old = t[h, k, f, 3 + f // 16]
+    same(old, t[h, k, g, 3 + g // 16], "changed reading")
+    equal = (t[recipient] == t[other]).all(axis=-1)
+    require((equal | (old > 0)).all(), "different zero mark")
+    kind = equal.astype(np.int8) * (1 + (old > 0))
+    left, right = u[recipient], u[other]
+    different = (left != right).any(axis=-1)
+    require(not different[equal].any(), "different targets at identical marks")
+
+    def assign(y):
+        return np.where(
+            (y == left).all(axis=-1), 0, np.where((y == right).all(axis=-1), 1, 2)
+        )
+
+    p, q = proposal[recipient], proposal[other]
+    changed = (p != q).any(axis=-1)
+    bins = ((kind[:, None] * 2 + different) * 3 + assign(p)) * 3 + assign(q)
+    results = np.empty((2, 3, 2, 3, 3, 2), np.int64)
+    for live, weight in enumerate(
+        [np.ones_like(changed, dtype=np.int64), w.reachable[recipient]]
+    ):
+        for j, cost in enumerate((weight, weight * changed)):
+            # An integer accumulator for every contribution.
+            value = np.zeros(54, np.int64)
+            np.add.at(value, bins.ravel(), cost.ravel())
+            results[live, :, :, :, :, j] = value.reshape(3, 2, 3, 3)
+        counts = results[live, :, :, :, :, 0]
+        errors = counts[:, :, :, 1:].sum(axis=(1, 2, 3))
+        original = counts[:, :, 1:, :].sum(axis=(1, 2, 3))
+        moves = results[live, :, :, :, :, 1].sum(axis=(1, 2, 3))
+        cases = counts.sum(axis=(1, 2, 3))
+        expect = audit[1:4, 6 if live else 1] * (1 if live else 112)
+        same(cases, expect, "different eligible histories")
+        same(
+            np.column_stack([moves, original, errors]),
+            audit[1:4, 7:10] if live else audit[1:4, 3:6],
+            "different exchange counts",
+        )
+    labels = np.indices(results.shape[:-1]).reshape(5, -1).T
+    return np.column_stack([labels, results.reshape(-1, 2)])

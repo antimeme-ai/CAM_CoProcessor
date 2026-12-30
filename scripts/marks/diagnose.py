@@ -87,6 +87,7 @@ class Output:
     last: list = field(default_factory=list)
     prior: list = field(default_factory=list)
     swaps: list = field(default_factory=list)
+    donors: list = field(default_factory=list)
     permission: list = field(default_factory=list)
     decisions: list = field(default_factory=list)
     partial: list = field(default_factory=list)
@@ -137,7 +138,30 @@ def _summaries(study, decision, base):
             yield balanced, group, int(w[where].sum()), *weighted[where].sum(axis=0)
 
 
+def _verify_exchange(v, t, base):
+    """Check donor identities independently of the model, even on constant predictions."""
+    if v.mode not in (Mode.ROTATE, Mode.EQUAL):
+        require(v.donor is None, "unexpected memory assignment")
+        return
+    same(v.t, base.t, "changed first marks during exchange")
+    require(v.donor is not None and v.donor.dtype.kind in "iu", "missing assignment")
+    if v.mode == Mode.ROTATE:
+        target = np.broadcast_to(np.roll(np.arange(112), -16), t.shape[:-1])
+    else:
+        target = np.empty(t.shape[:-1], dtype=np.int64)
+        for i, k in np.ndindex(t.shape[:2]):
+            by_mark = {}
+            for f, mark in enumerate(t[i, k]):
+                by_mark.setdefault((f // 16, *mark), []).append(f)
+            for cuts in by_mark.values():
+                target[i, k, cuts] = cuts[1:] + cuts[:1]
+    same(v.donor, target, "wrong donor")
+    index = (np.arange(len(t))[:, None, None], np.arange(8)[:, None], target)
+    same(base.u[index], v.u, "exchanged continuation")
+
+
 def _record(result, s, v, current, base):
+    _verify_exchange(v, s.truth.t, base)
     q = s.q
     result.changes.extend((v.mode, *row) for row in _summaries(s, current, base))
     result.first.extend(
@@ -159,6 +183,8 @@ def _record(result, s, v, current, base):
                 "equal-mark permutation changed raw errors",
             )
         result.swaps.extend((v.mode, *row) for row in z)
+        counts = fidelity.donors(v.donor, s.truth.t, s.truth.u, base.u, s.exposure, z)
+        result.donors.extend((v.mode, *row) for row in counts)
     result.decisions.append((v.mode, current.codes, current.plans.count))
 
 
@@ -238,6 +264,7 @@ def write(out, results, s):
         ("first", "mode " + fidelity.FIRST),
         ("last", "mode " + fidelity.LAST),
         ("swaps", "mode " + fidelity.SWAP),
+        ("donors", "mode " + fidelity.DONORS),
         ("prior", "mode " + intervene.SUPPORT),
         ("permission", "step access " + " ".join(consequences.FIELDS)),
         (
