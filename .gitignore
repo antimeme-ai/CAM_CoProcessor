@@ -54,3 +54,6 @@ __pycache__/
 
 # Selected first commands, independent of B and the body under test
 !/docs/results/advance/commands.bin
+
+# Numerical tie selections for the single-answer evaluation
+!/docs/results/answer/commands.bin

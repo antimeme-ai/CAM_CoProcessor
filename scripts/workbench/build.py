@@ -12,7 +12,20 @@ OUT = ROOT / "docs/results/advance/lab.html"
 PLATFORM = "wasm32-wasip1"
 
 
-def compile_wasm():
+def physical_source():
+    commands = (OUT.parent / "commands.bin").read_bytes()
+    if len(commands) != 672 * 70:
+        raise ValueError("first command table")
+    return (
+        (HERE / "physical.js")
+        .read_text()
+        .replace("@FIRST@", base64.b64encode(commands).decode("ascii"))
+    )
+
+
+def compile_wasm(binary="cam-advance"):
+    if binary not in ("cam-advance", "cam-marks"):
+        raise ValueError("unknown WASI binary")
     target = ROOT / "target/web"
     sysroot = subprocess.check_output(
         ["rustc", "--print", "sysroot"], text=True, cwd=ROOT
@@ -36,17 +49,17 @@ def compile_wasm():
             "--target",
             PLATFORM,
             "--bin",
-            "cam-advance",
+            binary,
         ],
         cwd=ROOT,
         env=env,
         check=True,
     )
-    data = (target / PLATFORM / "release/cam-advance.wasm").read_bytes()
+    data = (target / PLATFORM / f"release/{binary}.wasm").read_bytes()
     if any(os.fsencode(s) in data for s in (ROOT, sysroot, Path.home())):
         raise ValueError("remap local paths before packaging")
     for name in ("311.bin", "geometry.bin"):
-        if data.count((OUT.parent / name).read_bytes()) != 1:
+        if data.count((OUT.parent / name).read_bytes()) != int(binary == "cam-advance"):
             raise ValueError("embedded forecast resource mismatch")
     return data
 
@@ -59,7 +72,10 @@ def package(wasm):
         ("BINARY", base64.b64encode(wasm).decode("ascii")),
         (
             "PROGRAM",
-            "\n".join((HERE / f"{s}.js").read_text() for s in ("data", "grid", "app")),
+            physical_source()
+            + "\n".join(
+                (HERE / f"{s}.js").read_text() for s in ("data", "grid", "app")
+            ),
         ),
     ]:
         key = f"@{token}@"
