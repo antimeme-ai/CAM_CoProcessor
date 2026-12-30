@@ -6,6 +6,8 @@ The experiment prices access to results already recorded by the machine and a se
 
 Use [Sanders et al.](https://zenodo.org/records/15045981), v1, CC BY-SA 4.0, objects 2307 and 2312. Keep the originals and all coordinates, individual readings, fitted coefficients, reference arrays and private replay records outside Git. Only filenames, pilot values and the published method were used to design the test. The pilot and additional inspections are detailed in Study 37. Perform all steps from local verified archives in Python with NumPy and PyArrow. No clock services or model downloads.
 
+[Read the result](results/drift.md) or [inspect the published tables](results/drift/README.md).
+
 ## 1 · Schedule
 
 1. Read the central directories only. Parse the static tracker and dated plate paths of Study 37 into signed integer nanoseconds in their recorded calendars. No time zone conversion. Reject a duplicate or malformed member and a different inventory. Give tracker starts, plate scans, runs and pairs separate numeric identities, each one-based in chronological order. Within each tracker month split on a gap strictly above 10,800 seconds by filename. Start pairing at the first stem within the run. A singleton still has a trigger and an audit row. Require 198, 12, 67, 61 candidate pairs from fit, development, July and August. Record the longest test run by **scheduled pairs**, breaking ties by earlier run.

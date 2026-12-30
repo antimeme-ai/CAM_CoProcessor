@@ -4,6 +4,8 @@ A machine takes a reading with a separate laser tracker. It measures a distance 
 
 **Test the incremental value of the probe against time, the old reading, the time of the proposed measurement and the fact of its availability.** A schedule change can imitate a successful detection of drift. The [pilot](../papers/frumentarii/37_witness_age.md) shows a particularly close example. All choices of features, fee, timing rule and axes were made with that pilot available. The comparison period has a different lag.
 
+[Read the result](results/drift.md) or [inspect the published tables](results/drift/README.md).
+
 ## The physical question and its limits
 
 Use only the two archives [2307 and 2312](../papers/manifests/02_geometry.tsv) of [Sanders et al.](https://zenodo.org/records/15045981). Keep the recorded order, operating states and measurement motions. Prices concern access to numerical results in a replay. All scans in the archive happened. Declining a scan in replay does not remove its motion, heat or effect on later measurements. A conditional decision can be assessed because the same two readings settle the loss of either choice. The consequences of physically omitting, rescheduling or changing a pass are unknown.

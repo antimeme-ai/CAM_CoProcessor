@@ -4,6 +4,8 @@
 
 Can a machine decide whether to reuse an old laser measurement? A new touch-probe scan might be worth seeing before it chooses. We charge for opening the numerical result, including on failure. All the archived scans happened. The experiment keeps their motion and timing fixed.
 
+[Read the result](results/drift.md) or [inspect the published tables](results/drift/README.md).
+
 ## Inputs and software
 
 Start at the repository root. The programs use two ZIPs of [Sanders, Bodenbenner, Wolfschläger and Schmitt, v1, 2025](https://zenodo.org/records/15045981), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [records 2307 and 2312](../papers/manifests/02_geometry.tsv) for the exact versions. The commands below fetch 3,731,098,104 bytes when missing. They inspect individual Parquet members in place. A later replay works offline. Allow for reading the entire ZIPs to verify them on each opening.
