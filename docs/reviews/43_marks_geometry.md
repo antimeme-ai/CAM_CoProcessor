@@ -22,3 +22,5 @@ At each required site test whether some menu footprint covers it with cap at lea
 ## Match the controls
 
 A positive T identifies the first path by its containment bits. At fixed body, equal positive marks from different requests therefore require a repeated depth on the same path. Body 7 permits requests 3 and 4. Bodies 1, 2, 5 and 6 have no such positive pairs. Count zero-mark swaps separately. For endpoint and minimum ablations, intervene directly on the calculated reading or old minimum. Removing one input column can leave an identical endpoint in another slot. Handle unmeasured minima in decoded records as in the [learning review](43_marks_learning.md).
+
+**Accepted after revision.** The updated design distinguishes input reuse and omitted options, includes the lookup and common-code bound, limits symmetry to grouping, handles unmeasured minima explicitly and counts eligible exchanges separately.
