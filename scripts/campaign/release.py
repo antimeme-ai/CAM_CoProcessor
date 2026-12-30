@@ -205,6 +205,13 @@ def block(job, inputs, root, verify=False):
     )
 
 
+def ledger_text(header, totals, stamps):
+    ledger = "panel\tbudget\tblock\tfits\tfailures\tpolicies\tchanged\tactive\tsha256\n"
+    for h, t, d in zip(header, totals, stamps, strict=True):
+        ledger += "\t".join(str(v) for v in [*h, *t, d.tobytes().hex()]) + "\n"
+    return ledger
+
+
 def run(inputs, root, panel, workers, verify):
     jobs = records.jobs(panel)
     if workers < 1:
@@ -226,9 +233,7 @@ def run(inputs, root, panel, workers, verify):
     )
     stamps = np.stack([x.digest for x in result])
     fields = header, totals, stamps
-    ledger = "panel\tbudget\tblock\tfits\tfailures\tpolicies\tchanged\tactive\tsha256\n"
-    for h, t, d in zip(header, totals, stamps, strict=True):
-        ledger += "\t".join(str(v) for v in [*h, *t, d.tobytes().hex()]) + "\n"
+    ledger = ledger_text(*fields)
     if verify:
         for x, y in zip(fields, records.read(root / "0.npz", 3), strict=True):
             records.same(x, y)

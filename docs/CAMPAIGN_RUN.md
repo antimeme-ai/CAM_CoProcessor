@@ -169,3 +169,26 @@ python -m scripts.campaign.release "$p/rehearsal" "$p/offers" --panel 0 --worker
 The [development ledger](results/campaign/development-release.tsv) covers 14,616 fits and 58,176 policies. Each block digest binds the task addresses, exact receipt arrays and donor permutations, observed assignment banks and spectra, fitted parameters, numerical forecasts, statuses, fees, methods, actual decisions and reload differences. Timing, archive packaging and human-readable names are outside the digest. The numerical release on this build was `ff904b7ccd4a57030ebafdee0f770cf00603cea01e56c2128446ea75ed0d8a78`. The [independent checks](reviews/93_campaign_estimators.md) include a case where the same mixture likelihood can yield two different policies.
 
 Verification includes recomputing the CPU estimates on the retained paid inputs. Tolerance for a numerical estimate never excuses a different decision. The final EM comparison renormalizes each candidate and uses the platform's `np.longdouble` accumulator for its nearly tied objectives. On the tested host this has 63 explicit fraction bits. Other platforms may use double precision for that type. Small arithmetic differences can also change the order or signs of nearly degenerate singular vectors. A different training run can give another digest. Do not copy one run's forecasts into another's reports.
+
+## Score a sealed release
+
+Start a fresh process. Only this stage and acquisition need the native executable. Fitting and compilation consume paid records. The expected digest is the `numerical release` line returned when those records, predictions and prices were sealed. Save it before opening the evaluation data. The example below uses the development release from this build. Substitute the corresponding digest for your run.
+
+```sh
+p=outputs/campaign
+digest=ff904b7ccd4a57030ebafdee0f770cf00603cea01e56c2128446ea75ed0d8a78
+python -m scripts.campaign.evaluate "$p/development" "$p/rehearsal" "$p/offers" "$p/bills" --panel 0 --workers 6 --expected "$digest"
+python -m scripts.campaign.evaluate "$p/development" "$p/rehearsal" "$p/offers" "$p/bills" --panel 0 --workers 4 --expected "$digest" --verify
+```
+
+To score the small example, use the four paths `"$p/trial/work" "$p/trial/fits" "$p/trial/issued" "$p/trial/bills"`, panel 2 and its own digest. The example run here had release `9592a68335719f8f6f54cc2eb3ef85c39ac3a3f273be4cc41c85f95315354279` and evaluated to `0e1cd5cadc29ab446fadda89bb1676550bf70bdfc9a73c19125e2ea438ea1761`.
+
+1. Match the private account, original paid files and stored receipts to new executions under the [six acquisition rules](reviews/96_campaign_envelope.md). Verify the release including addresses and regenerate the price decisions from the retained forecasts. This scoring step does no fitting.
+2. Insert the unfitted schedules and informed comparators. Execute each policy on every response case. Reuse an identical table across starts or methods of the same task only after checking all 285 entries for validity. Compare the 119 callable entries to decide equality. Audit the purchased readings and order, declaration, payment, physical result and corrected removal. Check the bill against a [second calculation](reviews/94_campaign_account.md) using the probability of reaching each paid history.
+3. Reweight actual outcomes for the original task and for a fresh population draw per piece. Treat every failed fit as direct treatment. Compare the final two decisions again on [common histories](reviews/95_campaign_common.md) of mass .9728 per start. Forecast quality uses the [same task and fee](reviews/97_campaign_diagnostics.md). Retain initial and alternate prices in separate columns, using the same parameters.
+
+The four- and six-worker development runs gave identical numerical scores. The evaluated checksum includes floating-point diagnostics. On the tested build it was `5a4703de65aa11730e38d415827a04ebfffa0a1e122ce343a93d2c8cdd67b38b`. The test below checks 1,944 comparable settings against the separate [development sweep](results/campaign/development.tsv).
+
+```sh
+CAM_CAMPAIGN_SMALL="$p/trial" CAM_CAMPAIGN_DEV="$p" python -m unittest tests.test_campaign_sealed tests.test_campaign_scores tests.test_campaign_diagnostics tests.test_campaign_evaluate
+```
