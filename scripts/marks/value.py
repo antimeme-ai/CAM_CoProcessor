@@ -90,12 +90,17 @@ def rounded(fractions):
     return np.rint(np.clip(fractions, 0, 1) * 1024).astype(np.int64) * SIZE
 
 
+class NoSpread(ValueError):
+    """The score data contain no usable contrast."""
+
+
 def normalized(values, w):
     require(values.shape == (len(w), 7) and np.all(w > 0), "score dimensions")
     v = values.astype(np.float64) - values[:, :1].astype(np.float64)
     v -= v.mean(axis=1, keepdims=True)
     spread = np.sqrt(np.average((v * v).mean(axis=1), weights=w))
-    require(spread > 0 and np.isfinite(spread), "zero or invalid score RMS")
+    if not (spread > 0 and np.isfinite(spread)):
+        raise NoSpread("zero or invalid score RMS")
     return (v / spread).astype(np.float32)
 
 

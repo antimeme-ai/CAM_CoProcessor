@@ -1,0 +1,18 @@
+# 0104 · Use the same evidence for every numerical predictor
+
+## Subplan
+
+Combine [the numerical core](0103_marks_training.md) with the numerical material from [phase 4](0102_marks_values.md). Use one device per run. Keep one CPU thread for the canonical neural evaluation. Use integer declaration scores on the fitting A distribution for every tuning comparison. Record the chosen codes and validate all parameters by reloading them.
+
+1. At entry check the numerical contents of all three prepared inputs against the released fitting and tuning split. Verify array order independently of ZIP headers. Check that the encoder uses the exact same contact geometry as the fitting decisions. Require actual measured table labels, no imported simulator or physical trials.
+2. Fit one pair of encoders per seed. Compare JEPA, fixed Depth, Adaptive, Wide and six Direct methods under the three rates with the agreed batches. Record fitting losses, actual steps and times, tuning codes, weighted scores and any numerical failures. Deploy the best fixed code on numerical failure. No comparison work enters this script. Assign deterministic numerical IDs to pair each step budget with its actual hypothesis.
+3. Select by total tuning declarations, all five starts, smallest rate on ties. Compare the median standalone cost across those starts for JEPA and each timed rival. Include acquisition loading, geometry, target generation and encoder learning as used by that method. Use the same CPU preparation costs for every rate. Retune the three rivals at the matched lengths and publish the decision to replay them with exact step counts. Report the observed time ratios. Include total tuning cost separately.
+4. Save the selected weights, identifiers, fitted fallback, tuning records and numerical conventions in a deployment directory containing no score labels or target records. Test deliberate row swaps, paired score totals, ties, truncation and budget exhaustion, the active-code restriction, deployment reload, the same history on different devices and input isolation. Perform a short fitting-only rehearsal first. Resolve review before scaling.
+
+## Rehearsals and review
+
+The initial tests failed importing `scripts.marks.train`. The first implementation passed synthetic selection and the one-update rehearsal. I replayed all thirteen short GPU fits with all 4,744 fitting rows, all 1,452 tuning rows, 50 fitting transition matrices and 18 tuning matrices. Each model scored after a CPU reload. These short fits are excluded from the study.
+
+[Review 47](../docs/reviews/47_marks_training.md) found four failure cases. My new tests reproduced an escaped ValueError for constant scores, an unsupported source check on reused lengths, a request for 50,000,000 updates following a failed fit, and acceptance of a deployment table with no models. Treat absent score spread as a numerical failure, require the same Direct finalist when reusing an existing schedule, mark an affected timing comparison unmatched and check the whole deployment table for coverage and consistency. The seven schedule, material binding, failure and short fitting tests then passed. Independent integration checks agreed on all 43,372 source scores.
+
+Started one complete run on one accelerator with eight CPU search workers and single-threaded CPU neural decoding, using the public calibration and the registered array contents. Every rate starts from the same paired initial state and its own Adam state. The Direct finalist and timed updates are selected during this run. The two shorter rehearsals supplied no weights, changes to the grid or decisions about a winning arm.
