@@ -4,6 +4,14 @@
 
 Tell the tool what should be true of a piece of material. Give it a body that can sense and change that material. The tool has to discover what it can do, decide where to act or measure, and account for what it actually made. Milling gives this idea a hard test. A wrong cut can destroy the workpiece.
 
+## What did the last cut leave behind?
+
+A second cut stops at depth two. Its sensor lands on a point the first cut already took to three. If the tool imagines a reading of two, it will miss a chance to learn its own width. On [one pair of simulated jobs](papers/frumentarii/40_one_answer.md) that error cost both pieces.
+
+In [the comparison](docs/results/marks.md), an explicit calculation using paid calibration recovered 96.1% of the gain available from previewing unfamiliar contact relations through a seven-message channel. A wide depth predictor recovered 93.1%. The joint embedding model fell behind the best blind planner. [Study 38](papers/frumentarii/38_latent_marks.md) shows one reason the learning target can point away from the correct depth. [Study 39](papers/frumentarii/39_field_of_view.md) shows what the tool can miss if it looks only near the work.
+
+[Try the calibrated and learned predictors or refit a model on a GPU](docs/MARKS_RUN.md). The [model files](docs/results/marks/deploy), [paid simulated calibration](docs/results/marks/calibration) and [full comparison](docs/results/marks/README.md) are included.
+
 ## Run the tool on two fresh blanks
 
 [![Cut or calibrate? A learned forecast and an earned reading on the first piece](docs/results/advance/bench.png)](docs/WORKBENCH_RUN.md)
