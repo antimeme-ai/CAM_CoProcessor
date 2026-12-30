@@ -1,0 +1,11 @@
+# 86 · Paid groups and mixture fits
+
+I checked [the fits](../../scripts/campaign/mixtures.py) and [nine tests](../../tests/test_campaign_mixtures.py) against [§4](../CAMPAIGN_PLAN.md#4--strong-alternatives-that-work-with-missing-replies) using hand cases. Both issues below are closed.
+
+**Isolation.** Use 36 empty campaigns and seven each of the fourfold repetitions of digits 0, 1, 3 and 4 in [receipt order](../../scripts/campaign/layout.py). With eight components and address (0,0,5,1), adding an unrelated fit with 60 empties and one each in histogram columns 1–4 changed the selected start from 1 to 0. Dropping columns absent throughout a batch had shifted a tied score by about 7 × 10⁻¹⁵. The largest change in a sequence probability was .2283 and 99 of 285 policy bytes changed at price 6.5.
+
+**Grade pooling.** At address (0,0,1,1) move four of the seven all-1 groups to all-2, and four all-4 to all-5. The binary evidence is identical. The previous binary fit changed 89 policy bytes. Fixed column order, integer pooling before arithmetic and earliest start within 10⁻¹¹ now preserve the policy across 64 variations of the companion fit and three relabelings. No campaign in this witness observes both west types. The tie rule makes the chosen association reproducible. These observations cannot identify it.
+
+**Independent checks.** I multiplied probabilities within each paid group, normalized across components once and accumulated responsibilities per symbol. A purchased low counts. An unasked north integrates to one even under deterministic stopping. The completion test passed all six collection rules. The binary fit drops a constant factor of one half per exact high grade and uses .2 combined high pseudo-count. Triggered purchases can still depend on exact grade.
+
+On two hand histograms I checked four starts and 128 updates for one, two and eight components with both alphabets. Winners agreed, including a fourth-start win. Selected sequence masses differed by at most 2.8 × 10⁻¹⁶. Independent discrete quantiles yielded 900 distinct row pairs in 1,024 slots. Retaining duplicates and dropping empty groups, 64 explicit weight updates with 16 uniform pseudo-campaigns agreed on all 210 masses within 1.3 × 10⁻¹⁵.
