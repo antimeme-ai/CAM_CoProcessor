@@ -12,7 +12,7 @@ class Spectrum:
     s: np.ndarray
 
 
-def _normalized(raw):
+def _normalized(raw, normalized=False):
     a = np.ascontiguousarray(raw, dtype=np.float64)
     if (
         a.shape[1:] != (28, 21)
@@ -24,7 +24,14 @@ def _normalized(raw):
     total = a.sum((1, 2), keepdims=True)
     if not np.isfinite(total).all():
         raise ValueError("exposure overflow")
-    p = a / np.where(total > 0, total, 1)
+    if normalized:
+        if np.max(np.abs(total - 1)) > 1.0e-13:
+            raise ValueError("the supplied bank is not normalized")
+        # A redundant reduction can change the sign convention in an
+        # almost symmetric basis used to initialize a fixed target.
+        p = a
+    else:
+        p = a / np.where(total > 0, total, 1)
     r, c = p.sum(2), p.sum(1)
     sr, sc = np.sqrt(r), np.sqrt(c)
     centered = (
@@ -117,9 +124,9 @@ class Aligned:
         return d - (self.s[:, :d] ** 2).sum(1)
 
 
-def fit(raw):
+def fit(raw, *, normalized=False):
     """Centered, whitened targets and unrestricted context predictions."""
-    p, r, c, m, q = _normalized(raw)
+    p, r, c, m, q = _normalized(raw, normalized)
     if np.any(r <= 0) or np.any(c <= 0):
         raise ValueError("need positive marginal exposures for a full code")
     _, s, right = np.linalg.svd(m, full_matrices=False)
