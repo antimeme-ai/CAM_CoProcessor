@@ -51,3 +51,6 @@ __pycache__/
 
 # Compact fitting descriptors and projection for the live geometry forecast
 !/docs/results/advance/geometry.bin
+
+# Selected first commands, independent of B and the body under test
+!/docs/results/advance/commands.bin

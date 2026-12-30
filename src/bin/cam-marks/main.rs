@@ -34,17 +34,24 @@ fn collect<const N: usize>(
     work: impl Fn(usize) -> [u8; N] + Sync,
 ) -> io::Result<()> {
     let mut result = vec![[0u8; N]; n];
-    let size = n.div_ceil(workers);
-    let work = &work;
-    std::thread::scope(|scope| {
-        for (block, output) in result.chunks_mut(size).enumerate() {
-            scope.spawn(move || {
-                for (i, dest) in output.iter_mut().enumerate() {
-                    *dest = work(block * size + i);
-                }
-            });
+    if workers == 1 {
+        // Also the path for the offline WASI worker, which has no threads.
+        for (i, dest) in result.iter_mut().enumerate() {
+            *dest = work(i);
         }
-    });
+    } else {
+        let size = n.div_ceil(workers);
+        let work = &work;
+        std::thread::scope(|scope| {
+            for (block, output) in result.chunks_mut(size).enumerate() {
+                scope.spawn(move || {
+                    for (i, dest) in output.iter_mut().enumerate() {
+                        *dest = work(block * size + i);
+                    }
+                });
+            }
+        });
+    }
     let mut out = io::stdout().lock();
     out.write_all(result.as_flattened())?;
     out.flush()

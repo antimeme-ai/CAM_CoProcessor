@@ -1,0 +1,15 @@
+# 61 · Can a paid history belong to the wrong question?
+
+**The native results agree with the recorded experiments.** I checked [phase 1](../ANSWER_PLAN.md) with existing release binaries, the Python [reader](../../scripts/workbench/protocol.py), the [trial tests](../../tests/test_answer_trials.py) and the WASI menu in Node. Browser adaptation remains separate.
+
+## A plausible substitution
+
+On A 3929, B 12052 the original reader accepted operation 5's 463-byte echo followed by the complete suffix from A 3932 on the same B. Price 1 gained a declaration, from 9 to 10. Changing just the first drawing's corner ceiling at offset 464 also passed, as did a bad request signature. **All three now fail.** The added reconstruction agrees with the archived bands of all 1,272 relevant old jobs, including lowered witnesses and uniform jobs. Both [earlier corruptions](60_answer_plan.md) now fail. I checked the ordered centerlines and each of 1,370 radius footprints against the [independent arrays](../../scripts/advance/shape.py).
+
+A separate boundary is **who selected the tree**. In the 54,750-byte response for 3929 and 12052, exchange the two slices [5129,9128) and [9129,13132), keeping their one-byte keys in place. These are complete, physically consistent histories. The reader accepts totals 12 and 9 for prices 1 and 2, reversing the truth. Swapping the first slice with [27757,31760) instead also passes and leaves the privileged comparator at 9 against 12. Check the comparator bound on receipt. For the other substitution, compare the seven five-command vectors against the known A menu in regression tests or bind them by A and code in the evaluator. Physical replay alone cannot certify price selection. The [native solver](../../src/bin/cam-advance/lab/trials.rs) checks the bound before emission.
+
+## Independent agreement and limits
+
+I joined (3921,249795), (3932,12052), (4112,20014), (4305,20310), (4496,144057), (4689,10945), (4880,20428) and (3929,10065) against the original Advance and Marks banks. I selected the seven active price rows independently on A, plus the comparator from [full counts](../results/marks/assessment/support.tsv). Every command vector, partition, A trial, B support count and each of 49 B trial rows per pair agreed. On 12052, model 411, member 5, cuts 35 then 82, all 17 reply depths in one batch gave identical 3,570-byte outputs in WASI and native runs with 1, 2, 7 and 256 requested workers.
+
+Operation 5 emits at most 63,414 bytes. Allow 463 echo bytes, 1,125 drawing bytes, 29 tree headers with up to four branches and 113 trials of up to two steps touching at most 33 sites each. Search time varies. B 20428 had the largest sum of admitted second requests over the 1,960 offered drawings, 13,876,344. Its pair above ran in about 0.77 s natively. A valid arbitrary drawing with every band [1,1] exceeded a two-second cutoff on A 3929. Keep the intended finite list and allow pending work to be superseded. These local timings give no browser latency guarantee.

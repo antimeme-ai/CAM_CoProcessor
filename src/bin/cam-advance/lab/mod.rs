@@ -6,7 +6,7 @@ mod trials;
 use crate::goals::{Fold, Grid, Task};
 use crate::live::valid;
 use crate::student::Student;
-use cam_coprocessor::Problem;
+use cam_coprocessor::{Band, Problem};
 use std::io::{self, Read, Write};
 
 const MAX: usize = 1176;
@@ -50,12 +50,35 @@ fn future(bytes: &[u8]) -> io::Result<Grid> {
     Ok(grid)
 }
 
+/// A label never selects a future job. Its original 225 bands are supplied in full.
+fn supplied(input: &[u8], count: usize) -> io::Result<Vec<u8>> {
+    if count != 1 || input.len() != 13 + 450 {
+        return Err(invalid());
+    }
+    let a = task(&input[7..9])?;
+    let id = u32::from_le_bytes(input[9..13].try_into().map_err(|_| invalid())?);
+    if a.fold != Fold::Compare || a.patches != 1 || id == 0 {
+        return Err(invalid());
+    }
+    let grid: Grid = std::array::from_fn(|i| Band {
+        lo: input[13 + 2 * i],
+        hi: input[14 + 2 * i],
+    });
+    let q = valid(Problem::new(25, 9, grid.to_vec()))?;
+    let student = Student::decode(MODEL)?;
+    let mut reply = input.to_vec();
+    reply[1] = b'R';
+    trials::solve(&mut reply, a, (id, &grid), &q, &student, &[])?;
+    Ok(reply)
+}
+
 fn answer(input: &[u8]) -> io::Result<Vec<u8>> {
     if input.len() < 7 || &input[..4] != b"CW01" {
         return Err(invalid());
     }
     let count = usize::from(short(&input[5..]));
     let (a, requests) = match input[4] {
+        5 => return supplied(input, count),
         1 | 3 if (1..=MAX).contains(&count) && input.len() == 7 + count * 6 => (None, &input[7..]),
         2 | 4 if count == 1 && input.len() == 15 => {
             let a = task(&input[7..9])?;
@@ -95,7 +118,15 @@ fn answer(input: &[u8]) -> io::Result<Vec<u8>> {
             }
         }
         if let Some(first) = a {
-            trials::solve(&mut bytes, first, task(item)?, &p, &student, &predictions)?;
+            let b = task(item)?;
+            trials::solve(
+                &mut bytes,
+                first,
+                (b.id, &b.grid()),
+                &p,
+                &student,
+                &predictions,
+            )?;
         }
     }
     Ok(bytes)

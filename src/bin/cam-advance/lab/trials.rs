@@ -1,6 +1,6 @@
 //! Commit each message's decision before computing the privileged comparator.
 use super::{hybrid::Estimate, invalid};
-use crate::goals::Task;
+use crate::goals::{Grid, Task};
 use crate::live::{alternatives, select, valid};
 use crate::physical::{Execution, MASKS, Piece, cold, full, replay};
 use crate::student::Student;
@@ -122,7 +122,7 @@ fn emit_trial(plan: &Plan, p: &Problem, h: Body, t: &Trial, out: &mut Vec<u8>) -
 pub(super) fn solve(
     out: &mut Vec<u8>,
     a: Task,
-    b: Task,
+    (label, original): (u32, &Grid),
     q: &Problem,
     student: &Student,
     forecasts: &[Estimate],
@@ -135,7 +135,7 @@ pub(super) fn solve(
         before.push(Tree::run(k as u8, &p, first, 255, select(&frontier, row))?);
     }
 
-    let second = Piece::Second.job(b.id);
+    let second = Piece::Second.job(label);
     let mut future = [Outcome::default(); 256];
     let mut after = Vec::new();
     for (i, mask) in MASKS.into_iter().enumerate() {
@@ -171,7 +171,7 @@ pub(super) fn solve(
     for job in [&p, q] {
         out.extend(job.bands().iter().flat_map(|band| [band.lo, band.hi]));
     }
-    out.extend(b.grid().iter().map(|band| band.hi));
+    out.extend(original.iter().map(|band| band.hi));
     for tree in before {
         tree.emit(&p, out)?
     }
