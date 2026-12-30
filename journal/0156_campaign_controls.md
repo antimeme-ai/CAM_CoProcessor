@@ -1,0 +1,13 @@
+# 0156 · Put the references through the same accounting
+
+## Plan
+
+Compile direct treatment, full collection and the productive schedule to 285 decision bytes. Recover the original high count of each type from paid receipts and pending pieces, then resolve the larger type first and use its low count. The productive schedule stops after a low other than on the stated four-of-one exceptions. With two earlier readings on four of a type treat an unordered high and low as the reachable HL at 6.5. At 7 stop on it. With three earlier readings buy if at most one was low. This also defines a continuation on a forced history outside the natural support of this policy. Form the three committed bits without observing a future result. Require identical action order, bills and physical outcomes to the ordered native log on every response case. Keep triple-specific schedules outside this compiler.
+
+For informed evaluation price the full optimum, immediate greedy, one-reply rule followed by a fixed set, blind-to-grade optimum, and an independent-population-per-piece optimum. Use exact integer comparisons for each. For merged high grades within each type double the denominator and each low weight, giving half the remaining mass to each high. This leaves the best policy for a yes-or-no high reply unchanged and supplies a price for all six-count histories. Check it is completely insensitive to exchanging 2s and 3s at fixed types. For a fresh slot on each piece use the simple average of all eight rows, at denominator 800. Compare using independent posterior recursion and actual native surveys, including the closed-form redraw optimum and the economic baselines. Only the evaluator may use these task-specific laws.
+
+## Results
+
+The first four control tests failed to load the module. All passed after implementation. [Review 92](../docs/reviews/92_campaign_controls.md) checked 79,800 state, control and fee combinations using exact rational probabilities and all 2,376 ordered qualifying histories per fee for the productive forced actions. A fifth regression covers its exact tie on a grade collapse. At point price 7 two orders both offer 4.66 and the high continuation breaks even. The issued codes are 6 under the binary grade rule, 30 under fresh populations and 14 with exact grades and the original shared population. The five tests and eleven preceding planner tests passed.
+
+The review also showed that the internally quoted value of a greedy choice can differ substantially from the value of its later execution. Use the actual native bills for all reported returns. Integrate the optimal tree values as a check only when they represent the actual downstream plans.
