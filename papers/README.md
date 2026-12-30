@@ -56,6 +56,8 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [50 · The fourth answer the tool might already be buying](frumentarii/50_fourth_answer.md) | [Paid histories](frumentarii/48_paid_prefixes.md) | A purchase after HHL identifies an action after HL. Two laws agree on every three-piece log. |
 | [51 · When can the tool read west first?](frumentarii/51_west_first.md) | [Physical reduction](frumentarii/47_four_jobs.md) | A sufficient condition for simplifying all four jobs, a failure case and a cheap planning rival. |
 | [52 · Which piston rod should the tool inspect next?](frumentarii/52_piston_rods.md) | [13 objects](manifests/52_piston_rods.tsv) | A real four-piece production cycle, uncertainty about timing, a limit to binary observations and a graded alternative. |
+| [53 · Which extra question buys the missing experience?](frumentarii/53_one_extra_point.md) | [Productive work](frumentarii/51_west_first.md) | Four exact triggers expose every needed moment, how two tasks can agree on ordinary records and what information costs. |
+| [54 · Why three triggers can miss an actual decision](frumentarii/54_four_triggers.md) | [The fourth purchase](frumentarii/53_one_extra_point.md) | Six pairs of eight equally weighted tables cover every inadequate three-trigger rule, even at a fixed price. |
 
 The ledgers contain **644 distinct originals** totaling 52,053,625,842 bytes before extraction. They include 332 paper records, 123 source snapshots, 117 data files, 33 technical package files and 39 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 

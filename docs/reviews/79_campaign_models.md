@@ -1,0 +1,39 @@
+# Campaign review · What would establish a role for learned pair prediction?
+
+The [reduced menu](../CAMPAIGN.md) and last-two objective are sound under [Study 51](../../papers/frumentarii/51_west_first.md). The latest draft fixes two important traps. The predictor receives h alone. Feeding it the remaining types while retaining them in the target gives two perfectly predictable nonconstant directions, even with independent pieces. A committed continuation bit also survives treatment. Replanning at that point would silently replace the method being tested.
+
+## Separate a better decision from a different planner
+
+1. **Test both orders, stop and the actual continuation against an exact law.** With a correct law, an updated single-answer tree and a joint table agree at every last-two state. Include [Study 50](../../papers/frumentarii/50_fourth_answer.md) after HL and HHL. On four high west readings the former decision reverses and the latter buys under both laws. The product-of-marginals control must commit its own response bits. If the second piece instead consults updated probabilities, information has been restored.
+2. **Specify what a complete pair policy uses earlier.** A pair prediction can supply a first-reply marginal at three or four pending highs and on an initial singleton. It never needs a pair prediction after three purchases. An incoherent estimate can make type 2 look attractive when paired with another 2 and unprofitable beside a 3. The law of its own response given h cannot depend on the companion. Use a single agreed marginal per type, independent of the pending counts. A predictor with an extra single-answer head needs an equally trained counterpart.
+3. **Condition consistently.** Expand 21 unordered cells to a symmetric six-by-six ordered law, halving only off-diagonals. Given high west, the four ordered type blocks each have true mass 1/4. The blocks sharing a first type have equal first marginals. Check normalization, those identities, repeated-type exchange and equality of first gains across companions. Declare any projection, shrinkage and fallback before fitting. Apply the same convention to competing probability decoders. Expose raw violations and the value changed by repair. A spuriously high last-two value can win an earlier branch even with the right last-two choice.
+
+For the shared comparison keep the earlier predictor identical, including fitted bytes and scales. Give every last-two method the right to propagate its own predicted value to earlier choices. Separately score the same priced plans on a common distribution of last-two histories fixed without seeing the contestants' returns. Distinguish improvements there from gains due to entering different histories. Use true probabilities only for scoring. Never feed an oracle continuation into a learned policy.
+
+## A compact explicit rival
+
+For each type i let uᵢ be its population mean gain and vᵢ its population probability of north 2 minus north 3. At a paid history use conditional means Aᵢ = E[uᵢ], Cᵢⱼ = E[uᵢuⱼ], Dᵢⱼ = E[vᵢuⱼ]. Two A, three symmetric C and four ordered D price all type pairs at point price p.
+
+    B₁ = ((12−p) Aⱼ − Cᵢⱼ)/12
+    B₂ = (Cᵢⱼ + p Aⱼ)/24 + Dᵢⱼ/2
+    B₃ = (Cᵢⱼ + p Aⱼ)/24 − Dᵢⱼ/2
+
+These are fixed linear targets on distinct paid pieces using the known high-type sampling probabilities. Check that the B's sum to Aⱼ. Include a signed control and a fixed code at the same width as the learned one. Retaining E[vᵢ] too gives both first-reply distributions. Then Bₛ(p′) = Bₛ(p) + (p−p′)P(nᵢ=s). For the whole tree the 55 signed moments need at most nine additional pure v monomials of degrees one to three plus the known constant to recover every required history mass. Separate repricing a retained forecast from returning to the training log.
+
+**Price test inside the balanced generator.** In both types take north-1 numerators (11,11,11,11,87,87,87,87) over 100. Type 3 has north-2 numerators (39,40,44,45,5,6,6,7). For type 2 compare (10,11,12,14,7,8,9,10) with (3,5,6,7,2,2,3,5). North 3 takes the remainder. At empty history every fixed-price plan on every pair has the same value in the two tasks. For type 2 first, B₂ at 6.5 is
+
+    (47 × 4.18 − 34 × 4.94)/800 = (21 × 4.18 − 12 × 4.94)/800 = .035625.
+
+At price 7 it becomes −.015 versus +.015. With two type-2 pieces the optimal gains are .419 and .404. This tests a local readout. It does not assert equality of the two training laws.
+
+## Watch what the objective actually rewards
+
+- There are 28 possible pair histories through two observations, 84 single histories through three. With m purchased highs a history of length d and unordered target pair have C(m,2) C(m−2,d) assignments using unordered history subsets. For m = 4 these counts are 6, 12, 6. Permuting the history doubles the last weight. Declare the weighting of lengths, campaigns and repeated assignments. Use identical weighted cells for the finite decomposition, neural alignment, categorical and signed controls. Full weighted losses can use the 28 × 21 table directly. Keep campaigns for uncertainty and splitting.
+- At population level the centered pair conditionals span at most seven directions for eight tables. On full acquisition with assignment weights depending only on length and multiplicity, the empty-history target distribution equals the overall column distribution. Its optimal mean centered code is zero. Compare a decoder using that intercept alone, and compare the learned and fixed targets with the same prediction network. Report effective rank, missing rows, rare or absent columns, whitening error and tied truncations. A larger empirical rank can be sampling noise. Price the representation loss separately from fitting error using [Study 49's finite optimum](../../papers/frumentarii/49_joint_targets.md#an-exact-control-for-joint-embedding-prediction).
+- Break cross-piece dependence under full acquisition by moving complete (w,n) pairs, preserving type counts and drawing distinct source campaigns within each recipient. Merely moving whole groups leaves dependence intact. Verify the independent-redraw oracle. A predictive signal from the future west counts, row order, grouping identifiers or a hidden family flag invalidates the comparison. A test-time mixture given eight components or the row generator uses structural prior information. Disclose it separately.
+
+## Paid evidence and a positive result
+
+On the selective log, a prescribed exact high sequence that hits a low has indicator zero. The unmeasured north result itself has no label. Estimate event rates among campaigns eligible by west counts before any north reply. A (3,1) orientation occurs on .1024 of campaigns and four of a specified type on .0256. Report qualifying campaigns, actual triggers, support gaps and uncertain signs. A grouped likelihood may extrapolate through a support gap. Empirical success there cannot establish identification. In particular [Study 50's HHL transfer](../../papers/frumentarii/50_fourth_answer.md#a-cheaper-way-to-learn-b) depends on symmetry between the eligible pieces.
+
+Compare acquisition and later net against the productive unfitted rule on the **same tasks**. The rule's value can exceed a fitted policy's. Report a nonpositive prospective advantage as no payback when acquisition loses money. Expose results separately for each generator, nested budget and price. Keep the task as the paired comparison unit, with campaign draws and optimization seeds nested inside. Exact deployment integration removes neither source of fitting variation. Withhold scores and population diagnostics until all methods and choices are fixed. Require a reproducible net advantage over the complete updating planner, the strongest explicit comparator and a matched learner without target alignment before crediting the embedding. A win over greedy alone is consistent with the elementary result in Study 51.
