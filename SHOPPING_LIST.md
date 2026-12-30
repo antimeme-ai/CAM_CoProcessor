@@ -50,3 +50,7 @@ The [VISReg reference](https://github.com/altoslabs/visreg/blob/f967dd522cfb03ec
 ## For any technical data package
 
 Preserve native editable models, assemblies, BOM, revisioned drawings and tolerances, material and initial stock, neutral exchange files, setups, tooling, fixtures, calibration, controller and post assumptions, inspection instructions and raw test evidence with the applicable terms. Document what is missing. A nominal model alone cannot identify a measured piece. No specific machine or machine program is needed to run the current experiments.
+
+## When is a verification result actually available?
+
+For [Study 37](papers/frumentarii/37_witness_age.md) seek the shared clock residuals, raw contact-to-center mapping, remount times, actual compensation status at each measurement, calibrated reference orientation, uncertainties and delivery latency of the archived prefix. [The deposited thesis](https://publications.rwth-aachen.de/record/1020748) is identified by DOI 10.18154/RWTH-2025-09212. Chapter 8 was readable in the [author's online text](https://www.researchgate.net/publication/400615684_Volumetric_Error_Model_for_Online_Machine_Tool_Compensation). The university PDF link returned an interactive challenge and the author's PDF endpoint returned HTTP 403. No thesis PDF is counted in the ledger. Both original measurement archives are present.

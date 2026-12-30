@@ -40,6 +40,7 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [34 · What will the next stroke find?](frumentarii/34_forecasting_marks.md) | [Primary references](manifests/29_which_questions.tsv) and proposed trial | Use a predicted mark twice, test novel relations and trace the decision cost of a single mistaken pass |
 | [35 · What makes a contact unfamiliar?](frumentarii/35_unseen_relations.md) | Input enumeration | Reserve three whole local patterns and test 250 unfamiliar combinations of two familiar rows |
 | [36 · A response from paid readings](frumentarii/36_calibration.md) | Simulated calibration | 3,288 sensor replies suffice to learn a two-contact response table. One extra assumption cuts this to 136 |
+| [37 · When does a measurement expire?](frumentarii/37_witness_age.md) | [2307 and 2312](manifests/02_geometry.tsv) | Independent instruments on the same body, a clock that beats a paid probe in a pilot and a timing leak of over 24 minutes |
 
 The ledgers contain **615 distinct originals** totaling 52,017,273,955 bytes before extraction. They include 319 paper records, 119 source snapshots, 107 data files, 33 technical package files and 37 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 
