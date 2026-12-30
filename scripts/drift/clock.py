@@ -257,6 +257,14 @@ class Access:
 def access(
     reader: Times, stems: tuple[int, ...], a: Event, b: Event, rule: Setting
 ) -> Access:
+    before = offer(reader, stems, a.now, rule)
+    after = offer(reader, stems, b.now, rule)
+    return pair_access(reader, a, b, before, after, rule)
+
+
+def pair_access(
+    reader: Times, a: Event, b: Event, before: Offer, after: Offer, rule: Setting
+) -> Access:
     if (
         not a.visit.pair
         or a.visit.pair != b.visit.pair
@@ -266,8 +274,6 @@ def access(
         or a.now >= b.now
     ):
         raise ValueError("events do not form a pair")
-    before = offer(reader, stems, a.now, rule)
-    after = offer(reader, stems, b.now, rule)
     stamps = reader.tracker_time(a.visit.index, 11)
     if not ordered(stamps, 11) or stamps[0] != a.now:
         return Access(before, after, False, False)

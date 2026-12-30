@@ -1,0 +1,13 @@
+# 0132 · What does the purchase rule get to see?
+
+## Subplan
+
+Construct the four [pre-purchase inputs](../docs/DRIFT_PLAN.md#3--pre-purchase-variables-and-predictors) and an explicit acquisition after the purchase choice. Keep the clock and the material numbers separate. All methods forecast from a numerical input with a prefix length fixed by the method. An event record includes the original identifiers for evaluation, but the predictor receives no index, month, actual date, future flag or diagnostic information.
+
+1. Exercise synthetic trigger and scan streams with a spy on every numerical read. Start with one observation on a delivered anchor and two timely plate results. Check feature positions with exact numbers. Make a future value, a late result and a bad site layout respectively. Each must preserve all decisions made without the missing information. No indication can be returned on a declined purchase, even after another method buys.
+2. Yield complete consecutive pairs online without consuming the next start. Use all triggers and retain a separate clock log including unpaired visits. At each second trigger check timing before requesting any first tracker coordinates. Offer and account for the original plate whenever declared by the service, even on a later forced verification. E requires a potential purchase under the timing rule and both anchors valid. Timing-only methods may see the offer and timing. They cannot see whether the registration accepted the plate.
+3. Fit inputs use only the four earlier months and lower coordinates. Use a separate typed operation that buys every eligible result for this training material, reporting the attempted and failed measurements. A second operation for chronological application will obtain the purchase bits from the trained estimators before any measurement. Keep outcome evaluation outside the application. Test these access boundaries on synthetic streams before using more of the recorded months.
+
+## Results
+
+The input tests originally failed to import the module. After implementing the four feature prefixes and the charged read, the [review](../docs/reviews/71_drift_inputs.md) exposed an incomplete audit of unpaired starts. Reproduced that failure on a three-start sequence. Bind the latest announced scan when each tracker trigger is seen. Perform no numerical read and pay no charge on an unpaired trigger. All eight [input tests](../tests/test_drift_inputs.py) and nine synthetic clock tests passed. An independent comparison over 51,030 generated combinations agreed on the features and the individual reads. All 88 failed purchases retained their charge. Use the same rule across methods and fees.
