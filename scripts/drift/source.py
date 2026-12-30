@@ -133,7 +133,14 @@ class Archive:
             or (self.scope == Scope.PILOT and not pilot(self.book.tracks[index - 1]))
         ):
             raise PermissionError("tracker visit outside this stage")
-        if self.scope == Scope.ISSUE and v.order % 2 and n != 1:
+        if (
+            (
+                self.scope == Scope.ISSUE
+                or (self.scope == Scope.EARLIER and v.month in clock.DEVELOP)
+            )
+            and v.order % 2
+            and n != 1
+        ):
             raise PermissionError("only the trigger is available")
         if n > 11 and self.scope not in (Scope.PILOT, Scope.SCORE):
             raise PermissionError("upper samples are evaluator only")

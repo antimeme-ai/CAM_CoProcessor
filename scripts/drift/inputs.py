@@ -162,11 +162,29 @@ class Example:
     y: float | None
 
 
-def training(data: source.Archive, s: Session) -> Example:
+@dataclass(frozen=True, slots=True)
+class Lesson:
+    example: Example
+    receipt: Purchase
+    target: chord.Reading
+
+
+def lesson(data: source.Archive, s: Session) -> Lesson:
     v = s.trigger.visit
-    if data.scope != source.Scope.EARLIER or v.month not in clock.FIT:
+    if (
+        data.scope != source.Scope.EARLIER
+        or v.month not in clock.FIT
+        or not 1 <= v.index <= len(data.book.visits)
+        or v != data.book.visits[v.index - 1]
+        or not v.pair
+        or not v.order % 2
+    ):
         raise PermissionError("training requires earlier pairs")
     value = buy(data, s, s.history.eligible)
     target = data.tracker(v.index)
     y = chord.finite(target.ppm - s.old.ppm) if s.old.valid and target.valid else None
-    return Example(v.run, v.month, s.history, value.value, y)
+    return Lesson(Example(v.run, v.month, s.history, value.value, y), value, target)
+
+
+def training(data: source.Archive, s: Session) -> Example:
+    return lesson(data, s).example

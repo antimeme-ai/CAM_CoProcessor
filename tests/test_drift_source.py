@@ -131,6 +131,20 @@ class Fake(unittest.TestCase):
         self.assertIn((11, source.TRACK[1:4]), records)
         self.assertIn((11, source.TRACK[:7]), records)
 
+    def test_development_only_allows_the_trigger(self):
+        labels = tuple(clock.Label(str(i), i * clock.SEC, 202406) for i in [1, 2])
+        book = clock.Inventory(
+            labels, labels, tuple(j.stamp for j in labels), clock.schedule(labels)
+        )
+        earlier = source.Archive(source.Scope.EARLIER, book, self.reader)
+        self.assertEqual(earlier.tracker_time(2, 1), (0,))
+        self.logs.clear()
+        with self.assertRaises(PermissionError):
+            earlier.tracker_time(2, 11)
+        with self.assertRaises(PermissionError):
+            earlier.tracker(2)
+        self.assertEqual(self.logs, [])
+
     def test_other_scopes(self):
         for scope in (source.Scope.PILOT, source.Scope.EARLIER):
             archive = source.Archive(scope, sample_book(), self.reader)
