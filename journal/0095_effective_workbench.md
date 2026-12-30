@@ -1,0 +1,25 @@
+# 0095 · Compare the two views of a drawing
+
+[Step 4](../docs/EFFECTIVE_PLAN.md) makes the distinction between changed ink, changed contact and changed value visible in the existing offline workbench.
+
+## Subplan
+
+1. Test the maximum extended batch and actual pair requests against native bytes. Test older operations too. Add browser cases for A3929 with B4886, the two marked sites on B4517, the interacting center and tip and the residual error at the tail. Verify original and reduced messages, total scores, tree identity, undo, observer visibility, keyboard and touch, partially entered edits, physical controls and malformed replies. Run the new checks on the old page first.
+2. Use operation 4 on each visible pair. Validate the entire reply. Recompute the minima map independently in the browser for both the current and original ceilings. Reject corruption in either map or either forecast, including exact counts where only one forecast uses exact geometry. Keep the two 52-byte rows in one cached result. Switching views, pinning and full advance do not call the solver.
+3. Put a two-choice input selector next to the decision method. Default to drawing limits and apply the same choice to both jobs under comparison. Expose both raw and effective inputs in the inspector. Preserve the true limit at the editor and display impossible lower bounds when L exceeds E. Compare the selected drawing to its original separately from comparing the two B problems with each other. Use L and E for both tests. Mark the sites affected without changing the displayed physical stock or hiding the edits.
+4. Retain the numeric saved view. Read original version 1 with its original seven scene numbers and implicit drawing limits. Version 2 appends a numeric switch to those fields. Require exact lengths and domains. Verify back, reload and reset. Inspect phone and desktop in the real offline application. Ask for independent reviews and fix all defects.
+5. Update the user guide and pictures. Regenerate from a fresh checkout. The model, physics, trials and performance estimates stay fixed.
+
+## First run
+
+On the old page the selector test failed on the missing control and the new maximum batch was rejected. The new page passed both isolated checks, its new invalid-fragment tests and the replay of all four operation families against native bytes. The drawing input stays at 16 in scenario 08 after the effective forecast changes the score to 16. The question this raises, *which* pieces came back, still takes eight individual replays.
+
+Add a compact evaluator comparison by body, with separate A and B declaration bits for each side. Selecting a body should preserve the current replay position subject to the existing rules for missing steps. Check the five specific losses and the A3929 B4517 exchange of A for B even though the count stays one. Keep this table outside the observer. Check a narrow screen, keyboard focus and the selected-body control.
+
+## Review repairs
+
+The body comparison failed its first assertion on the page without the new table. The updated table passed the isolated check and the complete offline suite. Review then found two problems. The prompt for the tail edit called the net loss a loss on A even though A gains one and B loses two. Other prompts implied an input or a selected cell. Name the exact location and policy when needed and test the actual gains and losses. Separately, a message changed to a different *active* code passed validation even when another solved side showed the same effective problem. Inject conflicting reduced predictions, costs and raw messages on different A jobs. Require equality of full forecast records for corresponding equal inputs, remove contradictory results from the cache and exercise Reset.
+
+Four isolated failures reproduced the incorrect attribution and all three undetected inconsistencies. After amending the guided prompts and comparing the full forecast records across live and cached solves, all passed. Independent review confirmed the guard even after an equivalent entry leaves the cache. The full offline suite passed. In one further case the selected B and its original have different limits, yet the two displayed jobs have matching L and E. Use B4457 to make these two comparisons explicit in the text, and check its unreachable site with and without a tightened ceiling.
+
+[Geometry](../docs/reviews/42_geometry.md) checked 7,200 displayed sites. The first message on B4457 omitted its reference to the original. I reproduced the ambiguous wording, named each reference explicitly and reran the complete suite against the rebuilt file. The 496,632-byte WebAssembly module and its two model resources are unchanged by this wording. [Browser review](../docs/reviews/42_lab.md) confirmed recovery even after cache eviction. [Physical review](../docs/reviews/42_observer.md) matched 72 policy and input combinations and 200 observer positions. The controls work offline in Chromium, including a simulated touch viewport. The [guide](../docs/WORKBENCH_RUN.md#follow-a-lost-piece) identifies the new cases and limitations.

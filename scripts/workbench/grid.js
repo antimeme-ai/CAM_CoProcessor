@@ -47,11 +47,16 @@ function picture(i, s, l, selected) {
   } else if (!hi) glyph += '<circle r=".95" fill="#446366"/>';
   if (delta && lo) glyph += '<path d="M1-9H9V-1Z" fill="#ffb772"/>';
   if (change) glyph += `<path d="M-8 7h${change === 2 ? 16 : 7}" stroke="#98ffda" stroke-width="2.1"/>`;
-  return `<g id="c${l}${i}" data-cell="${i}" data-possible="${
-    possible.join(",")
-  }" role="gridcell" aria-colindex="${i % 25 + 1}" aria-selected="${i === selected}" aria-label="${
-    coord(i)
-  } · ${label}" transform="translate(${gx(i)} ${
+  if (s.reduced) glyph += `<path d="M-8-8h8l-8 8Z" fill="#b9afff" stroke="#382d69" stroke-width="1"/>`;
+  if (s.impossible) {
+    glyph +=
+      `<path d="M-7 7L7-7" stroke="#731e23" stroke-width="4"/><path d="M-7 7L7-7" stroke="#ff9a94" stroke-width="2"/>`;
+  }
+  return `<g id="c${l}${i}" data-reduced="${Number(!!s.reduced)}" data-impossible="${
+    Number(!!s.impossible)
+  }" data-cell="${i}" data-possible="${possible.join(",")}" role="gridcell" aria-colindex="${
+    i % 25 + 1
+  }" aria-selected="${i === selected}" aria-label="${coord(i)} · ${label}" transform="translate(${gx(i)} ${
     gy(i)
   })"><rect x="-10" y="-10" width="20" height="20" fill="transparent"/><rect x="-9.35" y="-9.35" width="18.7" height="18.7" rx="1.4" fill="${fill}"/>${glyph}</g>`;
 }
@@ -104,6 +109,14 @@ function displayGrid(side, record, p, other) {
   const changes = new Map(side ? editsOf(state.jobs[state.side]) : []);
   const diff = comparisonSites(g, other?.bands[side]);
   const data = Array.from({ length: 225 }, (_, i) => siteDetails(i, g, record, diff, changes));
+  if (side) {
+    for (const [i, s] of data.entries()) {
+      s.reduced = p.effective[i] < s.hi;
+      s.impossible = s.lo > p.limits[i];
+      if (s.reduced) s.label += ` · effective ceiling ${p.effective[i]}`;
+      if (s.impossible) s.label += " · unreachable demand";
+    }
+  }
   let svg = `<svg viewBox="0 0 532 208" role="presentation" xmlns="http://www.w3.org/2000/svg"><defs>
     <pattern id="witness${l}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="5" height="5" fill="#355559"/><path stroke="#527773" stroke-width="1.5" d="M0 0V5"/>

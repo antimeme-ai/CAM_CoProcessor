@@ -1,7 +1,7 @@
 // One local command in a dedicated worker. No preopened files or arguments.
 "use strict";
 async function execute(input, moduleBytes) {
-  const output = new Uint8Array(96 * 1024);
+  const output = new Uint8Array(512 * 1024);
   const errors = new Uint8Array(4096);
   let cursor = 0, size = 0, failed = 0, memory;
   const word = (at, value) => new DataView(memory.buffer).setUint32(at, value, true);

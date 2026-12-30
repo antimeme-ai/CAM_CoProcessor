@@ -4,7 +4,7 @@
 
 We can eliminate this failure for *every* physically equivalent drawing under the [finite contact law](../EFFECTIVE.md). Give the two forecasters the tightest valid ceilings that preserve all contact limits. On 6,121,816 edited drawings, this removed every message switch caused by an irrelevant edit. It preserved every original message on the 1,152 ordinary and 24 uniform goals. **It also preserved the original mistakes.** One remaining failure below costs a piece even though the next job's chosen plans do not change.
 
-[Run the experiment and inspect the tables](effective/) · [Open the control cases](effective/controls.tsv) · [Study the decision rule](../ADVANCE.md)
+[Try the input switch](../WORKBENCH_RUN.md#follow-a-lost-piece) · [Run the experiment and inspect the tables](effective/) · [Open the control cases](effective/controls.tsv) · [Study the decision rule](../ADVANCE.md)
 
 ## Why the first cut changed
 
@@ -19,6 +19,8 @@ Before A, the predictor sees B's drawing and chooses three bits. Those bits tell
 | Ceiling 16, effective view | 000 | 2004, same sweep | 8 | 8 |
 
 The sweep can touch both required locations even when narrow. The dwell misses (11,4) when narrow. Request 1163 on readings 2 and 3 misses (13,5) at either radius. Only bodies 4, 5 and 8 can declare on A under 001. The second piece's local constraint is at (12,4), which limits its chosen stroke to 3. See [the full geometry](../reviews/41_geometry.md) and [both trees and declaration masks](effective/examples.tsv).
+
+[![Completed trials by body under the original forecast. On the right A is missing for bodies 1, 2, 3, 6 and 7.](effective/pieces.png)](../WORKBENCH_RUN.md#follow-a-lost-piece)
 
 ## What the forecast can discard
 

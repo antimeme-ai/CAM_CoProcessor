@@ -80,7 +80,7 @@ def view(
 
 
 def binary(p):
-    for raw in [
+    requests = [
         batch(*map(edit, GOALS)),
         pair(3921, 4517),
         pair(3921, 4517, (9, 12), (85, 5)),
@@ -91,7 +91,10 @@ def binary(p):
         pair(3921, 4517, (0, 4), (200, 1)),
         pair(3921, 4517, (116, 1)),
         pair(3929, 4113),
-    ]:
+        pair(3929, 4886, (88, 16)),
+        pair(3921, 4517, (120, 0)),
+    ]
+    for raw in requests + [x[:4] + bytes([x[4] + 2]) + x[5:] for x in requests]:
         result = p.evaluate(
             """async raw=>{
           const src=document.getElementById("runtime").textContent;
@@ -365,6 +368,221 @@ def live_edits(p, check):
         assert "fitted message" in p.locator("#geometry").inner_text()
 
 
+def pieces(p):
+    start(p)
+    p.select_option("#scene", "7")
+    ready(p)
+
+    def rows():
+        return p.locator("#pieces button").evaluate_all(
+            "bs=>bs.map(b=>[Number(b.dataset.left),Number(b.dataset.right)])"
+        )
+
+    assert rows() == [[3, x] for x in [2, 2, 2, 3, 3, 2, 2, 3]]
+    assert "1, 2, 3, 6, 7" in p.locator("#pieceDelta").inner_text()
+    p.click("#right")
+    p.click("#next")
+    p.focus("#pieces [data-body='7']")
+    p.keyboard.press("Enter")
+    assert p.locator("#body").input_value() == "7"
+    assert p.locator("#pieces [data-body='7']").get_attribute("aria-pressed") == "true"
+    assert p.evaluate("document.activeElement.dataset.body") == "7"
+    assert value(p, "#step", "step") == "1"
+    p.click("#effective")
+    assert rows() == [[3, 3]] * 8
+    assert "same" in p.locator("#pieceDelta").inner_text().lower()
+    view(p, left=(3929, 4517), right=(3929, 4517, 88, 6, 95, 5))
+    assert rows() == [[1, x] for x in [2, 2, 0, 1, 3, 2, 0, 1]]
+    assert "A lost" in p.locator("#pieceDelta").inner_text()
+    assert "B gained" in p.locator("#pieceDelta").inner_text()
+    assert not p.locator("#observer #pieces").count()
+    p.select_option("#scene", "10")
+    ready(p)
+    assert rows() == [[2, x] for x in [2, 2, 0, 2, 3, 2, 0, 2]]
+    delta = p.locator("#pieceDelta").inner_text()
+    assert "A gained on 5" in delta and "B lost on 3, 7" in delta
+    assert "on A?" not in p.locator("#prompt").inner_text()
+
+
+def effective(p, touch=False):
+    """The selector changes only what both forecasters see on B."""
+    start(p)
+    assert p.locator("#effective").count() == 1
+    assert p.locator("#raw").get_attribute("aria-pressed") == "true"
+
+    def scene(i):
+        p.select_option("#scene", str(i))
+        ready(p)
+        assert p.locator("#raw").get_attribute("aria-pressed") == "true"
+
+    def totals():
+        return [int(value(p, s, "total")) for s in ("#left", "#right")]
+
+    def messages():
+        return [int(value(p, s, "code")) for s in ("#left", "#right")]
+
+    def toggle():
+        if touch:
+            p.tap("#effective")
+        else:
+            p.focus("#effective")
+            p.keyboard.press("Space")
+        assert p.locator("#effective").get_attribute("aria-pressed") == "true"
+
+    scene(7)
+    assert totals() == [16, 11] and messages() == [0, 1]
+    p.click("#right")
+    assert value(p, "#A", "request") == "2010"
+    assert value(p, "#relationship", "same") == "1"
+    assert value(p, "#limitMap", "same") == "1"
+    assert [
+        value(p, "#cellLimits", k) for k in ("lower", "raw", "limit", "effective")
+    ] == ["0", "16", "4", "4"]
+    assert value(p, "#cB88", "reduced") == "1"
+    assert p.locator("#limit").input_value() == "16"
+    rows = p.locator("#matrix [data-total]").evaluate_all(
+        "cells=>cells.map(c=>c.dataset.total)"
+    )
+    toggle()
+    assert totals() == [16, 16] and messages() == [0, 0]
+    assert (
+        p.locator("#matrix [data-total]").evaluate_all(
+            "cells=>cells.map(c=>c.dataset.total)"
+        )
+        == rows
+    )
+    assert value(p, "#A", "request") == "2004"
+    assert p.locator("#limit").input_value() == "16" and not p.is_disabled("#undo")
+    address = p.url
+    assert address.split("#")[-1].startswith("2.7.") and address.endswith(".1")
+    p.reload()
+    ready(p)
+    assert p.url == address and totals() == [16, 16]
+    p.click("#raw")
+    assert totals() == [16, 11]
+    p.go_back()
+    wait(p, "document.getElementById('right').dataset.total==='16'")
+    assert p.url == address
+    if touch:
+        p.tap("#undo")
+        ready(p)
+        assert p.locator("#limit").input_value() == "4"
+        return
+    p.select_option("#pin", "1")
+    p.click("#next")
+    record = fingerprint(p)
+    p.click("#raw")
+    assert totals() == [11, 11] and fingerprint(p) == record
+    assert "001" in p.locator("#joint").inner_text()
+    toggle()
+    assert "000" in p.locator("#joint").inner_text()
+    assert totals() == [11, 11] and fingerprint(p) == record
+    p.click('[data-mode="2"]')
+    record = fingerprint(p)
+    p.click("#raw")
+    assert messages() == [8, 8] and fingerprint(p) == record
+    p.click("#reset")
+    ready(p)
+    assert totals() == [16, 11]
+    for i, initial, changed, same in [
+        (5, [8, 7], [8, 8], 1),
+        (6, [8, 7], [8, 8], 1),
+        (8, [8, 7], [8, 8], 1),
+        (9, [7, 9], [7, 9], 0),
+        (10, [8, 7], [8, 7], 0),
+    ]:
+        scene(i)
+        assert totals() == initial
+        p.click("#right")
+        toggle()
+        assert totals() == changed
+        assert value(p, "#relationship", "same") == str(same)
+        assert value(p, "#limitMap", "same") == str(same)
+        if i == 6:
+            assert (
+                messages() == [6, 6] and "exact" in p.locator("#geometry").inner_text()
+            )
+        if i == 9:
+            p.click('[data-mode="1"]')
+            assert totals() == [8, 9] and messages() == [6, 1]
+    # The narrower center makes the tip demand impossible. Preserve both E and C.
+    scene(0)
+    p.fill("#limit", "0")
+    p.click("#set")
+    ready(p)
+    assert value(p, "#limitMap", "impossible") == "1"
+    assert value(p, "#cB170", "impossible") == "1"
+    p.click("#cB170")
+    assert [
+        value(p, "#cellLimits", k) for k in ("lower", "raw", "limit", "effective")
+    ] == ["2", "3", "0", "2"]
+    assert "unreachable" in p.locator("#cellLimits").inner_text().lower()
+    p.fill("#limit", "4")
+    toggle()
+    assert p.locator("#limit").input_value() == "4"
+    assert value(p, "#cellLimits", "raw") == "3"
+    p.click("#clear")
+    ready(p)
+    assert value(p, "#limitMap", "impossible") == "0"
+    # Two harmless edits taken together release a bottleneck.
+    for j in (116, 140):
+        p.click(f"#cB{j}")
+        p.fill("#limit", "1")
+        p.click("#set")
+        ready(p)
+        assert value(p, "#limitMap", "same") == str(int(j == 116))
+    assert value(p, "#cellLimits", "limit") == "1"
+    p.click("#undo")
+    ready(p)
+    assert value(p, "#limitMap", "same") == "1"
+    # Same contact limits on the two edited jobs. Both differ from the original.
+    view(p, left=(3921, 4457, 110, 12, 111, 8), right=(3921, 4457, 111, 8))
+    assert value(p, "#relationship", "same") == "1"
+    assert value(p, "#limitMap", "same") == "0"
+    assert "from original" in p.locator("#limitMap").inner_text()
+    assert "future drawing" in p.locator("#prompt").inner_text()
+    for side, flag in [("#left", "0"), ("#right", "1")]:
+        p.click(side)
+        p.click("#cB110")
+        assert value(p, "#cB110", "reduced") == flag
+        assert value(p, "#cB110", "impossible") == "1"
+        assert value(p, "#cellLimits", "limit") == "8"
+        assert value(p, "#cellLimits", "effective") == "12"
+    # Same E but different lower requirements. V1 restores raw.
+    view(p, left=(3921, 4113), right=(3921, 4137))
+    assert value(p, "#relationship", "same") == "0"
+    assert value(p, "#limitMap", "same") == "1"
+    assert p.locator("#raw").get_attribute("aria-pressed") == "true"
+    for h in (1, 5):
+        view(p, mode=3, pin=0, body=h, phase=0, left=(3921, 4517, 116, 1))
+        toggle()
+        if h == 1:
+            hidden = fingerprint(p)
+        else:
+            assert fingerprint(p) == hidden
+    scene(10)
+    toggle()
+    widths(p)
+
+
+def invalid_views(p):
+    settings = "0.0.0.0.3.0.0.104.120.3921.4517.255.0.255.0.3921.4518.255.0.255.0"
+    for suffix in (
+        "1." + settings + ".0",
+        "2." + settings,
+        "2." + settings + ".2",
+        "3." + settings + ".1",
+        "2." + settings + ".-1",
+        "1.7" + settings[1:],
+        "2.11" + settings[1:] + ".0",
+    ):
+        p.goto(FILE.resolve().as_uri() + "#" + suffix)
+        p.wait_for_selector("#warning", state="visible")
+        assert not value(p, "#right", "total")
+        p.click("#reset")
+        ready(p)
+
+
 def errors(p):
     for n, change in (
         (4, "3"),
@@ -446,6 +664,8 @@ def race(browser):
     p.select_option("#body", "6")
     ready(p)
     wait(p, "window.pending.length===4")
+    p.click("#effective")
+    p.click("#raw")
     assert p.evaluate("solves") == 6
     p.evaluate("pending.splice(0).reverse().forEach(fn=>fn())")
     assert value(p, "#left", "total") == "7" and not p.is_visible("#warning")
@@ -467,6 +687,55 @@ def race(browser):
         p.close()
 
 
+def contradictory(browser, fault):
+    # Both replies are valid when parsed separately. Their numerical forecasts
+    # cannot both come from the stated drawing, even when A is different.
+    p = browser.new_page(offline=True)
+    p.add_init_script(
+        """{
+      const Real=Worker;
+      window.solves=0;
+      window.Worker=class{
+        constructor(url){this.w=new Real(url)}
+        postMessage(input){
+          const n=++window.solves, cb=this.onmessage;
+          this.w.onmessage=e=>{
+            const reply=e.data[2];
+            if(n===2){
+              if(DAMAGE===1)reply[67]=1;
+              if(DAMAGE===2)reply[15]=1;
+              if(DAMAGE===3)reply[74]=reply[74]?0:1;
+            }
+            cb(e);
+          };
+          this.w.postMessage(input)
+        }
+        terminate(){this.w.terminate()}
+      }
+    }""".replace("DAMAGE", str(fault))
+    )
+    if fault == 2:
+        # B4517 has two tightened ceilings. Neither raw row matches its reduced input.
+        fragment = (
+            "#2.3.0.2.0.4.0.0.104.120.3921.4517.255.0.255.0.7001.4517.255.0.255.0.0"
+        )
+    else:
+        fragment = (
+            "#2.7.1.0.0.3.0.0.111.88.3929.4886.255.0.255.0.3929.4886.88.16.255.0.1"
+        )
+    p.goto(FILE.resolve().as_uri() + fragment)
+    wait(p, "document.documentElement.dataset.ready!=='no'")
+    assert p.locator("html").get_attribute("data-ready") == "error"
+    assert not value(p, "#left", "total") and not value(p, "#right", "total")
+    p.click("#reset")
+    ready(p)
+    assert p.evaluate("window.solves") == 4
+    if fault != 2:
+        p.click("#effective")
+        assert value(p, "#right", "total") == value(p, "#left", "total") == "16"
+    p.close()
+
+
 def background(browser, corrupt):
     p = browser.new_page(offline=True)
     # Hold the second side while editing the first, or simulate a malformed
@@ -486,9 +755,20 @@ def background(browser, corrupt):
                 const reply=e.data[2];
                 // Entry one of A3921's first tree. Invalid stock, inconsistent
                 // support after the ring probe, or a false acceptance.
-                if(CORRUPT===1) reply[1235]=255;
-                if(CORRUPT===2) reply[1214]=reply[1466]=17;
-                if(CORRUPT===3){reply[1215]=1;reply[1216]=0}
+                const limits=15+2*52;
+                const start=limits+450+1125;
+                const trial=start+4+4*reply[start+3];
+                const action=trial+10;
+                const stock=action+8+reply[action+7];
+                if(CORRUPT===1) reply[stock]=255;
+                if(CORRUPT===2) reply[trial+2]=reply[stock+225+6]=17;
+                if(CORRUPT===3){reply[trial+3]=1;reply[trial+4]=0}
+                if(CORRUPT===4) reply[limits]=1;
+                if(CORRUPT===5) reply[limits+225]=1;
+                if(CORRUPT===6) reply[limits]=reply[limits+225]=1;
+                if(CORRUPT===7) reply[15+52]=3;
+                if(CORRUPT===8) reply[15+31]=0;
+                if(CORRUPT===9) reply[15+52+31]=0;
               }
               cb(e);
             }else if(n===2) window.releaseRight=()=>cb(e);
@@ -500,7 +780,12 @@ def background(browser, corrupt):
       }
     }""".replace("CORRUPT", str(int(corrupt)))
     )
-    p.goto(FILE.resolve().as_uri())
+    fragment = (
+        "#1.0.0.0.0.3.0.0.104.116.3921.4517.116.1.255.0.3921.4518.255.0.255.0"
+        if corrupt == 9
+        else ""
+    )
+    p.goto(FILE.resolve().as_uri() + fragment)
     if corrupt:
         wait(p, "document.documentElement.dataset.ready!=='no'")
         assert p.locator("html").get_attribute("data-ready") == "error"
@@ -527,6 +812,9 @@ def widths(p):
             "#body",
             "#pin",
             "#set",
+            "#effective",
+            "#cellLimits",
+            "#pieces [data-body='8']",
         ):
             box = p.locator(selector).bounding_box()
             assert box and box["x"] >= 0 and box["x"] + box["width"] <= width + 0.5, (
@@ -552,6 +840,9 @@ def main():
         p.on("pageerror", lambda e: errors_seen.append(str(e)))
         p.on("request", lambda r: urls.append(r.url))
         numerical(p)
+        effective(p)
+        invalid_views(p)
+        pieces(p)
         observer(p)
         edits(p)
         widths(p)
@@ -566,7 +857,9 @@ def main():
             flush=True,
         )
         race(browser)
-        for fault in range(4):
+        for fault in range(1, 4):
+            contradictory(browser, fault)
+        for fault in range(10):
             background(browser, fault)
         q = browser.new_page(
             viewport={"width": 375, "height": 815},
@@ -575,6 +868,7 @@ def main():
             offline=True,
         )
         edits(q, True)
+        effective(q, True)
         browser.close()
         print(
             "Stale successes and failures, worker errors, branch changes and touch controls passed."

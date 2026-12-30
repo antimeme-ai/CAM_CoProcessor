@@ -1,0 +1,9 @@
+# 42 · Geometry in the offline workbench
+
+**Geometry checks passed.** In [the packaged workbench](../results/advance/lab.html) I tested eight custom pairs on both sides under both forecast settings. I read the original [band data](../../src/bin/cam-advance/goals.rs), applied each edit and calculated E by point-to-segment distance on all 1,370 path and radius combinations. All 7,200 B site labels and reduction and impossibility flags agreed. The selected sites showed L, U, E and C separately. The editor kept U under both settings.
+
+- **Two comparisons.** B3921 and B3929 have equal E and different requirements. The page distinguished them. B4517 with sites 120 → 3 and 123 → 2 matches B4518 even when A changes from 3921 to 7001. The left B changed from its own original. The right B stayed unedited.
+- **Unreachable with or without tightening.** On both B4457 drawings set site 111 to 8. Also set 110 to 12 on the left. At 110, both show Need 12, Contact 8, Effective 12 and a red slash. Only the right drawing has U = 13 and the purple corner. Undoing site 111 there restores Contact 13 and removes both symbols. On B4665 with 0 → 11 and 137 → 0, site 162 correctly reads 14, 15, 0, 14.
+- **Interactions.** On B4517 the single change 116 → 1 leaves E there at zero. Adding 140 → 1 raises both to one. Likewise 55 → 8 followed by 81 → 8 raises E at 55 from zero to seven. Swapping ceilings 5 and 6 on 88 and 95 preserves E at 4 and 3. Native trials confirm both sites get cut on every body across all eight A alternatives for A3921.
+
+One wording improvement in [the editor](../../scripts/workbench/app.js) would make the B4457 example easier to read. Both drawings can report “Contact limits changed” while the evaluator reports “same requirements and contact limits”. Name the reference explicitly with “Contact limits changed from original”. The custom prompt compares drawings.

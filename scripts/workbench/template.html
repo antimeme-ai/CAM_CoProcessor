@@ -38,6 +38,9 @@
   <h3>What does the message do?</h3>
   <p>The learned Joint model and the geometry method see only the next job’s limits. A three-bit message prices the cost of leaving questions unanswered. The planner can spend an action to find out which body it has. The evaluator runs every body. Full advance gives the planner exact future values for comparison.</p>
   <p>Try <b>Move a limit</b> with body 3. Pin <b>001</b>, jump to B, then read the first sensor on both variants. A reading of 2 leaves two possible bodies on one job and only one on the other.</p>
+  <h3>Which limits does the forecast see?</h3>
+  <p><b>Drawing limits</b> passes the current drawing to both predictors. <b>Effective limits</b> removes slack that cannot change any legal contact on B. Both pieces always use their actual drawings. Pinned messages and Full advance ignore this switch.</p>
+  <p>Select any site on B. <b>Contact</b> is the largest ceiling shared by every site in a single covering dwell, taking the best dwell of either width. It is zero where no dwell reaches. <b>Effective</b> keeps the larger of that number and the required depth. A requirement above Contact is unreachable. The reverse does not guarantee a finish. Purple corners mark ceilings that tighten in the effective view, and a red slash marks an unreachable requirement.</p>
   <h3>What counts?</h3>
   <p>The tool declares completion when every compatible stock meets the goal. Inspection happens later. A pass without a declaration earns nothing. The top scores count pieces over all eight bodies. The replay shows one body. Toggle simulator stock to inspect the true surface separately.</p>
   <p>Select cells or use the arrow keys to inspect both grids. Each variant can store two changed ceilings on B. The address ending in # and numbers restores a view in this file. No data leaves this page.</p>
@@ -67,6 +70,10 @@
       </div>
       <select id="pin" aria-label="Pin one message across both variants"><option value="8">Pin message</option></select>
     </div>
+    <div class="seg inputs" role="group" aria-label="B input to both predictors">
+      <button id="raw" aria-pressed="true" title="Predict using the current drawing on each side">Drawing limits</button>
+      <button id="effective" aria-pressed="false" title="Tighten B only for the predictors on both sides">Effective limits</button>
+    </div>
     <div class="choose">
       <select id="body" aria-label="Body to replay"></select>
       <button id="actual" aria-pressed="false">Simulator stock</button>
@@ -93,6 +100,7 @@
       <div class="keys">
         <span><i class="req"></i>Required depth</span><span><i class="allow"></i>Optional</span>
         <span><i class="cal"></i>Witness</span><span><i class="limit"></i>Limit change</span>
+        <span><i class="tightens"></i>Tighter input</span><span id="impossibleKey" hidden><i class="breach"></i>Unreachable</span>
         <span><i class="endpoint"></i>Sensor</span><span><i class="maybe"></i>Uncertain stock</span>
       </div>
       <div class="information">
@@ -109,11 +117,12 @@
     </div>
     <div class="editor">
       <div><label for="limit" id="editorLabel">Edit B ceiling</label>
-        <div id="edits" class="note"></div></div>
+        <div id="cellLimits"></div><div id="edits" class="note"></div></div>
       <div class="row">
         <input id="limit" type="number" step="1" min="0" max="16" inputmode="numeric">
         <button id="set">Apply</button><button id="undo">Undo site</button><button id="clear" class="quiet">Clear both</button>
       </div>
+      <p id="limitMap" class="note"></p>
       <p role="alert" id="editError"></p>
     </div>
   </div>
@@ -122,14 +131,17 @@
   <div class="sectionHead"><h2 id="evalHeading">What changed?</h2><span class="tag">Evaluator · completed trials</span></div>
   <div class="summary">
     <section class="result">
-      <h3 id="exposure"></h3><p id="diagnosis"></p>
+      <h3 id="exposure"></h3><p id="relationship"></p><p id="diagnosis"></p>
       <div id="current"></div>
     </section>
     <section class="result" aria-label="Forecasts from job B">
-      <h3>Messages from B</h3><p id="joint"></p><p id="geometry"></p>
+      <h3>Messages from B · <span id="forecastInput"></span></h3><p id="joint"></p><p id="geometry"></p>
       <p id="tree"></p>
     </section>
   </div>
+  <div class="sectionHead sub"><h3>Which pieces were accepted?</h3><span class="note">Select a body to replay. A dash means no declaration.</span></div>
+  <div id="pieces" role="group" aria-label="Accepted pieces on each body, left and right"></div>
+  <p id="pieceDelta"></p>
   <div class="sectionHead sub"><h3>Hold the message fixed</h3><span class="note">Select a row to replay it on both jobs.</span></div>
   <div id="matrix"></div>
   <p class="note">Each row runs the same policy for eight possible bodies. The two numbers count accepted A and B pieces. Full advance uses exact future values. The learned and geometry methods share seven active messages. Slot 011 received no fitting examples.</p>

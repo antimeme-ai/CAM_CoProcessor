@@ -91,12 +91,56 @@ const scenarios = [
     "A false bridge",
     "Separate",
     "Connected",
-    "No legal stroke can mark the new gap at (16, 4). Geometry switches methods anyway. Pin 110 to check.",
+    "No legal stroke can mark the gap at (16, 4). Under Drawing limits, Geometry switches methods. Try Effective limits.",
     3,
     104,
     116,
     [3921, 4517],
     [3921, 4517, 116, 1],
+  ],
+  [
+    "Five lost pieces",
+    "Ceiling 4",
+    "Ceiling 16",
+    "B cuts (13, 3) to 3 either way. Under Learned, use Effective limits on both sides. Which five pieces come back?",
+    3,
+    111,
+    88,
+    [3929, 4886],
+    [3929, 4886, 88, 16],
+  ],
+  [
+    "Two marked sites",
+    "Limits 5 and 6",
+    "Limits 6 and 5",
+    "Both spots get cut on every body. Swap the ceilings, then compare drawing and effective limits.",
+    3,
+    104,
+    88,
+    [3921, 4517, 88, 5, 95, 6],
+    [3921, 4517, 88, 6, 95, 5],
+  ],
+  [
+    "When the tip matters",
+    "Tip at 2",
+    "Tip at 3",
+    "With the center raised to 3, the tip changes what B can do. Does each forecast change the opening?",
+    3,
+    104,
+    170,
+    [3921, 4517, 120, 3, 170, 2],
+    [3921, 4517, 120, 3],
+  ],
+  [
+    "An unused possibility",
+    "Tail at 3",
+    "Tail at 2",
+    "For each incoming belief, B keeps its plan. Can Effective limits prevent a net loss across both pieces under Learned?",
+    3,
+    104,
+    123,
+    [3921, 4517],
+    [3921, 4517, 123, 2],
   ],
 ];
 function preset(scene) {
@@ -109,13 +153,27 @@ function preset(scene) {
     body: s[4],
     phase: 0,
     actual: 0,
+    reduced: 0,
     aSite: s[5],
     bSite: s[6],
     jobs: s.slice(7).map((row) => [...row, 255, 0, 255, 0].slice(0, 6)),
   };
 }
 function pack(s) {
-  return [1, s.scene, s.side, s.mode, s.pin, s.body, s.phase, s.actual, s.aSite, s.bSite, ...s.jobs.flat()]
+  return [
+    2,
+    s.scene,
+    s.side,
+    s.mode,
+    s.pin,
+    s.body,
+    s.phase,
+    s.actual,
+    s.aSite,
+    s.bSite,
+    ...s.jobs.flat(),
+    s.reduced,
+  ]
     .join(".");
 }
 function validate(job) {
@@ -125,26 +183,64 @@ function validate(job) {
 }
 function unpack(hash) {
   if (!hash) return preset(0);
-  requireValid(hash.length <= 140 && /^#[0-9]+(?:\.[0-9]+){21}$/.test(hash));
+  requireValid(hash.length <= 140 && /^#[0-9]+(?:\.[0-9]+){21,22}$/.test(hash));
   const all = hash.slice(1).split(".").map(Number);
   const [v, scene, side, mode, pin, body, phase, actual, aSite, bSite] = all;
+  const reduced = v === 1 ? 0 : all[22];
   requireValid(
-    v === 1 && range(scene, 0, scenarios.length - 1) && range(side, 0, 1) &&
+    ((v === 1 && all.length === 22 && range(scene, 0, 6)) ||
+      (v === 2 && all.length === 23 && range(scene, 0, scenarios.length - 1) && range(reduced, 0, 1))) &&
+      range(side, 0, 1) &&
       range(mode, 0, 3) && active.includes(pin) && range(body, 1, 8) &&
       range(phase, 0, 11) && range(actual, 0, 1) && range(aSite, 0, 224) && range(bSite, 0, 224),
   );
-  const jobs = [all.slice(10, 16), all.slice(16)];
+  const jobs = [all.slice(10, 16), all.slice(16, 22)];
   jobs.forEach(validate);
-  return { scene, side, mode, pin, body, phase, actual, aSite, bSite, jobs };
+  return { scene, side, mode, pin, body, phase, actual, aSite, bSite, jobs, reduced };
 }
 function request(job) {
   validate(job);
   const [a, b, ...edits] = job;
-  return new Uint8Array([67, 87, 48, 49, 2, 1, 0, a, a >> 8, b, b >> 8, ...edits]);
+  return new Uint8Array([67, 87, 48, 49, 4, 1, 0, a, a >> 8, b, b >> 8, ...edits]);
 }
 const numericKey = (bytes) => bytes.reduce((key, b) => (key << 8n) + BigInt(b), 0n);
 function editsOf(job) {
   return [job.slice(2, 4), job.slice(4, 6)].filter(([i]) => i < 225);
+}
+
+// Verify E directly from B's raw ceilings, including the original map.
+// Dwell centers share the same domain at both radii. Every legal sweep
+// in this lattice is a union of these discs.
+function checkLimits(limits, ceiling) {
+  const values = new Uint8Array(225);
+  for (let y = 2; y <= 6; ++y) {
+    for (let x = 2; x <= 22; ++x) {
+      for (const radius of [1, 2]) {
+        const disc = [];
+        for (let j = -radius; j <= radius; ++j) {
+          for (let i = -radius; i <= radius; ++i) {
+            if (i * i + j * j <= radius * radius) disc.push((y + j) * 25 + x + i);
+          }
+        }
+        const cap = Math.min(...disc.map(ceiling));
+        for (const i of disc) values[i] = Math.max(values[i], cap);
+      }
+    }
+  }
+  requireValid(limits.every((v, i) => v === values[i]));
+}
+function sameProblem(p, q) {
+  return p.limits.every((v, i) => v === q.limits[i] && p.bands[1][2 * i] === q.bands[1][2 * i]);
+}
+
+// Two equal predictor inputs must give identical records, including
+// neighbor ties, distances, costs and every exact declaration count.
+function agree(x, y) {
+  requireValid(x.record.every((v, i) => y.record[i] === v));
+}
+function checkForecasts(x, y) {
+  if (sameProblem(x, y)) agree(x.effectiveView, y.effectiveView);
+  if (x.bands[1].every((v, i) => y.bands[1][i] === v)) agree(x.rawView, y.rawView);
 }
 
 // Accept only a complete reply to the current numeric query.
@@ -166,13 +262,18 @@ function decode(job, raw) {
     pos += n;
     return raw.subarray(pos - n, pos);
   }
-  const student = byte(), geometry = byte(), regions = byte(), distance = short(), count = short();
-  requireValid(active.includes(student) && active.includes(geometry) && regions >= 1 && count > 0);
-  requireValid(
-    regions <= 4 && (regions === 1 ? distance < 65535 && count <= 1532 : distance === 65535 && count === 1),
-  );
-  const costs = Array.from({ length: 12 }, short), counts = take(21);
-  requireValid(costs.every((v) => v <= 8 * count));
+  function forecast() {
+    const start = pos;
+    const student = byte(), geometry = byte(), regions = byte(), distance = short(), count = short();
+    requireValid(active.includes(student) && active.includes(geometry) && regions >= 1 && count > 0);
+    requireValid(
+      regions <= 4 && (regions === 1 ? distance < 65535 && count <= 1532 : distance === 65535 && count === 1),
+    );
+    const costs = Array.from({ length: 12 }, short), counts = take(21);
+    requireValid(costs.every((v) => v <= 8 * count));
+    return { student, geometry, regions, distance, count, costs, counts, record: raw.subarray(start, pos) };
+  }
+  const rawView = forecast(), effectiveView = forecast(), limits = take(225), originalLimits = take(225);
   const bands = [take(450), take(450)], original = take(225);
   const edits = new Map(editsOf(job));
   for (let i = 0; i < 225; i++) {
@@ -180,6 +281,10 @@ function decode(job, raw) {
     requireValid(original[i] <= 16 && original[i] >= bands[1][i * 2]);
     requireValid(bands[1][i * 2 + 1] === (edits.get(i) ?? original[i]));
   }
+  checkLimits(limits, (i) => bands[1][2 * i + 1]);
+  checkLimits(originalLimits, (i) => original[i]);
+  const effective = limits.map((v, i) => Math.max(v, bands[1][2 * i]));
+  if (effective.every((v, i) => v === bands[1][2 * i + 1])) agree(rawView, effectiveView);
   function tree(tag, prior, g) {
     requireValid(byte() === tag);
     const first = short(), n = byte();
@@ -235,7 +340,9 @@ function decode(job, raw) {
   for (const [j, m] of masks.entries()) {
     after[m] = tree(m, m, bands[1]);
     const d = members(m).reduce((n, h) => n + after[m].trials[h].declared, 0);
-    requireValid(counts[j] === (regions > 1 ? d : 255));
+    for (const f of [rawView, effectiveView]) {
+      requireValid(f.counts[j] === (f.regions > 1 ? d : 255));
+    }
   }
   requireValid(pos === raw.byteLength);
   const scores = before.map((t) => {
@@ -252,7 +359,18 @@ function decode(job, raw) {
     return { a, b, both, passes, earned, total: a + b };
   });
   requireValid(scores.every((s) => s.total <= scores[8].total));
-  return { student, geometry, regions, distance, count, costs, bands, original, before, after, scores };
+  return {
+    rawView,
+    effectiveView,
+    limits,
+    originalLimits,
+    effective,
+    bands,
+    original,
+    before,
+    after,
+    scores,
+  };
 }
 function sameTree(t, u) {
   return t.first === u.first && t.branches.length === u.branches.length &&

@@ -15,7 +15,11 @@ function integer(input) {
 }
 const ready = () => slots.every((s) => s.data);
 const current = () => slots[state.side].data;
-const code = (p) => [p.student, p.geometry, 8, state.pin][state.mode];
+const viewOf = (p) => state.reduced ? p.effectiveView : p.rawView;
+const code = (p) => {
+  const f = viewOf(p);
+  return [f.student, f.geometry, 8, state.pin][state.mode];
+};
 const results = (p) => p.scores[code(p)];
 const selector = (side) => side ? "right" : "left";
 function release(slot) {
@@ -33,6 +37,7 @@ function status(value, text) {
   show("status", text);
 }
 function reject(message) {
+  cache.clear();
   clearDraft();
   slots.forEach(resetSlot);
   $("warning").hidden = false;
@@ -70,6 +75,7 @@ function sync(side) {
     }
     try {
       const answer = decode(job, data[2]);
+      for (const other of cache.values()) checkForecasts(answer, other);
       cache.set(key, answer);
       if (cache.size > 12) cache.delete(cache.keys().next().value);
       slot.data = answer;
@@ -136,7 +142,7 @@ function updateButtons() {
   else if (ready()) {
     const currentMatches = identical(0), futureMatches = identical(1);
     if (currentMatches && futureMatches) prompt = "Both pairs now have identical limits.";
-    else if (currentMatches) prompt = "Only the future job changes. Pin one message to hold A fixed.";
+    else if (currentMatches) prompt = "Only the future drawing changes. Pin one message to hold A fixed.";
     else if (futureMatches) prompt = "Only the current job changes. Compare the two A decisions.";
     else prompt = "Both jobs change. Select a variant to inspect its limits.";
   }
@@ -145,6 +151,8 @@ function updateButtons() {
   $("pin").value = state.mode === 3 ? state.pin : 8;
   $("pin").classList.toggle("selected", state.mode === 3);
   $("body").value = state.body;
+  $("raw").setAttribute("aria-pressed", !state.reduced);
+  $("effective").setAttribute("aria-pressed", !!state.reduced);
   $("actual").setAttribute("aria-pressed", Boolean(state.actual));
   document.querySelectorAll("[data-mode]").forEach((b) =>
     b.setAttribute("aria-pressed", Number(b.dataset.mode) === state.mode)
@@ -163,6 +171,7 @@ function alternative(p) {
   return [a, p.after[trial.mask]];
 }
 function render() {
+  if (ready()) checkForecasts(slots[0].data, slots[1].data);
   updateButtons();
   const p = current();
   $("pending").hidden = !!p;
@@ -196,6 +205,7 @@ function render() {
     $("observer").classList.toggle("truth", !!state.actual);
     for (const i of [0, 1]) displayGrid(i, rec[i], p, other);
     timeline(rec[side], side);
+    inspectLimits(p);
     editor(p);
     if (restoreSite !== undefined) {
       if (restoreSite === siteKeyNow() && document.activeElement === document.body) {
@@ -281,6 +291,35 @@ function timeline(r, i) {
       : "Decide →",
   );
 }
+function inspectLimits(p) {
+  const i = state.bSite, g = p.bands[1];
+  const lower = g[i * 2], raw = g[i * 2 + 1], limit = p.limits[i], effective = p.effective[i];
+  const count = p.limits.reduce((n, v, j) => n + Number(g[2 * j] > v), 0);
+  const same = p.limits.every((v, j) => p.originalLimits[j] === v);
+  const changed = p.effective.reduce((n, v, j) => n + Number(g[2 * j + 1] !== v), 0);
+  Object.assign($("cellLimits").dataset, { lower, raw, limit, effective });
+  const impossible = lower > limit;
+  show(
+    "cellLimits",
+    `Need ${lower} · Drawing ${raw} · Contact ${limit} · Effective ${effective}${
+      impossible ? " · Unreachable" : ""
+    }`,
+  );
+  $("cellLimits").classList.toggle("unreachable", impossible);
+  Object.assign($("limitMap").dataset, { same: Number(same), impossible: count });
+  const warning = count ? ` · ${count} unreachable ${count === 1 ? "demand" : "demands"}` : "";
+  const relation = editsOf(state.jobs[state.side]).length
+    ? (same ? "Original contact limits preserved" : "Contact limits changed from original")
+    : "Unedited drawing";
+  show(
+    "limitMap",
+    `${relation} · ${changed} ${
+      changed === 1 ? "ceiling tightens" : "ceilings tighten"
+    } in the effective view${warning}`,
+  );
+  $("impossibleKey").hidden = !count;
+  $("limitMap").classList.toggle("unreachable", !!count);
+}
 function editor(p) {
   if (lastSite === siteKeyNow()) return;
   lastSite = siteKeyNow();
@@ -302,8 +341,47 @@ function editor(p) {
   $("clear").disabled = !changes.length;
   show("editError", "");
 }
+// These are completed paired trials. Neither the observer nor either
+// planner can consult the evaluator's comparison.
+function comparePieces(x, y) {
+  function pair(p, h) {
+    const a = p.before[code(p)].trials[h];
+    return a.declared + 2 * p.after[a.mask].trials[h].declared;
+  }
+  const old = $("pieces").querySelector("button:focus")?.dataset.body;
+  const evidence = bodies.map((h) => [h, pair(x, h), pair(y, h)]);
+  const name = ["neither", "A only", "B only", "A and B"];
+  const cells = (k) => `${k & 1 ? "A" : "–"} ${k & 2 ? "B" : "–"}`;
+  $("pieces").innerHTML = evidence.map(([h, l, r]) =>
+    `<button data-body="${h}" data-left="${l}" data-right="${r}" aria-pressed="${
+      h === state.body
+    }" aria-label="Replay body ${h}. Left accepts ${name[l]}. Right accepts ${name[r]}.">
+     <strong>Body ${h}</strong><span>Left <b>${cells(l)}</b></span><span class="${
+      l === r ? "" : "different"
+    }">Right <b>${cells(r)}</b></span></button>`
+  ).join("");
+  const changes = [];
+  for (const [part, flag] of [["A", 1], ["B", 2]]) {
+    for (const gain of [false, true]) {
+      const which = evidence.filter(([, a, b]) => !!(a & flag) !== gain && !!(b & flag) === gain).map(([h]) =>
+        h
+      );
+      if (which.length) changes.push(`${part} ${gain ? "gained" : "lost"} on ${which.join(", ")}`);
+    }
+  }
+  show(
+    "pieceDelta",
+    changes.length
+      ? "Left → right · " + changes.join("   /   ")
+      : "Both variants declare the same pieces on each body.",
+  );
+  if (old !== undefined) {
+    $("pieces").querySelector(`button[data-body="${old}"]`).focus({ preventScroll: true });
+  }
+}
 function evaluateResults(p) {
   const [x, y] = slots.map((s) => s.data), sx = results(x), sy = results(y);
+  comparePieces(x, y);
   const tx = x.before[code(x)], ty = y.before[code(y)];
   const same = x.bands[0].every((v, j) => v === y.bands[0][j]);
   const wording = !same
@@ -316,6 +394,18 @@ function evaluateResults(p) {
     ? "New message, same A plan"
     : "The A plan stays fixed";
   show("exposure", wording);
+  const equivalent = sameProblem(x, y);
+  $("relationship").dataset.same = Number(equivalent);
+  const sameLower = x.limits.every((_, j) => x.bands[1][2 * j] === y.bands[1][2 * j]);
+  const sameE = x.limits.every((v, j) => v === y.limits[j]);
+  const why = equivalent
+    ? "same requirements and contact limits"
+    : sameLower
+    ? "different contact limits"
+    : sameE
+    ? "different requirements, same contact limits"
+    : "different requirements and contact limits";
+  show("relationship", `B, left versus right · ${why}.`);
   const a = results(p), earned = a.earned[state.body];
   const describe = (s, t) => `${t.first ? "#" + t.first : "Stop"} earns ${s.a} on A and ${s.b} on B.`;
   show("diagnosis", `Left ${describe(sx, tx)} Right ${describe(sy, ty)}`);
@@ -324,13 +414,16 @@ function evaluateResults(p) {
     "current",
     `Body ${state.body} earns ${earned}/2. Across eight bodies, ${a.both} earn both pieces. ${a.passes} of 16 pass inspection.`,
   );
-  show("joint", `Learned ${bits(p.student)} · Joint model, seed 11.`);
-  const how = p.regions === 1
-    ? `${p.count} nearest fitting ${p.count === 1 ? "example" : "examples"} at distance ${p.distance}`
-    : p.regions === 2
+  const f = viewOf(p);
+  const source = state.reduced ? "Effective limits" : "Drawing limits";
+  show("forecastInput", source);
+  show("joint", `Learned ${bits(f.student)} · Joint model, seed 11.`);
+  const how = f.regions === 1
+    ? `${f.count} nearest fitting ${f.count === 1 ? "example" : "examples"} at distance ${f.distance}`
+    : f.regions === 2
     ? "exact B values for both orders projected to a fitted message"
-    : `${p.regions} patches, exact zero with two actions`;
-  show("geometry", `Geometry ${bits(p.geometry)} · ${how}.`);
+    : `${f.regions} patches, exact zero with two actions`;
+  show("geometry", `Geometry ${bits(f.geometry)} · ${how}.`);
   const plan = p.before[code(p)];
   const later = plan.branches.map(([reading, , next]) => `${reading} → ${next || "stop"}`).join(", ");
   show(
@@ -391,7 +484,7 @@ function apply(value) {
 }
 
 function install() {
-  scenarios.forEach((s, i) => $("scene").add(new Option(`0${i + 1}   ${s[0]}`, i)));
+  scenarios.forEach((s, i) => $("scene").add(new Option(`${String(i + 1).padStart(2, "0")}   ${s[0]}`, i)));
   active.forEach((k) => $("pin").add(new Option("Pin " + bits(k), k)));
   bodies.forEach((h) => $("body").add(new Option("Body " + h, h)));
   $("help").onclick = () => $("guide").showModal();
@@ -432,8 +525,14 @@ function install() {
     if (active.includes(pin)) setMode(3, pin);
     else setMode(0);
   };
+  $("raw").onclick = () => change({ ...state, reduced: 0 });
+  $("effective").onclick = () => change({ ...state, reduced: 1 });
   $("body").onchange = (event) => change({ ...state, body: Number(event.target.value) });
   $("actual").onclick = () => change({ ...state, actual: 1 - state.actual });
+  $("pieces").onclick = (event) => {
+    const button = event.target.closest("button[data-body]");
+    if (button) change({ ...state, body: Number(button.dataset.body) });
+  };
   $("matrix").onclick = (event) => {
     const button = event.target.closest("[data-pick]");
     if (button) {

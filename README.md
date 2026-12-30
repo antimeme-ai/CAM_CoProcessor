@@ -12,7 +12,7 @@ Tell the tool what should be true of a piece of material. Give it a body that ca
 
 Try your own changes to the ceilings on B. The [workbench](docs/WORKBENCH_RUN.md) runs the trained model, the geometry predictor and a complete search for the comparison on your computer. Each cut or probe is paid for. The tool gets only the evidence it has earned. The environment is an offline simulation with a stationary hidden body.
 
-**Can a harmless tolerance on B spoil A?** Raising a limit at a site the next tool actually cuts caused the learned model to lose five declarations on A. A [reduction of the drawing](docs/results/effective.md) preserved every contact limit and eliminated the effect of 6,121,816 irrelevant edits. It also exposed a case where genuinely different contact limits call for different first actions and the model misses the distinction.
+**Can a harmless tolerance on B spoil A?** Choose [08 Five lost pieces](docs/WORKBENCH_RUN.md#follow-a-lost-piece) and switch from **Drawing limits** to **Effective limits**. Raising a ceiling at a site the tool actually cuts cost five declarations on A. A [reduction of the drawing](docs/results/effective.md) preserved every contact limit and eliminated the effect of 6,121,816 irrelevant edits. It also exposed a case where genuinely different contact limits call for different first actions and the model misses the distinction.
 
 ## The same reading, two different cuts
 
