@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 
 import numpy as np
 
@@ -26,7 +27,7 @@ class Ridge:
     intercept: np.ndarray
     coefficients: np.ndarray
 
-    def __call__(self, row) -> np.ndarray:
+    def transform(self, row) -> np.ndarray:
         a = np.asarray(row, dtype=np.float64)
         if a.shape != self.mean.shape or not np.isfinite(a).all():
             raise ValueError("invalid predictor row")
@@ -40,7 +41,11 @@ class Ridge:
                 )
                 - self.center
             )
-            result = self.intercept + values @ self.coefficients
+        return values
+
+    def __call__(self, row) -> np.ndarray:
+        with np.errstate(over="raise", invalid="raise"):
+            result = self.intercept + self.transform(row) @ self.coefficients
         if not np.isfinite(result).all():
             raise ValueError("invalid prediction")
         return result
@@ -127,6 +132,7 @@ def _forecast(model: Ridge | None, h: History, x: float | None = None) -> Foreca
 @dataclass(frozen=True, slots=True)
 class Measures:
     typical: Forecast
+    better_constant: tuple[bool, ...]
     unpaid: tuple[Ridge | None, ...]
     before: Ridge | None
     fresh: Ridge | None
@@ -163,8 +169,10 @@ def _measure(valid: Sequence[Example]) -> Measures:
         if count
         else Forecast(0.0, 0.0)
     )
+    total = sum(Fraction(float(abs(r.y))) for r in valid)
     return Measures(
         typical,
+        tuple(total > count * c for c in FEES),
         tuple(_estimate(valid, n) for n in (K, T, L, P)),
         _estimate(paired, P),
         _estimate(paired, Q),
