@@ -18,3 +18,7 @@ The target standalone training time was 22.870 seconds. [Observed medians](../do
 ## One accelerator
 
 The standalone fit reproduced the original model 111 archive byte for byte. It took 10.089 seconds to fit both encoders and 11.541 seconds for the dynamics with a fresh process. The two invocations on 9003 gave identical output, including the 896 first and 100,352 terminal records. On member 1 the model decoded the earlier endpoint at five and the final one at two for cuts 37 and 82. The observed message was 010. The direct calculation gave 000. These are development results. No comparison work entered the refit.
+
+## Learned answers
+
+All [65 learned forecasts](../docs/results/marks/learned/inventory.tsv) were issued on CPU with the preselected weights and no training or inference failures. CUDA and CPU differed on 28 of 51,179,520 terminal tuples and zero of 456,960 first tuples. The physical search returned identical maxima. Direct fraction models differed on 167 of 1,978,200 rounded counts. The Direct regression and ranking models gave different float values on 773,068 of 879,200 scores. Across all methods the devices agreed on every one of the 408,200 messages. [Counts by method](../docs/results/marks/learned/devices.tsv) include the timing of the device check. The CPU records remain unchanged. The reference forecasts and physical comparisons follow this release.
