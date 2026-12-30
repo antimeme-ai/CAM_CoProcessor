@@ -36,3 +36,19 @@ The native runner gives each campaign a fresh synchronous sensor over its own fo
 A policy contains **already priced decisions**. Of the 285 entries, 119 can receive a new decision in live execution. A singleton after a purchase is governed by the preceding commitment. The other 166 entries are reserved for uncommitted singleton choices and validated even when unreachable. Changing the price argument alone changes the bill. Compile decisions from the retained forecast at the new price to change a learned policy. Input is raw bytes without headers. Use new paths and require exit status zero and the exact expected length before consuming a batch.
 
 Each audit record contains strokes, points, declarations, physically passing pieces, total depth removed, then the order of north purchases packed in two-bit piece IDs, earliest in the low bits. The order has length points−4. The `audit` cases use four digits in base seven, last piece fastest. Digit 0 represents failed west with north 1. Digits 1 through 6 are (2,1), (2,2), (2,3), (3,1), (3,2), (3,3). [Population accounting](CAMPAIGN_PLAN.md#7--evaluate-the-work) adds .99 per failed piece to restore the mean removed under the experiment's failure row. A supplied actual profile in `log`, `show` or `trace` always uses its own survey instead.
+
+## Reproduce the decisions and collect development experience
+
+Use Python 3.11+ with NumPy. Build the release tool above before collecting experience. Scripts run from the project root. The first calculation uses only the published example laws. The second runs six acquisition policies on the same development draws, creating a new output directory. Add `--example` for one repeat of 512 campaigns on just the first task from each family.
+
+```sh
+python3 -m scripts.campaign.examples
+python3 -m scripts.campaign.acquire outputs/campaign/development
+```
+
+- **47** gives the optimum on four pieces, 16.751957, then two offers to check the first of the remaining pieces. In [one history](../papers/frumentarii/47_four_jobs.md#two-earned-histories) that offer loses .186413 and in the other it earns .143750. Both have already paid 99 and earned 112. The first forecast on either remaining piece is identical. Which answers were paired on the earlier pieces matters.
+- **48** gives the optimum for two pieces and which type to check first. **50** gives both four-piece optima with the price of the next north reading after HL and HHL. H means a high north and L a low. Both sources merit a final point after HHL, even though only one merits the prior purchase after HL.
+- **79** shows the two repricing examples from the [model](reviews/79_campaign_models.md) and [physical](reviews/79_campaign_physical.md) reviews. A continuation changes sign at a new price. Keep reply probabilities if a price might change.
+- **51** allows either point first on [a different law](../papers/frumentarii/51_west_first.md#where-the-reduction-fails). Even there west wins on the first piece. North wins on the fourth after three high west readings. The calculation then compares the two schedules on eleven interactions and their separate switching example. These are limits on applying the reduction outside this study.
+
+Each of the six `paid` arrays has axes family, task, repeat, campaign, piece, axis. The first axis reading on each piece is west. Fit only from the selected acquisition array, keeping a whole campaign together. `private` contains the actual sampled profiles, unobserved table parameters and six arrays of audit records. Keep these out of training. The class draws for the small example use a prefix of exactly the full development stream.
