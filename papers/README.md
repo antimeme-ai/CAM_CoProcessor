@@ -32,8 +32,14 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [26 · Which ceilings can a cut detect?](frumentarii/26_effective_limits.md) | [Admission analysis](../docs/EFFECTIVE.md) | The least valid set of limits with identical legal cuts, how many limits can be discarded and when that guarantee ends |
 | [27 · When the second sensor lands on the first mark](frumentarii/27_capabilities.md) | Development example | A pair of goals with identical fresh stroke statistics that require different messages |
 | [28 · Which ceilings can a cut distinguish?](frumentarii/28_reachable_contact.md) | [Physical controls](../docs/EFFECTIVE.md#discriminating-cases) | Swapping limits on sites the tool actually cuts, a joint bottleneck and a ceiling that only matters under a fault |
+| [29 · Which questions reveal the value of the next contact?](frumentarii/29_which_questions.md) | [28 objects](manifests/29_which_questions.tsv) | Two jobs with 2,928 matching answers, a 48-piece cost and a different place to measure |
+| [30 · Earlier force and later finish](frumentarii/30_contact_measurements.md) | [6 objects](manifests/30_contact_measurements.tsv) | What a paid finish reading buys in one run order and how transfer fails across speed groups |
+| [31 · One more stroke](frumentarii/31_one_more_stroke.md) | [Trial reuse](../docs/ADVANCE_RUN.md) and [code](manifests/29_which_questions.tsv) | A change of first cut preserves all sensor replies on two branches and makes the third branch illegal |
+| [32 · Two-contact signatures](frumentarii/32_contact_signatures.md) | [Development checks](../docs/ADVANCE_RUN.md) | Which contact relations suffice for two physical strokes and why checking only maximum scores misses wrong sensor readings |
+| [33 · Which sample lands on a mark?](frumentarii/33_stencils.md) | Proposed trial | 5,292 drawings grouped by shape, central questions that miss alternative contact and what a table can memorize |
+| [34 · What will the next stroke find?](frumentarii/34_forecasting_marks.md) | [Primary references](manifests/29_which_questions.tsv) and proposed trial | Use a predicted mark twice, test novel relations and trace the decision cost of a single mistaken pass |
 
-The ledgers contain **581 distinct originals** totaling 51,867,845,540 bytes before extraction. They include 288 paper records, 116 source snapshots, 107 data files, 33 technical package files and 37 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
+The ledgers contain **615 distinct originals** totaling 52,017,273,955 bytes before extraction. They include 319 paper records, 119 source snapshots, 107 data files, 33 technical package files and 37 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 
 ## Small entry points
 
