@@ -13,3 +13,7 @@ Test an exact halfway case, negative advantage, zero or negative headroom, a sin
 ## Check the selected fits
 
 The selection tests first failed on import. [Review 54](../docs/reviews/54_marks_one.md) then showed that declaring a failed encoder with successful dependent models passed the checks. The added test failed on that input. Require all dependent fits to fail in this case, and the prescribed single update with an overrun when a failed selected source invalidates the timing. Four tests passed. The review compared another 128 synthetic schedules.
+
+## Check each population
+
+The comparison tests failed on import. The first implementation reproduced the counts on the example with unequal groups. [Review 55](../docs/reviews/55_marks_verdict.md) found that even an impossible JEPA win above exact planning passed that arithmetic. The new tests failed on an excess over the best price, the swapped blind policies, a fixed code above best fixed in hindsight and unverified failure records. Now check physical bounds per group, cross-price hindsight assignments and check failure flags against the complete fit roster. Check weighted group identities against the original input index. A fixed price per K can beat the chosen hindsight assignment within an individual group. Its upper bound applies only to the whole weighted panel. The score-only comparison is labeled separately. Six tests passed.
