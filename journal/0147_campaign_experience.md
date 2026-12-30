@@ -1,0 +1,21 @@
+# 0147 · Earn the experience and account for every outcome
+
+## Plan
+
+Start [plan §2](../docs/CAMPAIGN_PLAN.md#2--laws-training-experiences-and-correct-prices) with sampling and the native boundary. Keep both out of model fitting. At the numerical edge a law is eight pairs of integer conditional rows, summing to one hundred per row. Sample four actual profiles per campaign by slot, west, conditional north then the two independent class choices. Separate purposes use independent streams. Reconstruct Study 51's earlier stream for checking duplicates. Do not generate any comparison task yet.
+
+Test on constant and heterogeneous laws. Match exact outcome masses against an independent enumeration at both shared and independent redraw. Include an extreme split where crossing pieces would change a probability by an order of magnitude. For all 2,401 ordered quadruples verify the actual Rust collector against separately computed triggers, costs and physical outcomes. Validate unobserved, purchased and impossible cells distinctly. A corrupt row rejected by the source must not silently become a shorter training run. On deployment check policies, reconstruct their charges from the private inspection order and actual truth, and check corrected removal on failures. Use exact integer numerators under each law. Compare against hand values for direct and full and analytic formulas for the four selective policies. Ordinary training will not see these checks or the evaluation law.
+
+Build independent numeric history arrays to join the observation counts to the Rust policy. Index by a nondecreasing tuple and two pending counts. Use compact arrays for changing histories and the ordered outcome expansion. Reject invalid numeric type, shape, overflow, surplus observations and impossible schedules at the boundary. Keep per-campaign logs, audit records and private law material distinct. On development, compare paired bills on the same draws across each collection rule.
+
+## Audit scope
+
+A first test run passed with only a subset-based physical check. A reviewer then changed the point count on a direct treatment of a low north. The extra purchase would have been physically possible without changing the removal. On two equal west types a changed inspection order can also be plausible. Neither matches the issued policy. Test both corruptions on the old scorer. Supply the actual deployment bytes to scoring, replay the authorized histories in Python for all ordered response classes and bind the point count and ordered IDs before integrating the bills. This has a different purpose from reconstructing a surface. It checks which policy actually drove the actions.
+
+## Results
+
+The three groups of new tests first failed on missing modules for the layouts and draws, the paid interface, and the acquisition command. Thirteen tests now pass. The two audit counterexamples each produced the wrong acceptance before the change. The new scoring call requires the issued policy, and a separate calculation uses the sequence of inspections it mandates. Capping an output pipe during review made the native process return failure. Never accept a surviving audit file after a failed exit. Confirm both exact output lengths before returning either stream.
+
+I ran `python3 -m scripts.campaign.acquire outputs/campaign/development`. On 294,912 starts, 942,682 pieces could finish. The productive rule bought 519,033 north points. Three-high collection bought 23,926 more. The sparse variant added 3,626 points and saved 1,958 strokes, losing 73 net in total. The intermediate variant added 5,326 points and saved 2,886, gaining 13. These are development results on only 24 tasks. Both signs can occur even though an extra point has negative mean over the generator. There is no comparison draw or learned decision yet.
+
+The [draw review](../docs/reviews/83_campaign_draws.md) regenerated 1,179,648 profile bytes, checked disjointness with Study 51 and matched both weight calculations. The [native review](../docs/reviews/83_campaign_native.md) verified the revised order check on 2,561,867 records, all possible candidate logs under the six schedules at both prices and independent rational scores. No remaining issue identified.
