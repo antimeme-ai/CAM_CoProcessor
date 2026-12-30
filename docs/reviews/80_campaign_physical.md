@@ -4,7 +4,7 @@
 
 ## Restrict the equality claim in §2
 
-[Study 51](../../papers/frumentarii/51_west_first.md#where-the-reduction-fails) credits 44 immediately on a west high in its 16-record recursion. That accounts for a future treatment. Compare **optimal expected net** under free switches and unlimited work. Do not compare traces, outstanding obligations or action counts to this recursion. For the altered failure row expect 67.157428 with either opening available versus 67.051968 west first. Keep both receipts on failures available in that audit.
+[Study 51](../../papers/frumentarii/51_west_first.md#where-the-reduction-fails) credits 44 immediately on a west high in its 16-record recursion. That accounts for a future treatment. Compare **optimal expected net** under free switches and unlimited work. Do not compare traces, outstanding obligations or action counts to this recursion. For the altered failure row expect 67.157428 with either opening available versus 67.051968 west first. Allow the unrestricted controller to pay for north on failures.
 
 The 16 records omit both current location and remaining action budget. For eleven actions compare 48.7776 with the feasible alternative 58.2496. For the switching example count three moves in serial work and at least 5.4 in expectation when opening all first and returning to settle every high. These are schedule comparisons. Neither altered problem requires solving a new optimum.
 
@@ -16,4 +16,6 @@ The 16 records omit both current location and remaining action budget. For eleve
 
 ## Limit the seven-class survey shortcut
 
-At failed west, north 1, 2 and 3 leave respectively 8, 9 and 10 depth units removed, 2, 1 and 1 still required and 4, 4 and 5 optional. Restore **8.99 removed, 1.34 remaining and 4.33 optional** per failure for those population totals reported in §7. A representative survey suffices for pass and loss counts. Preserve actual measurements on individual traces and separate hidden survey totals from every training input. The common-row correction applies only under the stated evaluation law.
+At failed west, north 1, 2 and 3 leave respectively 8, 9 and 10 depth units removed, 2, 1 and 1 still required and 4, 4 and 5 optional. The corresponding means are **8.99 removed, 1.34 remaining and 4.33 optional**. A representative survey suffices for pass and loss counts. Preserve actual measurements on individual traces and separate hidden survey totals from every training input. The common-row correction applies only under the stated evaluation law.
+
+The revised plan separates the two audits and the ordered logger, handles both command limits and uses corrected removal with pass counts for population surveys. I see no remaining physical blocker.

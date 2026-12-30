@@ -6,6 +6,8 @@ One [calculated example](../papers/frumentarii/47_four_jobs.md) has two historie
 
 This is an experiment on the control plane of a tool with material, senses and memory. No machine program, canned sequence of machining operations, specific hardware, hidden profile classifier or human policy is a training target. The hypothesis concerns the decision to act on a particular piece of material. The [metrology replay](results/drift.md) motivates keeping separate the quality of the reply, the action the tool takes after it and the value of choosing to pay for it.
 
+[Try the native example](CAMPAIGN_RUN.md) · [Implementation plan](CAMPAIGN_PLAN.md)
+
 ## What must remain independent
 
 - The environment owns the actual stock and an unobserved, persistent contact profile for each piece. Only paid measurements leave it. The environment also emits a separate audit trail inaccessible to the tool.
