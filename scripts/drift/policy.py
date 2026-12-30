@@ -154,6 +154,7 @@ class Result:
     p: float
     paid: int
     choices: tuple[Decision, ...]
+    slopes_defined: bool
     donor_run: int = 0
     alternate: Decision | None = None
 
@@ -189,7 +190,15 @@ def _complete(m: Measures, s: Session, r: Purchase, q: Request) -> Result:
             responses[19] = threshold(m.after(h, ratio), c)
             # Do not fill the mismatch until all flags are fixed. Methods
             # 0–19 and the purchase decisions can never consume its result.
-    return Result(s, r, q.c, q.p, q.paid, tuple(responses))
+    return Result(
+        s,
+        r,
+        q.c,
+        q.p,
+        q.paid,
+        tuple(responses),
+        m.slope is not None and m.november is not None,
+    )
 
 
 def act(data: source.Archive, s: Session, model: Fit) -> list[Result]:
