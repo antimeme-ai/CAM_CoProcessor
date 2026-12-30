@@ -217,8 +217,7 @@ fn first(out: &mut Chunk, t: Task, p: &Problem) -> io::Result<()> {
     Ok(())
 }
 
-fn second(out: &mut Chunk, t: Task, p: &Problem) -> io::Result<()> {
-    let id = t.id;
+fn second(out: &mut Chunk, id: u32, p: &Problem) -> io::Result<()> {
     let job = Piece::Second.job(id);
     for mask in MASKS {
         let b = valid(cold(p, mask, job))?;
@@ -248,7 +247,7 @@ fn solve(job: Job) -> io::Result<Chunk> {
         first(&mut out, job.task, &p)?;
     }
     if job.second {
-        second(&mut out, job.task, &p)?;
+        second(&mut out, job.task.id, &p)?;
     }
     Ok(out)
 }
@@ -271,7 +270,66 @@ fn workers() -> io::Result<usize> {
 }
 
 pub fn write(name: &str, dest: &Path) -> io::Result<()> {
-    let jobs = select(name)?;
+    write_jobs(&select(name)?, dest, |j| j.task.id, |j| solve(*j))
+}
+
+/// Read only original bands. A goal number identifies a job and never
+/// selects a catalogue fixture. Validate the entire stream before writing.
+#[cfg(not(target_os = "wasi"))]
+pub fn drawn(dest: &Path) -> io::Result<()> {
+    use crate::goals::{Grid, SITES};
+    use cam_coprocessor::Band;
+    use std::io::{BufRead, Read};
+
+    let bad = |message| io::Error::new(io::ErrorKind::InvalidInput, message);
+    let mut input = io::stdin().lock();
+    let mut jobs: Vec<(u32, Grid)> = Vec::new();
+    let mut previous = 0;
+    let mut row = [0; 4 + 2 * SITES];
+    while !input.fill_buf()?.is_empty() {
+        if jobs.len() == 20_000 {
+            return Err(bad("too many drawings"));
+        }
+        input.read_exact(&mut row).map_err(|e| match e.kind() {
+            io::ErrorKind::UnexpectedEof => bad("incomplete drawing"),
+            _ => e,
+        })?;
+        let id = u32::from_le_bytes(row[..4].try_into().unwrap());
+        if id <= previous {
+            return Err(bad("drawing IDs must be positive and increasing"));
+        }
+        let bands: Grid = std::array::from_fn(|i| Band {
+            lo: row[4 + 2 * i],
+            hi: row[5 + 2 * i],
+        });
+        if bands.iter().any(|b| b.lo > b.hi || b.hi > 16) || bands.iter().all(|b| b.lo == 0) {
+            return Err(bad("invalid or empty drawing bands"));
+        }
+        jobs.push((id, bands));
+        previous = id;
+    }
+    if jobs.is_empty() {
+        return Err(bad("no drawings"));
+    }
+    write_jobs(
+        &jobs,
+        dest,
+        |j| j.0,
+        |(id, bands)| {
+            let p = valid(Problem::new(25, 9, bands.to_vec()))?;
+            let mut out = Chunk::default();
+            second(&mut out, *id, &p)?;
+            Ok(out)
+        },
+    )
+}
+
+fn write_jobs<T: Sync>(
+    jobs: &[T],
+    dest: &Path,
+    goal: fn(&T) -> u32,
+    run: fn(&T) -> io::Result<Chunk>,
+) -> io::Result<()> {
     let n = workers()?;
     new_dir(dest)?;
     let mut files = Vec::new();
@@ -285,13 +343,13 @@ pub fn write(name: &str, dest: &Path) -> io::Result<()> {
         std::thread::scope(|scope| -> io::Result<()> {
             let tasks = chunk
                 .iter()
-                .map(|&job| scope.spawn(move || solve(job)))
+                .map(|job| scope.spawn(move || run(job)))
                 .collect::<Vec<_>>();
             for (handle, job) in tasks.into_iter().zip(chunk) {
                 let rows = handle
                     .join()
                     .map_err(|_| io::Error::other("bank worker failed"))?
-                    .map_err(|e| io::Error::other(format!("goal {}. {e}", job.task.id)))?;
+                    .map_err(|e| io::Error::other(format!("goal {}. {e}", goal(job))))?;
                 for (file, block) in files.iter_mut().zip(rows) {
                     file.write_all(&block)?;
                 }

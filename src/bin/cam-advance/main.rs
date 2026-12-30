@@ -13,6 +13,8 @@ fn run(args: &[String]) -> io::Result<()> {
     match args {
         [cmd] if cmd == "lab" => lab::run(),
         [cmd, dest] if cmd == "bands" => goals::write(Path::new(dest)),
+        #[cfg(not(target_os = "wasi"))]
+        [cmd, dest] if cmd == "drawn" => bank::drawn(Path::new(dest)),
         [cmd, name, dest] if cmd == "bank" => bank::write(name, Path::new(dest)),
         [cmd, model] if cmd == "infer" => live::infer(Path::new(model)),
         [cmd, model] if cmd == "plans" => live::plans(Path::new(model)),
