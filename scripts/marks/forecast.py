@@ -405,6 +405,20 @@ def _neural_pair(entry, first, q, workers, device, work, batchwork):
     return cold, answer, (entry.failed, failed, accelerator), comparison
 
 
+def model_digest(entries):
+    """Same bytes, numeric roles and fallbacks, independent of site or row order."""
+    digest = sha256()
+    for e in sorted(entries, key=lambda r: (r.arm, r.seed)):
+        digest.update(
+            np.array(
+                [e.arm, e.source, e.seed, e.rate, e.steps, e.failed, e.fallback], "<i8"
+            ).tobytes()
+        )
+        if not e.failed:
+            digest.update(sha256(e.path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def drawing_digest(batch):
     digest = sha256(np.asarray(batch.ids, dtype="<u4").tobytes())
     digest.update(np.asarray(batch.grid, dtype=np.uint8).tobytes())
@@ -432,6 +446,9 @@ def publish(batch, out, workers, *, entries=None, device=None, ref=None, root=No
     out.mkdir(exist_ok=False, parents=True)
     (out / "answers").mkdir()
     (out / "drawings.sha256").write_text(drawing_digest(batch) + "\n", encoding="ascii")
+    if entries is not None:
+        source = model_digest(entries)
+        (out / "deployment.sha256").write_text(source + "\n", encoding="ascii")
     start = perf_counter()
     first = Questions(batch.grid[:1])
     once = perf_counter() - start
@@ -534,6 +551,8 @@ def publish(batch, out, workers, *, entries=None, device=None, ref=None, root=No
         "method drawings workers load predict search select paths classes tails pairs",
         times,
     )
+    if entries is not None:
+        require(source == model_digest(entries), "model changed during inference")
     if failures:
         tsv(out / "failures.tsv", "method training cpu device", failures)
     if differences:

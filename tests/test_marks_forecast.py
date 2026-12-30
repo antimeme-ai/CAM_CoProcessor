@@ -181,6 +181,12 @@ class ReleasedAnswers(unittest.TestCase):
                 same(a.codes, c)
             device = np.loadtxt(out / "devices.tsv", skiprows=1)
             same(device[:, -3:], np.zeros((3, 3)))
+            from scripts.marks.records import check_binding
+
+            check_binding(out, entries[::-1])
+            neural.save(entries[-1].path, neural.Direct(2, 23))
+            with self.assertRaisesRegex(ValueError, "deployment"):
+                check_binding(out, entries)
 
     @unittest.skipUnless(neural is not None, "optional Torch")
     def test_fallback_nonfinite_output(self):
