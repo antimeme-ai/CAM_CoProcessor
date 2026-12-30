@@ -52,3 +52,19 @@ python3 -m scripts.campaign.acquire outputs/campaign/development
 - **51** allows either point first on [a different law](../papers/frumentarii/51_west_first.md#where-the-reduction-fails). Even there west wins on the first piece. North wins on the fourth after three high west readings. The calculation then compares the two schedules on eleven interactions and their separate switching example. These are limits on applying the reduction outside this study.
 
 Each of the six `paid` arrays has axes family, task, repeat, campaign, piece, axis. The first axis reading on each piece is west. Fit only from the selected acquisition array, keeping a whole campaign together. `private` contains the actual sampled profiles, unobserved table parameters and six arrays of audit records. Keep these out of training. The class draws for the small example use a prefix of exactly the full development stream.
+
+### How much prior information?
+
+Fit the single-answer predictor on the first 512 campaigns of every full-collection development log. Combine their counts with the specified Dirichlet prior in three proportions. This command prices the decisions on the original 24 development laws. It requires the complete development directory.
+
+```sh
+python3 -m scripts.campaign.development outputs/campaign/development outputs/campaign/strength.tsv
+```
+
+| Prior equivalent in campaigns | Balanced | Independent | Mean |
+|---:|---:|---:|---:|
+| 2 | 69.679580 | 69.821562 | 69.750571 |
+| 16 | 69.688006 | 69.822608 | 69.755307 |
+| 128 | 69.715334 | 69.841766 | 69.778550 |
+
+Use **128** for the smoothed estimators. This choice uses information from other tasks during development. These estimates are subsequent net per campaign under each development law. They do not include the earlier cost of data acquisition. [Individual totals](results/campaign/strength.tsv) have one row per family, task and acquisition repeat, all numbered from zero.
