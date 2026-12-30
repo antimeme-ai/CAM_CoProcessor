@@ -165,10 +165,8 @@ class Transfer:
     at_old: statistics.Paired
 
 
-def adaptation(c, draw):
-    """Price the same two policies at both fees. Positive favors the second."""
-    old = c.panel(13, draw)
-    new = c.panel(14, draw)
+def point_counts(c, draw):
+    """Integer sums over the same tasks and starts, half the cash denominator."""
     den = scores.DEN[draw]
     # The largest numerator is 8*4000**4 < 2**51. The neighboring
     # integers remain distinguishable through a float64 round trip.
@@ -181,7 +179,14 @@ def adaptation(c, draw):
         ids = sealed.where(c.n, m)
         by_task = num[:, :, ids].reshape(c.tasks, c.repeats, 2, -1)
         totals.append(by_task.sum((1, 3)) * (3 // m.model.starts))
-    points = np.stack(totals, axis=-1)
+    return np.stack(totals, axis=-1)
+
+
+def adaptation(c, draw):
+    """Price the same two policies at both fees. Positive favors the second."""
+    old = c.panel(13, draw)
+    new = c.panel(14, draw)
+    points = point_counts(c, draw)
     delta = statistics._integer(new.cash) - statistics._integer(old.cash)
     return Transfer(
         *(

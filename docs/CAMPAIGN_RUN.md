@@ -192,3 +192,53 @@ The four- and six-worker development runs gave identical numerical scores. The e
 ```sh
 CAM_CAMPAIGN_SMALL="$p/trial" CAM_CAMPAIGN_DEV="$p" python -m unittest tests.test_campaign_sealed tests.test_campaign_scores tests.test_campaign_diagnostics tests.test_campaign_evaluate
 ```
+
+## Compare the bills
+
+Make a new report directory. Use the digests from the two previous commands. These numerical values are from the development rehearsal.
+
+```sh
+p=outputs/campaign
+digest=ff904b7ccd4a57030ebafdee0f770cf00603cea01e56c2128446ea75ed0d8a78
+scored=5a4703de65aa11730e38d415827a04ebfffa0a1e122ce343a93d2c8cdd67b38b
+python -m scripts.campaign.report "$p/rehearsal" "$p/offers" "$p/bills" "$p/reviewed-results" --panel 0 --expected "$digest" --scored "$scored"
+python -m scripts.campaign.readback "$p/reviewed-results"
+```
+
+See [the table guide](CAMPAIGN_TABLES.md) for formulas, controls, units and direction of comparisons. The [small independent reader](../scripts/campaign/readback.py) takes only `identity.tsv`, `tasks.tsv.gz` and `challenge.tsv`. It needs NumPy and no machine or training code. It reconstructs the 38 primary comparisons with Python integer sums over actual lists of resampled tasks. Then it reports any one contrast. Its default is 2211 minus 2221, comparing the same eight-component model with full collection and productive collection. Optional arguments after the directory are the two method numbers followed by `--budget`, `--fee` and `--redraw`. A payback value of −1 means no expected recovery. Zero includes an immediate tie with possible later loss.
+
+To check the whole exercise after the development and small runs from above, execute
+
+```sh
+CAM_CAMPAIGN_SMALL="$p/trial" CAM_CAMPAIGN_DEV="$p" CAM_CAMPAIGN_REPORT="$p/reviewed-results" \
+python -m unittest discover -s tests -p 'test_campaign*.py'
+```
+
+## Run the comparison
+
+Use one working directory per run. Each stage exits on mismatched inputs and creates its output in a fresh directory. The GPU argument below uses the second available device. Change `cuda:1` to `cuda:0` for a single accelerator or `cpu` for a CPU run. Use the [same numerical settings](CAMPAIGN_PLAN.md#5--learn-a-pair-representation) throughout. The GPU stage needs PyTorch, the rest uses NumPy and the native executable. On this host the training environment has Python 3.12.15, NumPy 2.5.5 and PyTorch 2.6.0 with CUDA 11.8. The NumPy-only stages use Python 3.14.10 and NumPy 2.5.5.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+p=outputs/campaign
+cargo build --release --bin cam-campaign
+python -m scripts.campaign.acquire "$p/comparison" --split 1
+python -m scripts.campaign.fit "$p/comparison/paid" "$p/final-fit" --panel 1 --workers 8 --device cuda:1
+python -m scripts.campaign.release "$p/final-fit" "$p/final-issued" --panel 1 --workers 8
+checked=$(python -m scripts.campaign.release "$p/final-fit" "$p/final-issued" --panel 1 --workers 8 --verify)
+printf '%s\n' "$checked"
+digest=$(printf '%s\n' "$checked" | awk '/^numerical release / {print $3}')
+```
+
+This is the decision boundary. Record the printed release digest and `"$p/final-issued/release.tsv"` before proceeding. There are 96 tasks in each of two families. Acquisition uses three independent logs on each. It generates 2,359,296 campaigns and repeats those physical starts under six schedules. A different numerical environment can result in a different digest. Keep the verified `digest` from the previous block in the same shell for this evaluation.
+
+```sh
+checked=$(python -m scripts.campaign.evaluate "$p/comparison" "$p/final-fit" "$p/final-issued" "$p/final-bills" --panel 1 --workers 8 --expected "$digest")
+printf '%s\n' "$checked"
+scored=$(printf '%s\n' "$checked" | awk '/^scored / {print $2}')
+python -m scripts.campaign.report "$p/final-fit" "$p/final-issued" "$p/final-bills" "$p/final-results" --panel 1 --expected "$digest" --scored "$scored"
+python -m scripts.campaign.readback "$p/final-results"
+```
+
+The main claim is [fixed in advance](CAMPAIGN_PLAN.md#7--evaluate-the-work). All methods are scored at both prices and on both deployment laws. The code only considers promotion on panel 1. Changing the training choices, task membership or a required contrast after evaluation would need its own study.
