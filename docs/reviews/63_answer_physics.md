@@ -16,4 +16,6 @@ Both [evaluators](../../scripts/answer/commands.py) now reject all three. I reco
 
 I grouped 3,954 visible phase records on six pairs by tree, phase and paid request and reading sequence. All 1,742 repeats had identical observer records. The checks included 150 survey records with different deficits among surviving members. A pending action disclosed no reply or changed stock. The Node buffer alias that altered 78 reply bytes on 3929 and 12052 is fixed.
 
-All eleven physical and command tests passed. The packaged WebAssembly run in Node returned the native bytes on 3929 and 12052, 3921 and 249795, and 4880 and 20428. The final display must use the same current request for decoding and command comparison and keep the evaluator table out of planner inputs. Arbitrary drawings outside the inventory still rely on the solver for optimality.
+The command comparison also rejected a stale decoded result after correction. On B 12052 the comparator and all totals agree for A 3921 and 3926, yet price 4 opens with 1860 and 2003 respectively. Checking A’s drawing catches the mismatch.
+
+All twelve [physical](../../tests/test_browser_physics.py) and [command](../../tests/test_answer_commands.py) tests passed. The packaged WebAssembly run in Node returned the native bytes on 3929 and 12052, 3921 and 249795, and 4880 and 20428. The final display must use the same current request for decoding and command comparison and keep the evaluator table out of planner inputs. Arbitrary drawings outside the inventory still rely on the solver for optimality.
