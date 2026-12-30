@@ -20,7 +20,7 @@ Out of 7,448 such queries before depth choices, **2,305 cover the endpoint witho
 
 ### One degree of freedom in the previous surface
 
-On [Plus](29_which_questions.md#three-drawings) start with body 7 known. Ask for the central dwell H at 3 or the sweep N → H at 3. Either reads 2. Compare the 17 actual mark depths in the order above. **Only one depth differs.** The minimum for the next dwell N is 0 after H and 2 after the sweep. The endpoint at N is already at 2 in both cases. Calling for N at 8 gives floors 5 and 6 against ceiling 5. The first is legal. The second must be refused.
+On [Plus](29_which_questions.md#three-drawings) start with body 7 known. Ask for the central dwell H at 3 or the sweep N → H at 3. Either reads 2. Compare the 17 actual mark depths in the order above. **Two entries differ together.** The minima for the next dwell N and for the sweep itself (zero-based entries 11 and 13) are both 0 after H and both 2 after the sweep. For the dwell query just the first of those two entries matters. The endpoint at N is already at 2 in both cases. Calling for N at 8 gives floors 5 and 6 against ceiling 5. The first is legal. The second must be refused.
 
 Conversely, try the offset N or the sweep N → H at 5 on support 17. Follow with the low center at 2. The second minimum is zero in both cases. The new floor is 2. The replies on narrow and wide members are (2,5) after N and (5,5) after the sweep. Only the wide member meets the requirements, so only the first history permits that member to declare. An exact endpoint test cannot replace the minimum test, or vice versa.
 

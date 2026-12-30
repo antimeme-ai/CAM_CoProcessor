@@ -38,17 +38,17 @@ I independently replayed full 225-site stocks and evaluated the mark formulas. B
 
 Projection uses the eight rows of 13 little-endian unsigned 16-bit integers at byte 12 of [geometry.bin](../../docs/results/advance/geometry.bin). Exclude row 3. Form each support cost as the sum of singleton counts minus the support count. Use the [twelve columns](../../scripts/advance/data.py), charging 6 and 96 together. Maximize the intercept minus the dot product, breaking ties by smaller code. On Near the exact forecast still loses seven declarations because the A populations differ.
 
-**Change one entry on Base.** Body 1, high center (14,4) at 5 followed by low center (15,4) at 2, yields U = (5,0,2,5). The narrow second footprint misses the low requirement. Body 5 produces (5,2,2,5). Keep every other prediction exact.
+**Change one terminal record on Base.** Body 1, high center (14,4) at 5 followed by low center (15,4) at 2, yields U = (0,0,2,5). Both narrow central footprints miss their respective targets two rows away. Body 5 produces (5,2,2,5). Keep every other prediction exact.
 
 | Body 1 prediction | d on 17 and 255 | Fitting scores for 000, 010, 110 | Winner | Actual declarations across As |
 | --- | --- | --- | --- | ---: |
 | Correct | 0, 0 | 543, 433, 542 | 000 | 5,076 |
 | Misread endpoint as 2 | 1, 1 | 556, 529, 569 | 110 | 5,076 |
-| Misplace low mark at depth 2 | 2, 2 | 569, 625, 596 | 010 | 4,906 |
+| Predict both required depths as (5,2) | 2, 2 | 569, 625, 596 | 010 | 4,906 |
 
-No other support counts change. One false pass among 13,156 legal histories costs **170 declarations**. A different false prediction changes the code for no loss. Reproduce this by changing the one decoded tuple before grouping, then using the [existing A totals](29_which_questions.md#what-the-missing-distinction-costs-on-a). Measure harmful false positives on winning plans and the true outcomes of the chosen messages alongside average prediction error.
+Changing only the low mark to 2 still leaves the high requirement unmet and preserves the correct counts. No other support counts change in the table. One false pass among 13,156 legal histories costs **170 declarations**. A different false prediction changes the code for no loss. Reproduce this by changing the one decoded tuple before grouping, then using the [existing A totals](29_which_questions.md#what-the-missing-distinction-costs-on-a). Measure harmful false positives on winning plans and the true outcomes of the chosen messages alongside average prediction error.
 
-The converse matters too. Setting every second minimum to zero changes 228 individual second admissions on Base after an individually legal first request. All 21 maxima stay fixed. Preserve the [4332 replay](31_one_more_stroke.md#reuse-the-whole-plan) as a separate unit test of the mark calculation with three requirements. After 2545 versus 2682, reading 2, the minimum for 4737 is 0 versus 2. At reading 3 the narrow depth vectors (3,0,0) and (0,3,0) give different finishes under 2683 even with identical final readings. The proposed two-marker network has no three-marker transfer claim.
+The converse matters too. Forcing the old minimum m to zero when computing each second floor changes 228 individual second admissions on Base after an individually legal first request. All 21 maxima stay fixed. Preserve the [4332 replay](31_one_more_stroke.md#reuse-the-whole-plan) as a separate unit test of the mark calculation with three requirements. After 2545 versus 2682, reading 2, the minimum for 4737 is 0 versus 2. At reading 3 the narrow depth vectors (3,0,0) and (0,3,0) give different finishes under 2683 even with identical final readings. The proposed two-marker network has no three-marker transfer claim.
 
 ## Generate unseen contact relations
 
