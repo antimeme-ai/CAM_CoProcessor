@@ -111,8 +111,18 @@ def fit(hist, init, binary=False, steps=128):
         l, total, final = e_step(params)
     if not np.isfinite(final).all() or np.any(final < initial - 1.0e-8):
         raise ArithmeticError("invalid mixture objective")
-    tied = (final.max(axis=1, keepdims=True) - final) <= 1.0e-11
+    # Final scores on thousands of campaigns can differ by less than
+    # the rounding error of two separately accumulated f64 objectives.
+    # Preserve the update arithmetic. Compare normalized final rows
+    # using the host's extended accumulator, then report in double.
+    normalized = posterior.astype(np.longdouble)
+    normalized /= normalized.sum(-1, keepdims=True)
+    _, _, comparison = e_step(normalized.reshape(params.shape))
+    tied = (comparison.max(axis=1, keepdims=True) - comparison) <= np.longdouble(
+        "1e-11"
+    )
     winner = tied.argmax(axis=1)
+    final = comparison.astype(np.float64)
     rows = posterior[np.arange(b), winner]
     if binary:
         # Fixed split on output. The discarded symbol's probability

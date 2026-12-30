@@ -201,3 +201,32 @@ class BinaryAblation(unittest.TestCase):
         f = mixtures.fit(np.stack([h, twin]), init, binary=True)
         for out in (f.rows, f.mass, f.initial, f.final):
             np.testing.assert_array_equal(out[0], out[1])
+
+
+class SelectionRounding(unittest.TestCase):
+    def test_compare_final_scores_on_normalized_rows_near_the_tie_boundary(self):
+        from scripts.campaign import banks, bridge, population
+        from scripts.campaign.streams import Purpose, stream
+
+        if not bridge.executable().is_file():
+            self.skipTest("build cam-campaign")
+        key = [0, 1, 2, 1]
+        rng = stream(Purpose.PIECES, *key)
+        law = population.task(*key[:3])
+        data, _ = bridge.collect(population.sample(law, 4096, rng), 5)
+        groups = banks.grouped(data[None], 5)
+        init = mixtures.starts(np.array([key]), 2)
+        rows = mixtures.fit(groups, init)
+        # Compare starts by explicit normalized likelihoods rather
+        # than logged matrix products. All four are tied at 1e-11.
+        trials = mixtures.fit(np.repeat(groups, 4, 0), init.reshape(4, 1, 2, 2, 3))
+        q = trials.rows.astype(np.longdouble)
+        q /= q.sum(-1, keepdims=True)
+        likelihood = np.array(
+            [enumerated(t, k) for t in q for k in range(210)]
+        ).reshape(4, 210, 2)
+        score = (np.log(likelihood.mean(2)) * groups).sum(1) + np.longdouble(
+            0.1
+        ) * np.log(q).sum((1, 2, 3))
+        self.assertLess(float(np.ptp(score)), 1.0e-11)
+        np.testing.assert_array_equal(rows.rows, trials.rows[:1])
