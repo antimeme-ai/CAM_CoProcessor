@@ -66,16 +66,12 @@ class FullContact(unittest.TestCase):
             if "CAM_ADVANCE" in os.environ:
                 base = Path(os.environ["CAM_ADVANCE"])
             elif Path("target/release/cam-advance").exists():
-                for commands in [["bands", "grids"], ["bank", "development"]]:
-                    subprocess.run(
-                        [
-                            "target/release/cam-advance",
-                            *commands[:-1],
-                            base / commands[-1],
-                        ],
-                        capture_output=True,
-                        check=True,
-                    )
+                exe = "target/release/cam-advance"
+                for arguments in (
+                    ["bands", base / "grids"],
+                    ["bank", "development", base / "development"],
+                ):
+                    subprocess.run([exe, *arguments], check=True)
             else:
                 self.skipTest("build cam-advance or set CAM_ADVANCE")
             goals = Goals(base)

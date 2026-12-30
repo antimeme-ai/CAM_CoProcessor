@@ -102,3 +102,13 @@ CAM_MATERIAL="$m/ready" python -m unittest discover -p 'test_marks*.py'
 ```
 
 `compare` regenerates the first-job bank of [Advance](ADVANCE_RUN.md). Only its first jobs enter the payment. `observe` runs the new second jobs on the unreduced drawings using the original simulator. `assess` uses the independent replay and counterfactual checks. `diagnose` can be memory intensive. Reduce `--workers` to 1 to run those methods in sequence. Report the two main panels separately. The detached stress pairs and unchanged physical edits have their own denominators.
+
+To include the tests that count leaves directly on the original fitting jobs, supply the additional Advance banks. In the same environment after the full comparison, run the following lines if the extra two banks do not exist yet.
+
+```sh
+target/release/cam-advance bank fit "$m/advance/fit"
+target/release/cam-advance bank development "$m/advance/development"
+CAM_ADVANCE="$m/advance" CAM_MATERIAL="$m/ready" python -m unittest discover -p 'test_marks*.py'
+```
+
+Without `CAM_ADVANCE` the contact test builds a temporary development set. The tests that require earlier Advance trials skip, as do the device tests without CUDA.

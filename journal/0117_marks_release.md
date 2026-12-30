@@ -46,3 +46,15 @@ Rotating first memories at fixed request costs JEPA a mean 10,883.8 declarations
 ## Time to measure the response
 
 In a fresh Python process on the training environment I ran each [simulated calibration](../scripts/marks/calibration.py) seven times, short before direct, after importing packages and reading the public transcript for comparison. Take perf_counter at entry, after `_collect(short)`, after `_learn` followed by `_table`, and after `_verify`. All 14 acquisitions reproduced their ordered public observations. Medians in milliseconds were 5.129, 0.611 and 2.655 for the shorter schedule and 79.019, 8.365 and 14.126 for the complete one. These include startup of each native acquisition or verification process but exclude Python startup and file writing. They are unrelated to the time taken for measurements outside a simulator.
+
+## A clean second accelerator
+
+Use an independent checkout of [the original learning code](https://github.com/antimeme-ai/CAM_CoProcessor/commit/f7247a1), prepare the two fitting folds and calibration from scratch, and use the registered update counts on a second P100. Then advance the checkout to [the published results](https://github.com/antimeme-ai/CAM_CoProcessor/commit/d9cfb4f). Record any differences separately for mathematical results, actual execution time and worker settings. Test the documented route without a preexisting Advance development bank.
+
+The fit used eight workers, with the original Torch, hardware model and CUDA graph settings. Warmup took 1.666 seconds followed by 3,478.941 seconds. This repeat kept the update counts. The measured target was 25.860 seconds and the three corresponding standalone times were 26.551, 28.135 and 22.609. Do not select different runs using these new times. All 200 fits, loss trajectories, parameter archives and tuning decisions agreed byte for byte with their first versions.
+
+Seven forecast workers reproduced all 65 learned and 14 reference answer archives exactly. The CPU and GPU discrepancy columns agree too. Regenerating the Advance bank and the new second-job trials with 13 workers took 90.016 and 168.429 seconds respectively. All trial files were identical. The two physical banks, work tables, 6,280-drawing assessment, comparisons and both intervention panels agree, including individual decisions. Worker and timing fields naturally differ.
+
+## Exercise the published route
+
+The [independent contact test](../tests/test_marks_full.py) normally reused an existing development bank. In a clean checkout the fallback command omitted the bank name, calling `cam-advance bank DIRECTORY`. The documented suite and a separate isolated run failed. Have the test supply the name before the destination when it prepares its own temporary development jobs. Preserve the existing-bank path and run both. This affects test setup only. No fallback participates in scoring.
