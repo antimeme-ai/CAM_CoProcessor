@@ -29,6 +29,16 @@ from .forecast import (
 )
 
 
+def work_digest(ids, j):
+    require(
+        j.shape == (len(ids), 7)
+        and j.dtype.kind in "iu"
+        and np.all((0 <= j) & (j <= 9216)),
+        "J table",
+    )
+    return sha256(np.column_stack((ids, j)).astype("<u4").tobytes()).hexdigest()
+
+
 @dataclass(frozen=True)
 class Group:
     labels: np.ndarray

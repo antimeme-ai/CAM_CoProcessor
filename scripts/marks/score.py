@@ -10,7 +10,7 @@ from scripts.advance.decisions import First, Pairs, Second
 from scripts.advance.prices import Projection, Rows
 
 from .geometry import compile_grid
-from .records import HandOff
+from .records import HandOff, work_digest
 from .value import ACTIVE, fit_rows, key
 
 
@@ -273,6 +273,7 @@ def _all_prices(panel, b, f, d):
     from .material import tsv
 
     ids = panel.batch.ids
+    (b / "work.sha256").write_text(work_digest(ids, panel.j) + "\n", encoding="ascii")
     tsv(
         b / "values.tsv",
         f"id code J fit_full fit_small {_OUTCOMES}",
