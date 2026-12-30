@@ -22,3 +22,7 @@ The standalone fit reproduced the original model 111 archive byte for byte. It t
 ## Learned answers
 
 All [65 learned forecasts](../docs/results/marks/learned/inventory.tsv) were issued on CPU with the preselected weights and no training or inference failures. CUDA and CPU differed on 28 of 51,179,520 terminal tuples and zero of 456,960 first tuples. The physical search returned identical maxima. Direct fraction models differed on 167 of 1,978,200 rounded counts. The Direct regression and ranking models gave different float values on 773,068 of 879,200 scores. Across all methods the devices agreed on every one of the 408,200 messages. [Counts by method](../docs/results/marks/learned/devices.tsv) include the timing of the device check. The CPU records remain unchanged. The reference forecasts and physical comparisons follow this release.
+
+## Reference answers
+
+After publishing the learned answers, calculate [fourteen reference forecasts](../docs/results/marks/references/inventory.tsv) from fitting material and calibration. Both schedules gave byte-identical answers to their counterparts in both menus. This does not yet test those predictions against actual work. The six-bit lookup used a substitute for missing patterns. Its 48 [addresses](../docs/results/marks/references/missing.tsv) exactly match the geometry-only [input audit](../docs/results/marks/inputs/unseen.tsv). Pattern 14 is replaced by 6 at 24 addresses, 50 by 18 at 12 and 51 by 19 at 12, before choosing member and requests.
