@@ -44,6 +44,7 @@ Start with [the synthesis](00_frumentarii_synthesis.md) for what changed our des
 | [38 · Closer to the embedding, farther from the cut](frumentarii/38_latent_marks.md) | [Predictions and interventions](../docs/results/marks/README.md) | An inverted depth ordering, a spurious dependence on a past request and the effects of updating a decoder |
 | [39 · How much of the drawing does the tool need?](frumentarii/39_field_of_view.md) | [Drawing identities and splits](../docs/results/marks/inputs/) | Two missing bits, a solution for separated work and an optional cut that is also a sensor |
 | [40 · A sensor that forgot a cut](frumentarii/40_one_answer.md) | [Paid work](../docs/results/marks/assessment/) | One future reply changes both pieces, an impossible substitute earns the same price and more certificates can mean fewer passing pieces |
+| [41 · Which measurement should the work earn?](frumentarii/41_product_or_witness.md) | [Calibration](frumentarii/36_calibration.md) and [inspection](manifests/10_sensing.tsv) | Useful work reveals where to measure, one-bit sensing can span two sites and uncertain registration defeats a local check |
 
 The ledgers contain **615 distinct originals** totaling 52,017,273,955 bytes before extraction. They include 319 paper records, 119 source snapshots, 107 data files, 33 technical package files and 37 documentation records. These figures count artifacts. A dataset can span several files and some deposits contain many experiments. They do not count independent studies or trials.
 
