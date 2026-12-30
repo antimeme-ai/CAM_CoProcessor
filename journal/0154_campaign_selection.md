@@ -1,0 +1,15 @@
+# 0154 · Set estimator budgets on development logs
+
+## Plan
+
+Compile neural and non-neural conditional forecasts with the same planner. For the primary shared comparison use the smoothed single-answer bank outside the last two pieces. A standalone single predictor and a complete mixture or pair predictor drive the whole tree themselves. The signed network predicts only last-two estimates. Price those at 6.5 and 7 from the same training targets. If a fit fails training, CPU replay, finite-output checks or the declared whitening tolerance, retain its place and issue direct treatment. Compare device decisions and CPU decisions, keeping the NumPy reload for issuance so that an individual model is independently usable. Count changed bytes over all entries and on the 119 active entries.
+
+On the first 512 campaigns of 72 full development logs train all eight neural estimators with the three rates and two checkpoints in §5 of [the plan](../docs/CAMPAIGN_PLAN.md#5--learn-a-pair-representation). Use three starts per log. Time the 216 parallel fits on one accelerator including copies and optimizer setup. Record the initial weight and compilation costs separately. Do a small unscored warm-up before timing. Require a reproducible CPU example with no private inputs. Price policies in native Rust. Retain all 10,368 individual net values. Select the optimizer setting for each architecture on mean net alone. Order the six possible settings by step count then rate. Use the specified 10⁻¹¹ tolerance relative to the actual maximum. Record the common-setting alternatives even if their settings coincide.
+
+Check log and address correspondence, warm-up, replay, ties, actual failures, target width and paid-input isolation on crafted cases before the development sweep. Test arranged histories where the shared and complete plans differ. For each deviation reproduce and resolve it before publishing settings. No comparison campaigns yet.
+
+## Results
+
+The tests started with missing modules. After implementation the four initial tuning tests and the small CPU run passed. The full development sweep ran on a shared P100. The [chosen settings](../docs/CAMPAIGN_RUN.md#select-settings-before-comparing-on-new-tasks) by architecture ID are 1, 3, 1, 2, 1, 1, 0, 1. The five thousand one hundred eighty-four optimization runs supplied 10,368 policy checkpoints. No missing results or changed policy bytes. A model closer to minimum training loss did not necessarily earn more.
+
+[Review 90](../docs/reviews/90_campaign_selection.md) recovered the exact net of every issued policy through an independent integer recursion. The small test command could inspect a wrong-sized input before rejecting it. Added a failing fifth test and moved the example header check before receipt inspection. No comparison logs existed. Reran the five tests and the example on CPU. The published paid-only input also ran on CUDA. Both returned zero changed action bytes. The local example exercises the commands given for Colab. No remote runtime was used.

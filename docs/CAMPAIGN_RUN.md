@@ -68,3 +68,55 @@ python3 -m scripts.campaign.development outputs/campaign/development outputs/cam
 | 128 | 69.715334 | 69.841766 | 69.778550 |
 
 Use **128** for the smoothed estimators. This choice uses information from other tasks during development. These estimates are subsequent net per campaign under each development law. They do not include the earlier cost of data acquisition. [Individual totals](results/campaign/strength.tsv) have one row per family, task and acquisition repeat, all numbered from zero.
+
+## Run the networks with only paid receipts
+
+The [small input](results/campaign/example/paid/1.npy) contains 512 campaigns from the first development log of each family. It contains only the readings released by the physical simulator under full collection. Use it for a CPU check with three starts, 16 updates and both fees. This check does not select settings or score work. From the project root, in a Python environment with NumPy 2 and PyTorch, run
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+python -m scripts.campaign.tune docs/results/campaign/example --smoke
+```
+
+To restore the example independently use `python -m scripts.campaign.acquire outputs/campaign/small --example` after building the release tool. Compare `outputs/campaign/small/paid/1.npy` with the published input. Other files in that working directory include private simulation data.
+
+In a fresh [Colab notebook](https://colab.research.google.com/) with a GPU, NumPy 2 and CUDA PyTorch, the same test needs only one cell. These calculations are small. A CPU is also sufficient. The reported fits here used a local P100 and a separate CPU reload, Python 3.12.15, NumPy 2.5.5 and PyTorch 2.6.0+cu118. A change of device or library can change a fitted policy.
+
+```python
+%%bash
+set -eu
+git clone --depth 1 https://github.com/antimeme-ai/CAM_CoProcessor.git
+cd CAM_CoProcessor
+git rev-parse HEAD
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+python -m scripts.campaign.tune docs/results/campaign/example --smoke --device cuda:0
+```
+
+## Select settings before comparing on new tasks
+
+After collecting development experience as above, use a new output directory. Set the same thread and CUDA environment as for the CPU check. The complete sweep requires the release executable. Omit the device argument for CPU.
+
+```sh
+python -m scripts.campaign.tune outputs/campaign/development outputs/campaign/tuning --device cuda:0
+```
+
+Here are the settings chosen by the mean subsequent net across both development families at point price 6.5. Selection uses 512 campaigns and all three repetitions and starts. All use the common smoothed predictor outside the final pair except the single-answer network, which runs the whole decision tree.
+
+| ID | Architecture | Trainable weights | Setting | Steps | Rate | Balanced | Independent | Mean |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | JEPA 7 | 1,090 | 1 | 96 | .01 | 69.731744 | 69.856241 | 69.793993 |
+| 1 | JEPA 2 | 860 | 3 | 384 | .003 | 69.692059 | 69.833646 | 69.762852 |
+| 2 | JEPA 9 | 1,182 | 1 | 96 | .01 | 69.728644 | 69.858291 | 69.793467 |
+| 3 | Fixed random | 943 | 2 | 96 | .03 | 69.420459 | 69.649789 | 69.535124 |
+| 4 | Fixed optimal target | 943 | 1 | 96 | .01 | 69.726260 | 69.857432 | 69.791846 |
+| 5 | Categorical pairs | 1,090 | 1 | 96 | .01 | 69.731792 | 69.864171 | 69.797982 |
+| 6 | Signed returns | 993 | 0 | 96 | .003 | 69.708526 | 69.833838 | 69.771182 |
+| 7 | Single answer | 918 | 1 | 96 | .01 | 69.733702 | 69.877130 | 69.805416 |
+
+The matched controls use setting 1. For fixed optimal and categorical this is also the chosen setting. For fixed random it gave 69.518687. Settings 0–2 are the increasing rates .003, .01, .03 for 96 steps. Settings 3–5 keep this order at 384 steps.
+
+**The best training loss gave a different answer.** At width seven, 384 updates at .03 came within .000497 of the optimum on average, yet earned 69.781756. The selected model was .055484 from the optimum and earned 69.793993. A better fit to the training table can yield a worse choice on fresh work. These are development results. They do not establish which estimator generalizes.
+
+- [All 48 settings](results/campaign/tuning.tsv) give seconds per batch of 216 independent fits. Count preparation once per architecture, training through the final checkpoint once per rate, reload and planning once per checkpoint. The 96-step checkpoint is included in the 384-step time. These measured components sum to 101.309 seconds including 97.236 seconds for optimization, transfers and checkpoint capture. The device was shared. This excludes acquisition, common table construction, warm-up, validation of action differences and physical evaluation.
+- [Every checkpoint](results/campaign/development.tsv) gives one policy value at 12 decimal places. The sweep fitted 5,184 independent trajectories with two checkpoints each. No fit failed and NumPy reload changed zero of 2,954,880 policy bytes. A failed fit would have earned direct treatment and remained in the comparison.
+- In the settings file `loss` is the objective for this architecture, `gap` is excess alignment loss above the unrestricted optimum at this width, undefined on other objectives. `center` and `white` are the largest absolute weighted mean and identity covariance errors on the code, zero placeholders on other objectives. `max_error` compares individual outputs on the training device with the NumPy reload. `bytes` and `active` count all changed action bytes and the subset callable in live execution.

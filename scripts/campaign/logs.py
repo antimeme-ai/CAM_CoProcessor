@@ -84,7 +84,7 @@ def validate(data, rule, fee=13):
     return order
 
 
-def read(folder, rule, *, split=None):
+def read(folder, rule, *, split=None, example=False):
     """Read an immutable training bank regardless of access to the evaluator."""
     bank = np.load(folder / f"{int(Rule(rule))}.npy", allow_pickle=False, mmap_mode="r")
     if bank.ndim != 6 or bank.shape[:4] not in (
@@ -93,6 +93,8 @@ def read(folder, rule, *, split=None):
         (2, 96, 3, 4096),
     ):
         raise ValueError("unexpected task, repeat or campaign count")
+    if example and bank.shape != (2, 1, 1, 512, 4, 2):
+        raise ValueError("use a small development example")
     if split is not None and (split not in (0, 1) or bank.shape[1] != (12, 96)[split]):
         raise ValueError("unexpected task split")
     for family in bank:
