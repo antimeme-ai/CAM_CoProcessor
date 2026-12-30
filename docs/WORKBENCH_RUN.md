@@ -51,7 +51,7 @@ python3 -m scripts.workbench.build target/lab.html
 cmp target/lab.html docs/results/advance/lab.html
 ```
 
-The comparison assumes the same compiler and target as the released file. Rust 1.99.1 produced a 496,632-byte WebAssembly module. The adapter supplies standard streams, an empty process environment, a random seed for runtime tables and process exit. The requested body, message pin and replay position never enter a physical solve. The [standard-stream format](WORKBENCH_WIRE.md) documents all four operations. The page uses operation 4 to get the paired forecasts and a single set of physical trials. The test reader gives a short Python example from the root of a checkout.
+The comparison assumes the same compiler and target as the released file. Rust 1.99.1 produced a 497,825-byte WebAssembly module. The adapter supplies standard streams, an empty process environment, a random seed for runtime tables and process exit. The requested body, message pin and replay position never enter a physical solve. The [standard-stream format](WORKBENCH_WIRE.md) documents all five operations. The page uses operation 4 to get the paired forecasts and a single set of physical trials. The test reader gives a short Python example from the root of a checkout.
 
 ```sh
 python3 - <<'PY'

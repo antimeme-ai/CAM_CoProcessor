@@ -8,6 +8,10 @@ Tell the tool what should be true of a piece of material. Give it a body that ca
 
 A second cut stops at depth two. Its sensor lands on a point the first cut already took to three. If the tool imagines a reading of two, it will miss a chance to learn its own width. On [one pair of simulated jobs](papers/frumentarii/40_one_answer.md) that error cost both pieces.
 
+[![One edited prediction changes the first action and recovers both pieces](docs/results/answer/bench.png)](docs/ANSWER_RUN.md)
+
+[Save the experiment](https://raw.githubusercontent.com/antimeme-ai/CAM_CoProcessor/main/docs/results/answer/lab.html) and open it locally. Try **Restore 2**, then **Try zero**. Zero is physically impossible. It still gives the same decision as the correct answer of three. Either answer separates two possible bodies. [Follow the decision](docs/ANSWER_RUN.md) through the two searches and see how a correction that gains 174 pieces overall can cost one on a particular job.
+
 In [the comparison](docs/results/marks.md), an explicit calculation using paid calibration recovered 96.1% of the gain available from previewing unfamiliar contact relations through a seven-message channel. A wide depth predictor recovered 93.1%. The joint embedding model fell behind the best blind planner. [Study 38](papers/frumentarii/38_latent_marks.md) shows one reason the learning target can point away from the correct depth. [Study 39](papers/frumentarii/39_field_of_view.md) shows what the tool can miss if it looks only near the work.
 
 [Try the calibrated and learned predictors or refit a model on a GPU](docs/MARKS_RUN.md). The [model files](docs/results/marks/deploy), [paid simulated calibration](docs/results/marks/calibration) and [full comparison](docs/results/marks/README.md) are included.

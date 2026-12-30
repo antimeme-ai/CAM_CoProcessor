@@ -58,3 +58,5 @@ Seven forecast workers reproduced all 65 learned and 14 reference answer archive
 ## Exercise the published route
 
 The [independent contact test](../tests/test_marks_full.py) normally reused an existing development bank. In a clean checkout the fallback command omitted the bank name, calling `cam-advance bank DIRECTORY`. The documented suite and a separate isolated run failed. Have the test supply the name before the destination when it prepares its own temporary development jobs. Preserve the existing-bank path and run both. This affects test setup only. No fallback participates in scoring.
+
+After [correcting the fallback](https://github.com/antimeme-ai/CAM_CoProcessor/commit/e9be86c), the material-only invocation completed in 116.890 seconds with 151 passing and 13 skipped. Rebuild the other banks from scratch with 13 workers. The 1,532 fitting, 14 development and 96 lowered drawings took 65.786, 0.320 and 0.127 seconds respectively. All data files agreed byte for byte with the original banks, as did both tables of selected commands for Advance and the single-answer experiment. With both roots supplied, all 164 tests passed in 119.355 seconds.

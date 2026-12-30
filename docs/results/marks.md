@@ -2,7 +2,7 @@
 
 **Keep the calibrated calculation.** On unfamiliar contact relations, using measured responses to plan the next piece recovered **96.1%** of the benefit available to a perfect choice of message. A wide network predicting depths recovered **93.1%**. The joint embedding predictor fell below the best blind planner chosen in hindsight. It remembered earlier actions, but often imagined physically impossible consequences. Knowing the exact first mark helped little. Giving it the physical rule for updating its own predicted mark recovered most of the lost pieces.
 
-[Run one model or train on a GPU](../MARKS_RUN.md) · [Numerical results and column guide](marks/README.md) · [Design](../MARKS.md) · [Comparison plan](../MARKS_PLAN.md)
+[Change one predicted depth](../ANSWER_RUN.md) · [Run one model or train on a GPU](../MARKS_RUN.md) · [Numerical results and column guide](marks/README.md) · [Design](../MARKS.md) · [Comparison plan](../MARKS_PLAN.md)
 
 ## A single number
 

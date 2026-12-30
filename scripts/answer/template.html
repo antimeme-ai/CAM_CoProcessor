@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-ready="starting">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One reading, two pieces · CAM_CoProcessor</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<a class="skip" href="#experiment">Skip to experiment</a>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36">
+      <rect width="36" height="36" rx="8" fill="#103b37"/>
+      <path d="M5 11h7V6h12v5h7v4h-9v5h-8v-5H5Z" fill="#97edc6"/>
+      <path d="M5 20h5v5h16v-5h5v10H5Z" fill="#f3f5e8"/>
+    </svg>
+    <strong>CAM_CoProcessor</strong><span> / </span><span>Experiment 05</span>
+  </div>
+  <nav aria-label="On this page">
+    <a href="#why">Search</a><a href="#job">Paid work</a><a href="#outcomes">Survey</a>
+  </nav>
+  <div class="utility"><span role="status" id="status">Reading data</span>
+    <button id="guideButton" type="button">How it works</button></div>
+</header>
+
+<section class="hero" aria-labelledby="heading">
+  <div>
+    <h1 id="heading">One reading, two pieces</h1>
+    <p>Change a prediction about job B. See what the tool does to job A.</p>
+  </div>
+  <div class="guide">
+    <label for="example">Guided experiment</label>
+    <div class="line"><select id="example" disabled></select><button id="reset" type="button" disabled>Reset</button></div>
+  </div>
+</section>
+<noscript>Enable JavaScript to run the two local simulators in this file.</noscript>
+<section id="warning" role="alert" hidden>
+  <p id="problem"></p><button id="retry">Try again</button>
+</section>
+<section id="experiment" aria-label="Forecast settings" hidden>
+  <div class="inputs">
+    <div><label for="b">Next job B</label><select id="b"></select></div>
+    <div><label for="model">Forecast</label><select id="model"></select></div>
+    <div><label for="hypothesis">Imagined body</label><select id="hypothesis"></select></div>
+    <div><label for="first">First cut</label><select id="first"></select></div>
+    <div><label for="last">Second cut</label><select id="last"></select></div>
+  </div>
+  <div class="headnote">
+    <span id="category"></span>
+    <span id="change" role="status"></span>
+  </div>
+</section>
+<div id="editor" hidden>
+  <section class="bench" aria-label="Edit one predicted depth">
+    <div class="figure">
+      <div class="figuretop">
+        <h2>Hypothetical contact</h2>
+        <div class="tabs" role="group" aria-label="Drawing view">
+          <button id="overlap" aria-pressed="true">Overlap</button>
+          <button id="early" aria-pressed="false">First</button>
+          <button id="late" aria-pressed="false">Both</button>
+        </div>
+      </div>
+      <div class="figcap" id="caption"></div>
+      <div id="permission"></div>
+      <div id="drawing" tabindex="0" role="group" aria-label="Inspect the reference surface" aria-describedby="hint marker"></div>
+      <div class="key" id="key"></div>
+      <div id="marker" aria-live="polite"></div>
+      <span class="sr" id="hint">Click a site or use arrow keys to inspect its depths. Home returns to the second endpoint.</span>
+    </div>
+    <div class="edit">
+      <div class="titleline"><h2>Change one depth</h2><span id="address"></span></div>
+      <p class="minor">Choose a field of the second predicted mark.</p>
+      <div class="fields" role="group" aria-label="Editable predicted depth">
+        <button id="field0"></button><button id="field1"></button>
+        <button id="field2"></button><button id="field3"></button>
+      </div>
+      <div class="meters">
+        <div><span>Issued</span><strong id="priorDepth"></strong></div>
+        <div><label for="depth">Edited</label><output id="currentDepth" for="depth"></output></div>
+        <div><span>Calibration</span><strong id="trueDepth"></strong></div>
+      </div>
+      <div class="range"><span>0</span><input id="depth" type="range" min="0" max="16" step="1" value="3"><span>16</span></div>
+      <div class="editActions">
+        <button id="reference">Use calibration</button><button id="restore">Undo edit</button><button id="zero">Try zero</button>
+      </div>
+      <p id="consistency"></p>
+    </div>
+  </section>
+  <section id="trialSettings" aria-label="Evaluator controls">
+    <strong>Physical trial</strong>
+    <div><label for="a">First job A</label><select id="a"></select></div>
+    <div><label for="body">Actual body</label><select id="body"></select></div>
+    <span>Changing the trial keeps your forecast edit.</span>
+  </section>
+</div>
+<section id="pending" aria-live="polite">
+  <i aria-hidden="true"></i><strong id="waiting">Checking the numerical release…</strong>
+  <button type="button" id="restart" hidden>Restart calculation</button>
+</section>
+<div id="results" hidden>
+  <section id="decision" aria-label="Consequences of this edit" aria-live="polite"></section>
+  <p class="story" id="summary"></p>
+
+  <section id="why" class="block" aria-labelledby="whyTitle">
+    <div class="number" aria-hidden="true">01</div>
+    <div class="sectionbody">
+      <div class="rowhead">
+        <div><h2 id="whyTitle">Could this branch finish?</h2>
+          <p>Each possible body must permit the next cut. Identical replies keep bodies together.</p></div>
+        <div class="chooser"><label for="prior">Starting group</label><select id="prior"></select></div>
+      </div>
+      <div class="triplet" id="hypothesisPaths">
+        <article id="path0"></article><article id="path1"></article><article id="path2"></article>
+      </div>
+      <p id="branchNote"></p>
+      <details>
+        <summary>Inspect the first mark and all four terminal depths</summary>
+        <div class="detail" id="records"></div>
+      </details>
+      <details>
+        <summary>Compare the two winning plans on each possible group</summary>
+        <div class="detail" id="winners"></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="price" class="block" aria-labelledby="priceTitle">
+    <div class="number" aria-hidden="true">02</div>
+    <div class="sectionbody">
+      <h2 id="priceTitle">Which message goes to A?</h2>
+      <p>The tool scores seven prices for what it might learn on A. It projects the predicted finish counts through 768 earlier first jobs. Highest score wins. Ties go to the smaller code.</p>
+      <div id="prices"></div>
+      <p id="priceNote"></p>
+      <details>
+        <summary>Trace the score from the 21 group counts</summary>
+        <div class="detail" id="projection"></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="job" class="block" aria-labelledby="jobTitle">
+    <div class="number" aria-hidden="true">03</div>
+    <div class="sectionbody">
+      <h2 id="jobTitle">What did the tool learn?</h2>
+      <p>At most two paid actions per piece. B starts on fresh material with the same body. <a href="#trialSettings">Change A or the actual body</a></p>
+      <div id="observer">
+        <div class="pair"><article id="paid0"></article><article id="paid1"></article></div>
+      </div>
+      <p id="difference"></p>
+      <p class="small">The tool can declare a finish only if every surviving body meets all the demands. The body selector belongs to the evaluator. Neither search gets its value.</p>
+    </div>
+  </section>
+
+  <section id="outcomes" class="block" aria-labelledby="outTitle">
+    <div class="number" aria-hidden="true">04</div>
+    <div class="sectionbody">
+      <h2 id="outTitle">What actually passed?</h2>
+      <p>Independent survey in the simulator. A surface can pass even when the paid evidence cannot establish it. Depths below are private to the evaluator.</p>
+      <div class="pair"><article id="stock0"></article><article id="stock1"></article></div>
+      <div id="allBodies"></div>
+      <h3 id="populationTitle"></h3>
+      <div id="payments"></div>
+      <p id="ledger"></p>
+    </div>
+  </section>
+  <footer>
+    <span>CAM_CoProcessor · Offline numerical experiment</span>
+    <span>Exact simulated sensors · Abstract depths · No equipment connection</span>
+  </footer>
+</div>
+</main>
+
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="titleline"><h2 id="guideTitle">How it works</h2><button id="close">Close</button></div>
+  <p>One hidden body works on two blanks. Each of the eight possible bodies has a width and a depth response. A drawing sets the required and maximum depth at each site. A fresh blank starts at zero. Removed material cannot grow back.</p>
+  <h3>Try the first experiment</h3>
+  <p>The second cut requests depth 2. At its center the first cut already reached 3. Wide predicts a reading of 2. Select <b>Restore 2</b>, then <b>Try zero</b>. Even an impossible prediction can separate two bodies and earn the same message as the correct one.</p>
+  <h3>Read the drawing</h3>
+  <p>P is the path, D the requested depth. The dark grid shows calibrated contact for the imagined body, even if the group would have to refuse a cut. Select any site or use the arrow keys to see its allowable band, both contacts and its three successive depths. Home returns to the sample. The floor is the minimum depth across a footprint. The cap is the smallest maximum permitted there.</p>
+  <h3>Predict on B</h3>
+  <p>Wide predicts depths directly. JEPA predicts a learned representation of the mark and decodes depths. Both use the published CPU predictions from training seed 11. Calibration uses simulated measurements. Editing one number leaves the fitted models unchanged.</p>
+  <p>The small search considers seven paths at 16 depths and three point probes. For each of 21 overlapping groups it counts how many bodies could certify a finish. Group numbers encode membership. Body 1 adds 1, body 2 adds 2, body 3 adds 4, and so on. The counts select a three-bit message that values what A could learn for B.</p>
+  <h3>Act on A, then B</h3>
+  <p>Only the message crosses from the forecast to the physical search. This search uses the original drawings, 685 paths at 16 depths and 225 probes. Each action returns one depth. For a cut it is the depth at the final center. Every surviving body must permit an action. Every survivor must meet the demands to declare a finish. Only the group crosses to the new blank.</p>
+  <h3>Scope</h3>
+  <p>Impossible means a demand exceeds the effective limit of all paths. Restricted means at least one demand exceeds what the small paths could reach. Ordinary drawings pass both preliminary checks. They can still be hard to finish.</p>
+  <p>The examples were selected after the comparison. The register covers 448 drawings with unfamiliar contact relations, 1,080 drawings from ten new outer-shape groups and 432 detached cases. Calibration assumes exact point readings and a fixed tool within a pair. This instrument has no real-machine authority.</p>
+</dialog>
+<script type="application/octet-stream" id="physicalBinary">@PHYSICAL@</script>
+<script type="application/octet-stream" id="menuBinary">@MENU@</script>
+<script type="application/octet-stream" id="forecastData" data-sha="@DATA_ID@">@DATA@</script>
+<script type="application/octet-stream" id="commandData" data-sha="@CHECK_ID@">@CHECK@</script>
+<script type="text/plain" id="worker">@WORKER@</script>
+<script>
+"use strict";
+@PROGRAM@
+</script>
+</body>
+</html>
