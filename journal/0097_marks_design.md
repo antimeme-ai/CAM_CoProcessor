@@ -1,0 +1,9 @@
+# 0097 · Can the machine imagine a second cut on the mark it just made?
+
+Take the calibrated response from [Study 36](../papers/frumentarii/36_calibration.md), the contact representation from [32](../papers/frumentarii/32_contact_signatures.md) and the prediction experiment from [34](../papers/frumentarii/34_forecasting_marks.md). In the [design](../docs/MARKS.md) a learned forecast can influence work only by changing the priced choice on A. The physical tool remains responsible for both pieces. This deliberately gives the calibrated model a chance to win.
+
+The [learning](../docs/reviews/43_marks_learning.md) and [observer](../docs/reviews/43_marks_observer.md) reviews found an undefined extrapolation. A network can predict minimum 11 under a registration whose measured rows end at 10. Separate missing entries and the stronger translation assumption. Keep arbitrary predicted reply groups and conflicting fields, no physical pruning. Isolate B targets from the existing simulator constants while acknowledging the prior fitting-A projection. Require the exact probe ticket, mandatory stops, genuine member-level trials and counterfactual changes to one paid entry.
+
+The [geometry review](../docs/reviews/43_marks_geometry.md) exposed **total recurrence** of the complete small-menu decision inputs in the shape panel and a separate menu limitation on 42 of the relation test drawings beyond the 42 where even E falls short. Keep the two denominators separate. Include a fit lookup and a common-code ceiling at equal input, preserve global path order and report how often the rare local relations affect decisions.
+
+Specify the costs of matching actual histories, conditioning, rolling forward and decoding. Keep equal-mark swaps separate from equal-reading swaps, and the original first branch intact. No physical outcomes from the new panels were needed to write or review this design.
