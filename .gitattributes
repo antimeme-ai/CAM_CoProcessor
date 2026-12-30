@@ -1,3 +1,4 @@
 # A final empty field is significant in a tabular result.
 *.tsv text eol=lf whitespace=-blank-at-eol
 *.bin binary
+*.npz binary

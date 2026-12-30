@@ -1,0 +1,16 @@
+# 0117 · From the last fit to the first physical answer
+
+## Subplan
+
+1. Reprice the saved tuning messages with the separate checker. Publish the binding, the numerical deployment and rate, update, cost, failure and loss tables. Check that they can be obtained from the public checkout. Try the stand-alone training and forecasting commands on one device. Rerun the whole schedule on the other with the public update counts. Compare both numerical content and archives.
+2. On the first device compare the learned forecasts to the one-thread CPU forecasts. Preserve the CPU answers, message equality checks, device differences and cold and grouped timings. Commit every learned response before the reference calculation. Then calculate, compare and publish the fourteen other forecasts.
+3. After those releases, run the observer on the original drawings. Rejoin A from Advance. Confirm the price bounds, admission, survey and equivalence checks. Run the independent comparison and the mark interventions. Verify all numbers from a clean public checkout with a different worker count. Preserve both the inputs to every derived report and the methods for computing it.
+4. Interpret the primary and secondary comparisons under both weightings and show where any result breaks down. Keep the four independent questions separate. Can a model forecast contact? Can it use a specific memory? Does the chosen message exploit the available distinction? Does the tool actually make more pieces?
+
+## Training
+
+The first set of runs used Python 3.12.15, NumPy 2.5.5, Torch 2.6.0+cu118 and one Tesla P100 PCIe 16 GB with CUDA graph capture. The discarded warmup took 1.929 seconds. The 200 fits, including CPU selection, took 3,342.932 wall seconds after warmup. The [timing records](../docs/results/marks/training/timing.tsv) include 974.590 seconds in tuning. Graph capture is part of setup. A standalone charge includes the inputs and any encoders again. Those charges are for comparing methods, so their sum double counts shared work.
+
+No numerical failure occurred. All 283,140 tuning messages repriced exactly. [Selection](../docs/results/marks/training/selection.tsv) uses a denominator of 622,080 for each row's mean declarations per B across the 768 original fitting A jobs and eight bodies. The matched Depth model beat JEPA in mean at all three shared rates, winning three, four and five paired starts respectively. Direct fractions trained from the full-menu labels won the comparison of the six Direct objectives. It also achieved the largest tuning mean among all models after retuning its measured length. Every arm proceeds to the held comparison.
+
+The target standalone training time was 22.870 seconds. [Observed medians](../docs/results/marks/training/budget.tsv) after matching were 23.751 for Depth, 25.455 for Wide and 23.439 for Direct, all longer than the target. Keep the 5,184, 7,773 and 35,183 update counts as first run. The [single-model commands](../docs/MARKS_RUN.md) use the selected schedule without tuning. The [weights](../docs/results/marks/deploy/weights.tsv) contain numerical arrays only.
